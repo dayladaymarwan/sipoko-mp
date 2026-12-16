@@ -820,7 +820,15 @@
         if (Array.isArray(p.potensi)) DB_STATE.potensi = p.potensi;
         if (Array.isArray(p.pengurus)) DB_STATE.pengurus = p.pengurus;
         persist();
-        return { ok: true, data: { pesan: 'Pengaturan CMS, Icon Bar, Template Kartu, & Struktur Pengurus berhasil disimpan!' } };
+        return {
+          ok: true,
+          data: {
+            pesan: 'Pengaturan CMS, Pilar Desa, Template Kartu, & Struktur Pengurus berhasil disimpan!',
+            potensi: DB_STATE.potensi,
+            settings: DB_STATE.settings,
+            pengurus: DB_STATE.pengurus
+          }
+        };
       }
 
       if (action === 'crm.list') {

@@ -376,7 +376,7 @@
       ? sorted.filter(function (t) { return String(t.tampil_semua) !== 'false'; }).slice(0, 4)
       : sorted.filter(function (t) { return t.divisi === STATE.activeTeamFilter; });
 
-    grid.className = 'team-pillar-grid mobile-snap-row ' + (list.length === 1 ? 'max-w-sm mx-auto' : (list.length === 3 ? 'cols-3' : 'cols-4'));
+    grid.className = 'team-pillar-grid mobile-snap-row ' + (list.length <= 1 ? 'cols-1' : (list.length === 2 ? 'cols-2' : (list.length === 3 ? 'cols-3' : 'cols-4')));
 
     if (list.length === 0) {
       grid.innerHTML = '<div class="col-span-full p-8 rounded-2xl bg-white/10 text-center text-sm text-white/80">Belum ada pengurus pada kategori ini.</div>';
@@ -394,14 +394,14 @@
 
       return ''
         + '<article class="team-pillar-card ' + esc(pillarCls) + (isCenterElevated ? ' elevated' : '') + '">'
-        + '  <div class="p-4 sm:p-6 pb-2 sm:pb-3 z-10">'
-        + '    <h3 class="font-jakarta text-xl sm:text-[26px] font-extrabold text-white leading-[1.12] tracking-tight">'
+        + '  <div class="p-5 sm:p-6 pb-2 sm:pb-3 z-10">'
+        + '    <h3 class="font-jakarta text-2xl sm:text-[26px] font-extrabold text-white leading-[1.12] tracking-tight">'
         +        esc(line1) + (line2 ? '<br/>' + esc(line2) : '')
         + '    </h3>'
-        + (jabDisplay ? ('    <p class="font-inter text-[11.5px] sm:text-[13px] text-white/85 font-medium mt-2">' + esc(jabDisplay) + '</p>') : '')
+        + (jabDisplay ? ('    <p class="font-inter text-xs sm:text-[13px] text-white/85 font-medium mt-2">' + esc(jabDisplay) + '</p>') : '')
         + '  </div>'
         + '  <div class="team-pillar-photo-wrap">'
-        + '    <img src="' + esc(t.foto_url || avatarUrl({ nama_lengkap: t.nama })) + '" alt="' + esc(t.nama) + '" width="400" height="360" loading="lazy" class="w-full h-full object-contain object-bottom"/>'
+        + '    <img src="' + esc(t.foto_url || avatarUrl({ nama_lengkap: t.nama })) + '" alt="' + esc(t.nama) + '" width="400" height="360" loading="lazy" class="w-full h-full object-cover object-top"/>'
         + '  </div>'
         + '</article>';
     }).join('');
@@ -487,6 +487,7 @@
         { id: 'jurnal', icon: 'menu_book', label: 'Jurnal' },
         { id: 'anggota', icon: 'group', label: 'Anggota', badge: STATE.badges.nama_pending || 0 },
         { id: 'produk-admin', icon: 'fact_check', label: 'UMKM', badge: STATE.badges.produk_pending || 0 },
+        { id: 'pilar-desa', icon: 'landscape', label: 'Pilar Desa' },
         { id: 'crm', icon: 'campaign', label: 'WA CRM' },
         { id: 'keamanan', icon: 'shield_lock', label: 'Keamanan' },
         { id: 'cms', icon: 'tune', label: 'CMS & Logo' }
@@ -626,7 +627,7 @@
     // RBAC Route Guards
     if (STATE.user) {
       var r = STATE.user.role;
-      if ((viewName === 'cms' || viewName === 'produk-admin' || viewName === 'crm' || viewName === 'keamanan') && r !== 'bendahara') {
+      if ((viewName === 'cms' || viewName === 'pilar-desa' || viewName === 'produk-admin' || viewName === 'crm' || viewName === 'keamanan') && r !== 'bendahara') {
         toast('Halaman tersebut hanya dapat diakses oleh Bendahara (Super Admin).', 'error');
         return;
       }
@@ -686,6 +687,8 @@
         STATE.products = list || [];
         renderAdminProducts();
       });
+    } else if (v === 'pilar-desa') {
+      renderPilarDesaEditor();
     } else if (v === 'crm') {
       Q('crm.list').then(renderCrmView);
     } else if (v === 'cms') {
@@ -1071,34 +1074,73 @@
     setVal('cmsFooterJam', c.footer_jam);
     setVal('cmsFooterCopy', c.footer_copyright);
     if (el('cmsHeroPreview') && c.hero_image_url) el('cmsHeroPreview').src = c.hero_image_url;
-    selectPotensiTab(STATE.activePotensiIdx || 0);
     renderCmsPengurusList();
   }
 
-  function selectPotensiTab(idx) {
-    STATE.activePotensiIdx = idx;
-    [0, 1, 2].forEach(function (i) {
-      var b = el('btnPotTab' + i);
-      if (b) b.className = 'px-3 py-1 rounded-lg font-jakarta text-xs font-bold ' + (i === idx ? 'bg-primary text-white' : 'bg-slate-100 text-navy-midnight');
-    });
-    var p = (STATE.potensi || [])[idx];
-    if (!p) return;
-    if (el('potJudul')) el('potJudul').value = p.judul || '';
-    if (el('potKategori')) {
-      var selPot = el('potKategori');
-      var curCat = p.kategori || 'Pertanian & Perkebunan';
-      var foundOpt = Array.from(selPot.options || []).some(function (o) { return o.value === curCat; });
-      if (!foundOpt && curCat) {
-        var opt = document.createElement('option');
-        opt.value = curCat;
-        opt.textContent = curCat;
-        selPot.appendChild(opt);
-      }
-      selPot.value = curCat;
+  var PILAR_KATEGORI_LIST = [
+    'Pertanian',
+    'Perkebunan',
+    'Perikanan',
+    'Peternakan',
+    'Kuliner & Olahan Pangan',
+    'Kerajinan & Kriya',
+    'Wisata Desa',
+    'Jasa & Perdagangan'
+  ];
+
+  var PILAR_ICON_MAP = {
+    'Pertanian': 'agriculture',
+    'Perkebunan': 'forest',
+    'Perikanan': 'set_meal',
+    'Peternakan': 'pets',
+    'Kuliner & Olahan Pangan': 'restaurant_menu',
+    'Kerajinan & Kriya': 'palette',
+    'Wisata Desa': 'tour',
+    'Jasa & Perdagangan': 'storefront'
+  };
+
+  function renderPilarDesaEditor() {
+    var grid = el('pilarDesaEditorGrid');
+    if (!grid) return;
+    if (!Array.isArray(STATE.potensi) || STATE.potensi.length === 0) {
+      STATE.potensi = [
+        { id: 1, kategori: 'Pertanian', judul: 'Pertanian Organik', icon: 'agriculture', deskripsi_singkat: 'Hasil panen unggulan warga desa.', deskripsi_lengkap: 'Program kemitraan hasil tani bersama Koperasi Merah Putih.', gambar: 'https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?auto=format&fit=crop&w=1000&q=80' }
+      ];
     }
-    if (el('potSingkat')) el('potSingkat').value = p.deskripsi_singkat || '';
-    if (el('potLengkap')) el('potLengkap').value = p.deskripsi_lengkap || '';
-    if (el('potImgPreview')) el('potImgPreview').src = p.gambar || '';
+
+    grid.innerHTML = STATE.potensi.map(function (p, idx) {
+      var curCat = p.kategori || 'Pertanian';
+      var optsList = PILAR_KATEGORI_LIST.indexOf(curCat) > -1 ? PILAR_KATEGORI_LIST : PILAR_KATEGORI_LIST.concat([curCat]);
+      var optionsHtml = optsList.map(function (k) {
+        return '<option value="' + esc(k) + '" ' + (curCat === k ? 'selected' : '') + '>' + esc(k) + '</option>';
+      }).join('');
+
+      return '<div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3.5">'
+        + '<div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">'
+        + '  <div class="flex items-center gap-2">'
+        + '    <span class="px-2.5 py-1 rounded-lg bg-[#EFECFF] text-[#5A3B8C] font-jakarta text-xs font-extrabold">Pilar ' + (idx + 1) + '</span>'
+        + '    <strong class="font-jakarta text-sm font-extrabold text-navy-midnight truncate">' + esc(p.judul || ('Pilar Desa ' + (idx + 1))) + '</strong>'
+        + '  </div>'
+        + (STATE.potensi.length > 1 ? '<button type="button" onclick="App.removePilarDesaItem(' + idx + ')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-jakarta text-[11px] font-bold">Hapus</button>' : '')
+        + '</div>'
+        + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'
+        + '  <div><label class="block font-jakarta text-xs font-bold mb-1">Judul Pilar</label><input type="text" value="' + esc(p.judul || '') + '" oninput="App.updatePilarField(' + idx + ', \'judul\', this.value)" class="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"/></div>'
+        + '  <div><label class="block font-jakarta text-xs font-bold mb-1">Kategori Potensi (Terpisah)</label><select onchange="App.updatePilarField(' + idx + ', \'kategori\', this.value)" class="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">' + optionsHtml + '</select></div>'
+        + '</div>'
+        + '<div><label class="block font-jakarta text-xs font-bold mb-1">Deskripsi Singkat (Tampil di Kartu Depan)</label><textarea rows="2" oninput="App.updatePilarField(' + idx + ', \'deskripsi_singkat\', this.value)" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">' + esc(p.deskripsi_singkat || '') + '</textarea></div>'
+        + '<div><label class="block font-jakarta text-xs font-bold mb-1">Cerita Lengkap (Tampil Saat Pilar Diklik)</label><textarea rows="3" oninput="App.updatePilarField(' + idx + ', \'deskripsi_lengkap\', this.value)" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">' + esc(p.deskripsi_lengkap || '') + '</textarea></div>'
+        + '<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">'
+        + '  <div class="w-24 h-16 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">'
+        + '    <img id="pilarImgPreview_' + idx + '" src="' + esc(p.gambar || './assets/logos/logo-2.jpg') + '" alt="Foto Pilar" width="96" height="64" class="w-full h-full object-contain"/>'
+        + '  </div>'
+        + '  <div class="min-w-0 flex-1">'
+        + '    <input type="file" id="filePilarImg_' + idx + '" accept="image/*" onchange="App.handlePilarImageFile(' + idx + ', this)" class="hidden"/>'
+        + '    <button type="button" onclick="document.getElementById(\'filePilarImg_' + idx + '\').click()" class="min-h-[38px] px-3.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 font-jakarta text-xs font-bold">Unggah Foto Pilar ' + (idx + 1) + '</button>'
+        + '    <span id="pilarImgStatus_' + idx + '" class="block text-[10.5px] text-slate-500 mt-1">Klik Simpan Pilar Desa setelah memilih gambar baru.</span>'
+        + '  </div>'
+        + '</div>'
+        + '</div>';
+    }).join('');
   }
 
   function renderCmsPengurusList() {
@@ -2368,33 +2410,63 @@
       });
     },
 
-    selectPotensiTab: selectPotensiTab,
-
-    syncActivePotensiField: function () {
-      var p = (STATE.potensi || [])[STATE.activePotensiIdx];
+    updatePilarField: function (idx, field, val) {
+      var p = (STATE.potensi || [])[idx];
       if (!p) return;
-      p.judul = el('potJudul').value;
-      p.kategori = el('potKategori').value;
-      var iconMap = {
-        'Pertanian & Perkebunan': 'agriculture',
-        'Kuliner & Olahan Pangan': 'restaurant_menu',
-        'Kerajinan & Kriya Desa': 'palette',
-        'Peternakan & Perikanan': 'pets',
-        'Wisata & Jasa Desa': 'tour',
-        'Perdagangan & UMKM': 'storefront'
-      };
-      if (iconMap[p.kategori]) p.icon = iconMap[p.kategori];
-      p.deskripsi_singkat = el('potSingkat').value;
-      p.deskripsi_lengkap = el('potLengkap').value;
+      p[field] = val;
+      if (field === 'kategori' && PILAR_ICON_MAP[val]) p.icon = PILAR_ICON_MAP[val];
     },
 
-    handlePotensiImageUpload: function (input) {
-      compressImage(input.files[0], 1100, 0.85, function (b64) {
-        var p = (STATE.potensi || [])[STATE.activePotensiIdx];
+    handlePilarImageFile: function (idx, input) {
+      var file = input && input.files && input.files[0];
+      if (!file) return;
+      compressImage(file, 1000, 0.85, function (b64) {
+        var p = (STATE.potensi || [])[idx];
         if (!p) return;
         p.gambar = b64;
-        el('potImgPreview').src = b64;
+        if (el('pilarImgPreview_' + idx)) el('pilarImgPreview_' + idx).src = b64;
+        if (el('pilarImgStatus_' + idx)) {
+          el('pilarImgStatus_' + idx).innerText = 'Foto baru siap! Klik "Simpan Pilar Desa" di atas untuk menyimpan.';
+          el('pilarImgStatus_' + idx).className = 'block text-[10.5px] font-bold text-emerald-700 mt-1';
+        }
+        renderPotensiCards();
       });
+    },
+
+    addPilarDesaItem: function () {
+      if (!Array.isArray(STATE.potensi)) STATE.potensi = [];
+      var nextNo = STATE.potensi.length + 1;
+      STATE.potensi.push({
+        id: nextNo,
+        kategori: 'Perkebunan',
+        judul: 'Potensi Unggulan Desa #' + nextNo,
+        subjudul: 'Program Kemitraan Koperasi',
+        icon: 'forest',
+        deskripsi_singkat: 'Deskripsikan komoditas atau layanan unggulan desa Anda di sini.',
+        deskripsi_lengkap: 'Penjelasan lengkap mengenai potensi desa dan kemitraan bersama Koperasi Merah Putih.',
+        gambar: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80'
+      });
+      renderPilarDesaEditor();
+      toast('Pilar baru ditambahkan. Lengkapi lalu klik Simpan Pilar Desa.', 'info');
+    },
+
+    removePilarDesaItem: function (idx) {
+      if (!Array.isArray(STATE.potensi) || STATE.potensi.length <= 1) return;
+      if (!confirm('Hapus Pilar ' + (idx + 1) + ' ini?')) return;
+      STATE.potensi.splice(idx, 1);
+      renderPilarDesaEditor();
+    },
+
+    savePilarDesa: function () {
+      if (!Array.isArray(STATE.potensi) || STATE.potensi.length === 0) return;
+      T('cms.save', {
+        potensi: STATE.potensi
+      }, { sesudah: [['public.landing', {}]] }).then(function (d) {
+        if (d && Array.isArray(d.potensi)) STATE.potensi = d.potensi;
+        renderPilarDesaEditor();
+        renderPotensiCards();
+        toast('Seluruh Pilar Potensi Desa & foto berhasil disimpan permanen!', 'success');
+      }).catch(function (err) { toast(err.message, 'error'); });
     },
 
     togglePengurusInti: function (idx, on) {
@@ -2474,9 +2546,10 @@
 
       T('cms.save', {
         settings: STATE.settings,
-        potensi: STATE.potensi,
         pengurus: STATE.pengurus
       }, { sesudah: [['public.landing', {}]] }).then(function (d) {
+        if (d && d.settings) STATE.settings = Object.assign({}, STATE.settings, d.settings);
+        if (d && Array.isArray(d.pengurus)) STATE.pengurus = d.pengurus;
         applyBrandingAndLanding();
         renderDashboardAndPortal();
         toast(d.pesan, 'success');
