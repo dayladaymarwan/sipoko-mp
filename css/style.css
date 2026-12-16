@@ -1,0 +1,421 @@
+/* css/style.css — Sistem Desain Responsif Mobile-First, Dark Mode, Poster Pengurus (Gbr 2), Kartu Anggota Kopdes (Gbr 3), & ID Card Pengurus (Gbr 4) */
+
+:root {
+  --primary: #AC001E;
+  --primary-bright: #D90429;
+  --maroon-deep: #3B0A18;
+  --maroon-canvas: #240610;
+  --navy: #0E1027;
+  --cream: #FDFBF7;
+  --surface: #FFFFFF;
+  --emerald: #10B981;
+  --amber: #D97706;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: #1A1B22;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+/* Affordance & Keyboard Focus (WCAG AA) */
+a[href], button:not(:disabled), select:not(:disabled), summary, label[for], input[type="checkbox"], input[type="radio"] {
+  cursor: pointer;
+}
+button:disabled, input:disabled, select:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+:focus-visible {
+  outline: 2.5px solid var(--primary-bright);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sembunyikan tombol mata bawaan Edge/IE agar tidak bentrok dengan tombol kustom */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+/* =========================================================
+ * RESPONSIVE SHELL: Desktop Left Pill Dock -> Mobile Bottom Bar
+ * ========================================================= */
+.app-main-area {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.85rem;
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+@media (min-width: 1024px) {
+  .app-main-area {
+    padding-left: 6.75rem;
+    padding-right: 2rem;
+    padding-top: 1.25rem;
+    padding-bottom: 3rem;
+  }
+}
+
+.mobile-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(14, 16, 39, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mobile-nav-btn {
+  min-height: 54px;
+  min-width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #cbd5e1;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  transition: color 0.18s ease, transform 0.15s ease;
+}
+.mobile-nav-btn.active {
+  color: #ffffff;
+}
+.mobile-nav-btn.active .mob-pill {
+  background: var(--primary-bright);
+  color: #ffffff;
+}
+
+/* =========================================================
+ * REVISI POIN 2: DESAIN BARU JAJARAN PENGURUS ("MEET THE TEAM" POSTER - GAMBAR 2)
+ * ========================================================= */
+.team-poster-section {
+  background: radial-gradient(circle at 50% 15%, #581023 0%, #2C0712 58%, #1A030A 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.team-pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: end;
+}
+
+@media (min-width: 640px) {
+  .team-pillar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-pillar-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 980px;
+    margin-inline: auto;
+  }
+  .team-pillar-grid.cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.team-pillar-card {
+  position: relative;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 390px;
+  transition: transform 0.28s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: none;
+}
+
+@media (min-width: 1024px) {
+  .team-pillar-card.elevated {
+    min-height: 445px;
+  }
+}
+
+.team-pillar-card:hover {
+  transform: translateY(-4px);
+}
+
+.pillar-amber {
+  background: linear-gradient(180deg, #9A5B13 0%, #6E3B0C 48%, rgba(44, 7, 18, 0.92) 100%);
+}
+.pillar-rose {
+  background: linear-gradient(180deg, #8F3A4B 0%, #632030 50%, rgba(44, 7, 18, 0.95) 100%);
+}
+.pillar-teal {
+  background: linear-gradient(180deg, #2D6169 0%, #1C3E47 50%, rgba(44, 7, 18, 0.95) 100%);
+}
+.pillar-indigo {
+  background: linear-gradient(180deg, #433878 0%, #27204D 50%, rgba(44, 7, 18, 0.95) 100%);
+}
+
+.team-pillar-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 255px;
+  margin-top: auto;
+  overflow: hidden;
+}
+
+.team-pillar-photo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 75px;
+  background: linear-gradient(to top, #25050F 6%, transparent 100%);
+  pointer-events: none;
+}
+
+.team-footer-pill {
+  background: linear-gradient(90deg, #E8A587 0%, #A95C50 55%, rgba(99, 32, 48, 0.35) 100%);
+  border-radius: 16px;
+  padding: 0.25rem 1.15rem;
+  display: inline-block;
+}
+
+/* =========================================================
+ * REVISI POIN 3: KARTU ANGGOTA KOPDES CR80 LANDSCAPE (GAMBAR 3)
+ * Ratio ISO/IEC 7810 ID-1 (85.6mm x 53.98mm -> 1.5858 : 1)
+ * Responsif Penuh di Layar HP (Tanpa Terpotong!)
+ * ========================================================= */
+.kdmp-card-frame {
+  width: 100%;
+  max-width: 368px;
+  aspect-ratio: 85.6 / 54;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 36px -10px rgba(14, 16, 39, 0.24), 0 1px 3px rgba(0, 0, 0, 0.1);
+  user-select: none;
+}
+
+.kdmp-card-front {
+  background: #FFFFFF;
+  color: #0E1027;
+  border: 1px solid #E2E8F0;
+}
+
+.kdmp-card-back {
+  background: linear-gradient(135deg, var(--kdmp-accent, #C8102E) 0%, #8E081B 100%);
+  color: #FFFFFF;
+}
+
+/* Mini Card di Dashboard (Mengikuti Desain Aktif & Nama Akun Login - Revisi Poin 1) */
+.kdmp-mini-card {
+  width: 100%;
+  max-width: 295px;
+  aspect-ratio: 85.6 / 54;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 28px -8px rgba(14, 16, 39, 0.22);
+}
+
+/* =========================================================
+ * REVISI POIN 4: ID CARD PENGURUS & PENGAWAS VERTIKAL LANYARD (GAMBAR 4)
+ * Ratio Portrait (54mm x 85.6mm)
+ * ========================================================= */
+.officer-id-frame {
+  width: 100%;
+  max-width: 256px;
+  aspect-ratio: 54 / 85.6;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 42px -10px rgba(14, 16, 39, 0.32);
+  color: #FFFFFF;
+}
+
+.officer-vertical-role {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+ * HERO EDITORIAL METRIC STRIP (Non-Slop Architectural Layout)
+ * ========================================================= */
+.hero-metric-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: rgba(10, 14, 30, 0.58);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .hero-metric-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hero-metric-item + .hero-metric-item {
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: none;
+  }
+}
+.hero-metric-item {
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+.hero-metric-item + .hero-metric-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+@media (min-width: 768px) {
+  .hero-metric-item + .hero-metric-item {
+    border-top: none;
+  }
+}
+
+/* Mobile Touch Target & Table Safety */
+@media (max-width: 639px) {
+  button, a[role="button"], input, select {
+    min-height: 44px;
+  }
+}
+
+/* =========================================================
+ * DARK MODE COMPREHENSIVE SUPPORT (R-21 & R-34)
+ * ========================================================= */
+html.dark body {
+  background-color: #0B0F19;
+  color: #F1F5F9;
+}
+html.dark .landing-header,
+html.dark .bg-white\/90,
+html.dark .bg-white\/95 {
+  background-color: rgba(15, 22, 36, 0.94) !important;
+  color: #F8FAFC !important;
+  border-color: #263248 !important;
+}
+html.dark .landing-header nav a {
+  color: #CBD5E1 !important;
+}
+html.dark .landing-header nav a:hover {
+  color: #FFFFFF !important;
+}
+html.dark .surface-card,
+html.dark .bg-white:not(.kdmp-card-front):not(.keep-light) {
+  background-color: #151C2C !important;
+  color: #F1F5F9 !important;
+  border-color: #263248 !important;
+}
+html.dark .bg-slate-50:not(.keep-light),
+html.dark .bg-slate-100:not(.keep-light) {
+  background-color: #1C2539 !important;
+  color: #E2E8F0 !important;
+  border-color: #2D3B55 !important;
+}
+html.dark .text-navy-midnight:not(.keep-dark-ink) {
+  color: #F8FAFC !important;
+}
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-on-surface-variant {
+  color: #94A3B8 !important;
+}
+html.dark input:not([type="color"]),
+html.dark select,
+html.dark textarea {
+  background-color: #0F1624 !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+html.dark .border-slate-100,
+html.dark .border-slate-200 {
+  border-color: #263248 !important;
+}
+
+/* Keep physical PVC cards accurate in dark mode */
+html.dark .kdmp-card-front,
+html.dark .kdmp-card-front * {
+  /* Front Kopdes card stays crisp white PVC as designed */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+ * PRINT ENGINE (CR80, ID Card Pengurus, & Laporan Neraca)
+ * ========================================================= */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.is-printing-target > *:not(.print-modal-wrapper) {
+    display: none !important;
+  }
+  body.is-printing-target .no-print {
+    display: none !important;
+  }
+  body.is-printing-target .print-modal-wrapper {
+    position: static !important;
+    display: block !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  body.is-printing-target .print-modal-card {
+    box-shadow: none !important;
+    border: none !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+  }
+  body.is-printing-target .kdmp-card-frame {
+    width: 85.6mm !important;
+    height: 53.98mm !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+  body.is-printing-target .officer-id-frame {
+    width: 53.98mm !important;
+    height: 85.6mm !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+}
