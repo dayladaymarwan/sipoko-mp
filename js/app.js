@@ -342,8 +342,8 @@
     grid.innerHTML = STATE.potensi.map(function (p, idx) {
       return ''
         + '<article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-shadow flex flex-col">'
-        + '  <div class="relative aspect-[16/10] bg-slate-200 overflow-hidden">'
-        + '    <img src="' + esc(p.gambar) + '" alt="' + esc(p.judul) + '" width="600" height="375" loading="lazy" class="w-full h-full object-cover"/>'
+        + '  <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden flex items-center justify-center">'
+        + '    <img src="' + esc(p.gambar) + '" alt="' + esc(p.judul) + '" width="600" height="375" loading="lazy" class="w-full h-full object-contain"/>'
         + '    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-midnight/85 text-white font-jakarta text-[11px] font-bold">' + esc(p.kategori) + '</span>'
         + '  </div>'
         + '  <div class="p-5 flex-1 flex flex-col justify-between gap-4">'
@@ -376,7 +376,7 @@
       ? sorted.filter(function (t) { return String(t.tampil_semua) !== 'false'; }).slice(0, 4)
       : sorted.filter(function (t) { return t.divisi === STATE.activeTeamFilter; });
 
-    grid.className = 'team-pillar-grid mobile-snap-row ' + (list.length === 3 ? 'cols-3' : 'cols-4');
+    grid.className = 'team-pillar-grid mobile-snap-row ' + (list.length === 1 ? 'max-w-sm mx-auto' : (list.length === 3 ? 'cols-3' : 'cols-4'));
 
     if (list.length === 0) {
       grid.innerHTML = '<div class="col-span-full p-8 rounded-2xl bg-white/10 text-center text-sm text-white/80">Belum ada pengurus pada kategori ini.</div>';
@@ -390,6 +390,7 @@
       var line2 = parts.slice(1).join(' ') || '';
       var pillarCls = t.tema_pilar ? ('pillar-' + t.tema_pilar) : themes[i % themes.length];
       var isCenterElevated = (list.length === 3 && i === 1) || (list.length === 4 && (i === 1 || i === 2));
+      var jabDisplay = String(t.jabatan || '').trim() || (t.divisi === 'manager' ? 'Manager' : '');
 
       return ''
         + '<article class="team-pillar-card ' + esc(pillarCls) + (isCenterElevated ? ' elevated' : '') + '">'
@@ -397,10 +398,10 @@
         + '    <h3 class="font-jakarta text-xl sm:text-[26px] font-extrabold text-white leading-[1.12] tracking-tight">'
         +        esc(line1) + (line2 ? '<br/>' + esc(line2) : '')
         + '    </h3>'
-        + '    <p class="font-inter text-[11.5px] sm:text-[13px] text-white/85 font-medium mt-2">' + esc(t.jabatan) + '</p>'
+        + (jabDisplay ? ('    <p class="font-inter text-[11.5px] sm:text-[13px] text-white/85 font-medium mt-2">' + esc(jabDisplay) + '</p>') : '')
         + '  </div>'
         + '  <div class="team-pillar-photo-wrap">'
-        + '    <img src="' + esc(t.foto_url || avatarUrl({ nama_lengkap: t.nama })) + '" alt="' + esc(t.nama) + '" width="400" height="360" loading="lazy" class="w-full h-full object-cover object-top"/>'
+        + '    <img src="' + esc(t.foto_url || avatarUrl({ nama_lengkap: t.nama })) + '" alt="' + esc(t.nama) + '" width="400" height="360" loading="lazy" class="w-full h-full object-contain object-bottom"/>'
         + '  </div>'
         + '</article>';
     }).join('');
@@ -440,8 +441,8 @@
       var catLbl = catLabelMap[p.kategori] || p.kategori;
       return ''
         + '<article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">'
-        + '  <div onclick="App.openProductDetail(\'' + pid + '\')" class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer group">'
-        + '    <img src="' + esc(p.foto_url || './assets/logos/logo-2.jpg') + '" alt="' + esc(p.nama_produk) + '" width="480" height="360" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>'
+        + '  <div onclick="App.openProductDetail(\'' + pid + '\')" class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer group flex items-center justify-center">'
+        + '    <img src="' + esc(p.foto_url || './assets/logos/logo-2.jpg') + '" alt="' + esc(p.nama_produk) + '" width="480" height="360" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"/>'
         + '    <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 pr-3">'
         +        (p.no_halal ? '<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-jakarta text-[10px] font-bold shadow-sm">HALAL</span>' : '')
         +        (p.no_bpom ? '<span class="px-2 py-0.5 rounded-md bg-blue-600 text-white font-jakarta text-[10px] font-bold shadow-sm">BPOM/P-IRT</span>' : '')
@@ -1113,7 +1114,7 @@
         + '  <img src="' + esc(t.foto_url || avatarUrl({ nama_lengkap: t.nama })) + '" alt="" width="40" height="40" class="w-10 h-10 rounded-lg object-cover shrink-0"/>'
         + '  <div class="min-w-0">'
         + '    <strong class="font-jakarta text-navy-midnight block truncate">' + (idx + 1) + '. ' + esc(t.nama) + '</strong>'
-        + '    <span class="text-[11px] text-slate-500 block truncate">' + esc(t.jabatan) + '</span>'
+        + '    <span class="text-[11px] text-slate-500 block truncate">' + esc(t.jabatan || (t.divisi === 'manager' ? 'Manager (Jabatan Opsional)' : t.divisi)) + ' <span class="uppercase font-bold text-[9.5px] text-slate-400">[' + esc(t.divisi || 'pengurus') + ']</span></span>'
         + '    <label class="inline-flex items-center gap-1 text-[10px] text-primary font-bold mt-0.5"><input type="checkbox" ' + checked + ' onchange="App.togglePengurusInti(' + idx + ', this.checked)"/> Tampil di 4 Pilar Inti</label>'
         + '  </div>'
         + '</div>'
@@ -1688,6 +1689,13 @@
         sel.innerHTML = ''
           + '<option value="KETUA PENGAWAS">Ketua Pengawas</option>'
           + '<option value="ANGGOTA PENGAWAS">Anggota Pengawas</option>';
+      } else if (cat === 'manager') {
+        box.classList.remove('hidden');
+        sel.innerHTML = ''
+          + '<option value="MANAGER">Manager (Umum / Opsional)</option>'
+          + '<option value="MANAGER OPERASIONAL">Manager Operasional</option>'
+          + '<option value="MANAGER USAHA & UMKM">Manager Usaha &amp; UMKM</option>'
+          + '<option value="MANAGER KEUANGAN">Manager Keuangan</option>';
       } else {
         box.classList.add('hidden');
         sel.innerHTML = '';
@@ -1803,7 +1811,7 @@
       if (!isSelf) {
         var cat = el('regRoleCategory') ? el('regRoleCategory').value : 'anggota';
         pl.role = cat === 'pengawas' ? 'pengawas' : 'anggota';
-        pl.jabatan_struktural = (cat === 'pengurus' || cat === 'pengawas') && el('regJabatanSelect') ? el('regJabatanSelect').value : '';
+        pl.jabatan_struktural = (cat === 'pengurus' || cat === 'pengawas' || cat === 'manager') && el('regJabatanSelect') ? el('regJabatanSelect').value : '';
         pl.setor_simpanan_pokok = el('regSetorPokok').checked;
       }
 
@@ -2138,8 +2146,8 @@
       var waUrl = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Halo ' + (p.pengaju_nama || 'Penjual') + ', saya ingin memesan produk UMKM "' + p.nama_produk + '" seharga ' + rp(p.harga) + ' dari Etalase Koperasi Desa Merah Putih.');
 
       el('genericDialogBox').innerHTML = '<div class="max-h-[88vh] overflow-y-auto">'
-        + '<div class="relative h-56 sm:h-64 bg-slate-100">'
-        + '  <img src="' + esc(p.foto_url || './assets/logos/logo-2.jpg') + '" alt="' + esc(p.nama_produk) + '" width="640" height="360" class="w-full h-full object-cover"/>'
+        + '<div class="relative h-56 sm:h-64 bg-slate-100 flex items-center justify-center">'
+        + '  <img src="' + esc(p.foto_url || './assets/logos/logo-2.jpg') + '" alt="' + esc(p.nama_produk) + '" width="640" height="360" class="w-full h-full object-contain"/>'
         + '  <button type="button" onclick="App.closeAllModals()" aria-label="Tutup" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>'
         + '  <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-navy-midnight/90 text-white font-jakarta text-[11px] font-bold">' + esc(catLabelMap[p.kategori] || p.kategori) + '</span>'
         + '</div>'
@@ -2245,7 +2253,7 @@
       if (!p) return;
       var wa = String(STATE.settings.wa_hotline || '6281234567890').replace(/\D/g, '');
       el('genericDialogBox').innerHTML = '<div>'
-        + '<img src="' + esc(p.gambar) + '" alt="' + esc(p.judul) + '" width="640" height="320" class="w-full h-52 object-cover"/>'
+        + '<div class="bg-slate-100 h-56 flex items-center justify-center"><img src="' + esc(p.gambar) + '" alt="' + esc(p.judul) + '" width="640" height="320" class="w-full h-full object-contain"/></div>'
         + '<div class="p-6 space-y-3">'
         + '  <span class="px-3 py-1 rounded-full bg-primary/10 text-primary font-jakarta text-[11px] font-bold">' + esc(p.kategori) + '</span>'
         + '  <h3 class="font-jakarta text-xl font-extrabold text-navy-midnight">' + esc(p.judul) + '</h3>'
@@ -2414,11 +2422,11 @@
     openAddPengurusModal: function () {
       STATE.tempNewPengurusPhoto = '';
       el('genericDialogBox').innerHTML = '<form onsubmit="App.submitAddPengurus(event)" class="p-6 space-y-3.5">'
-        + '<h3 class="font-jakarta text-base font-extrabold text-navy-midnight">Tambah Jajaran Pengurus / Pengawas</h3>'
+        + '<h3 class="font-jakarta text-base font-extrabold text-navy-midnight">Tambah Jajaran Pengurus / Pengawas / Manager</h3>'
         + '<div><label class="block font-jakarta text-xs font-bold mb-1">Nama Lengkap</label><input type="text" id="newPgNama" required class="w-full min-h-[42px] px-3 rounded-xl bg-slate-50 border text-xs font-bold"/></div>'
         + '<div class="grid grid-cols-2 gap-3">'
-        + '  <div><label class="block font-jakarta text-xs font-bold mb-1">Jabatan</label><input type="text" id="newPgJabatan" required placeholder="Sekretaris" class="w-full min-h-[42px] px-3 rounded-xl bg-slate-50 border text-xs"/></div>'
-        + '  <div><label class="block font-jakarta text-xs font-bold mb-1">Divisi</label><select id="newPgDivisi" class="w-full min-h-[42px] px-3 rounded-xl bg-slate-50 border text-xs font-bold"><option value="pengurus">Pengurus</option><option value="pengawas">Pengawas</option></select></div>'
+        + '  <div><label class="block font-jakarta text-xs font-bold mb-1">Divisi</label><select id="newPgDivisi" class="w-full min-h-[42px] px-3 rounded-xl bg-slate-50 border text-xs font-bold"><option value="pengurus">Pengurus</option><option value="pengawas">Pengawas</option><option value="manager">Manager</option></select></div>'
+        + '  <div><label class="block font-jakarta text-xs font-bold mb-1">Jabatan (Opsional)</label><input type="text" id="newPgJabatan" placeholder="Opsional (misal: Manager Operasional)" class="w-full min-h-[42px] px-3 rounded-xl bg-slate-50 border text-xs"/></div>'
         + '</div>'
         + '<div><label class="block font-jakarta text-xs font-bold mb-1">Foto Potret</label><input type="file" accept="image/*" onchange="App.onNewPengurusPhoto(this)" class="text-xs"/></div>'
         + '<div class="flex justify-end gap-2"><button type="button" onclick="App.closeAllModals()" class="px-4 text-xs font-bold text-slate-500">Batal</button><button type="submit" class="min-h-[42px] px-5 rounded-full bg-primary-bright text-white font-jakarta text-xs font-bold">Tambahkan</button></div>'

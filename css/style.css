@@ -297,12 +297,17 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
     align-items: stretch;
   }
   #teamPosterGrid.mobile-snap-row > .team-pillar-card {
-    flex: 0 0 216px;
-    max-width: 66vw;
-    min-height: 292px;
+    flex: 0 0 72vw;
+    max-width: 260px;
+    min-height: 315px;
     border-radius: 18px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     scroll-snap-align: start;
+  }
+  #teamPosterGrid.mobile-snap-row > .team-pillar-card:only-child {
+    flex: 1 1 100%;
+    max-width: 340px;
+    margin-inline: auto;
   }
 }
 
@@ -335,13 +340,17 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
 .team-pillar-photo-wrap {
   position: relative;
   width: 100%;
-  height: 186px;
+  height: 215px;
   margin-top: auto;
   overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.14);
 }
 @media (min-width: 768px) {
   .team-pillar-photo-wrap {
-    height: 250px;
+    height: 265px;
   }
 }
 
@@ -349,8 +358,8 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
-  height: 75px;
-  background: linear-gradient(to top, #25050F 6%, transparent 100%);
+  height: 28px;
+  background: linear-gradient(to top, rgba(37, 5, 15, 0.65) 0%, transparent 100%);
   pointer-events: none;
 }
 

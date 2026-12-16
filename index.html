@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/style.css?v=2.8.0" />
+  <link rel="stylesheet" href="./css/style.css?v=2.8.1" />
 
   <!-- Export Libraries (Deferred for Non-Blocking Render) -->
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -207,6 +207,7 @@
                 <button type="button" onclick="App.filterTeam('all')" data-team-role="all" class="team-tab-btn shrink-0 min-h-[40px] sm:min-h-[44px] px-4 rounded-full bg-primary-bright text-white font-jakarta text-xs font-bold">Inti (4 Pilar)</button>
                 <button type="button" onclick="App.filterTeam('pengawas')" data-team-role="pengawas" class="team-tab-btn shrink-0 min-h-[40px] sm:min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-jakarta text-xs font-bold">Pengawas</button>
                 <button type="button" onclick="App.filterTeam('pengurus')" data-team-role="pengurus" class="team-tab-btn shrink-0 min-h-[40px] sm:min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-jakarta text-xs font-bold">Pengurus</button>
+                <button type="button" onclick="App.filterTeam('manager')" data-team-role="manager" class="team-tab-btn shrink-0 min-h-[40px] sm:min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-jakarta text-xs font-bold">Manager</button>
               </div>
               <span class="md:hidden inline-flex items-center gap-1 text-[11px] font-jakarta font-bold text-amber-300">
                 <span>Geser kartu pengurus</span>
@@ -1416,6 +1417,7 @@
                 <option value="anggota">Anggota Biasa</option>
                 <option value="pengurus">Pengurus Kopdes (Anggota + Jabatan)</option>
                 <option value="pengawas">Pengawas Koperasi</option>
+                <option value="manager">Manager Koperasi (Divisi Manager)</option>
               </select>
             </div>
             <div id="regJabatanBox" class="hidden">
@@ -1733,9 +1735,9 @@
       if (ic) ic.textContent = show ? 'visibility_off' : 'visibility';
     });
   </script>
-  <script src="./js/config.js?v=2.8.0"></script>
-  <script src="./js/demo-adapter.js?v=2.8.0"></script>
-  <script src="./js/turbo-client.js?v=2.8.0"></script>
-  <script src="./js/app.js?v=2.8.0"></script>
+  <script src="./js/config.js?v=2.8.1"></script>
+  <script src="./js/demo-adapter.js?v=2.8.1"></script>
+  <script src="./js/turbo-client.js?v=2.8.1"></script>
+  <script src="./js/app.js?v=2.8.1"></script>
 </body>
 </html>
