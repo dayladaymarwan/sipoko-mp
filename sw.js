@@ -1,5 +1,5 @@
 /* sw.js — Service Worker PWA SIPOKO-MP (Static Assets Cache-First, GAS API Network-Only) */
-const CACHE_VERSION = 'sipoko-mp-pwa-v2.7.2';
+const CACHE_VERSION = 'sipoko-mp-pwa-v2.8.0';
 const STATIC_ASSETS = [
   './',
   './index.html',

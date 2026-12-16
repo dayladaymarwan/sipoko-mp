@@ -273,18 +273,35 @@
   }
 
   function safeProfile(m) {
+    var role = m.role || 'anggota';
+    var cnt = Number(m.foto_ganti_count) || 0;
     return {
       id_anggota: m.id_anggota,
       nama_lengkap: m.nama_lengkap,
-      role: m.role || 'anggota',
+      role: role,
       jabatan_struktural: m.jabatan_struktural || '',
       alamat: m.alamat || '',
       foto_url: m.foto_url || '',
+      foto_ganti_count: cnt,
+      foto_sisa_kuota: role === 'bendahara' ? 999 : Math.max(0, 2 - cnt),
+      nama_ajuan: m.nama_ajuan || '',
       tanggal_gabung: m.tanggal_gabung || '',
       status_aktif: m.status_aktif || 'Aktif',
       no_wa: m.no_wa || '',
       nik_masked: m.nik ? (m.nik.slice(0, 4) + '********' + m.nik.slice(-4)) : '-'
     };
+  }
+
+  function validateDemoWa(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    var h08 = '';
+    if (d.indexOf('08') === 0) h08 = d;
+    else if (d.indexOf('628') === 0) h08 = '0' + d.slice(2);
+    else if (d.indexOf('8') === 0) h08 = '0' + d;
+    if (!/^08\d{8,12}$/.test(h08)) {
+      throw { code: 'VALIDATION', message: 'Nomor WhatsApp harus angka 10-14 digit diawali 08 atau 628.' };
+    }
+    return { hp08: h08, hp62: '62' + h08.slice(1) };
   }
 
   function calcFinance() {
@@ -406,12 +423,13 @@
       if (action === 'auth.boot') {
         var meRow = DB_STATE.members.filter(function (m) { return m.id_anggota === user.id; })[0];
         var pendPrd = user.role === 'bendahara' ? DB_STATE.products.filter(function (x) { return x.status === 'pending'; }).length : 0;
+        var pendNama = user.role === 'bendahara' ? DB_STATE.members.filter(function (x) { return !!x.nama_ajuan; }).length : 0;
         return {
           ok: true,
           data: {
             me: meRow ? safeProfile(meRow) : { id_anggota: user.id, nama_lengkap: user.nama, role: user.role },
             settings: Object.assign({}, DB_STATE.settings),
-            badges: { produk_pending: pendPrd },
+            badges: { produk_pending: pendPrd, nama_pending: pendNama },
             rahasia: user.role === 'bendahara' ? {
               fonnte_terpasang: !!DB_STATE.secrets.FONNTE_TOKEN,
               fonnte_masked: DB_STATE.secrets.FONNTE_TOKEN ? (DB_STATE.secrets.FONNTE_TOKEN.slice(0, 4) + '••••••') : '',
@@ -460,7 +478,7 @@
         var list = DB_STATE.members.map(function (m) {
           var sp = smap[m.id_anggota] || { pokok: 0, wajib: 0, sukarela: 0 };
           if (user.role === 'bendahara') {
-            return { id_anggota: m.id_anggota, nik: m.nik, nama_lengkap: m.nama_lengkap, no_wa: m.no_wa, alamat: m.alamat, role: m.role, jabatan_struktural: m.jabatan_struktural || '', status_aktif: m.status_aktif, tanggal_gabung: m.tanggal_gabung, foto_url: m.foto_url, simpanan_pokok: sp.pokok, simpanan_wajib: sp.wajib, simpanan_sukarela: sp.sukarela };
+            return { id_anggota: m.id_anggota, nik: m.nik, nama_lengkap: m.nama_lengkap, no_wa: m.no_wa, alamat: m.alamat, role: m.role, jabatan_struktural: m.jabatan_struktural || '', status_aktif: m.status_aktif, tanggal_gabung: m.tanggal_gabung, foto_url: m.foto_url, foto_ganti_count: Number(m.foto_ganti_count) || 0, nama_ajuan: m.nama_ajuan || '', simpanan_pokok: sp.pokok, simpanan_wajib: sp.wajib, simpanan_sukarela: sp.sukarela };
           }
           if (user.role === 'pengawas' || m.id_anggota === user.id) {
             return { id_anggota: m.id_anggota, nama_lengkap: m.nama_lengkap, role: m.role, jabatan_struktural: m.jabatan_struktural || '', status_aktif: m.status_aktif, tanggal_gabung: m.tanggal_gabung, foto_url: m.foto_url, simpanan_pokok: sp.pokok, simpanan_wajib: sp.wajib, simpanan_sukarela: sp.sukarela };
@@ -473,9 +491,10 @@
       if (action === 'auth.selfRegister' || action === 'members.register') {
         if (action === 'members.register') requireRoles(['bendahara']);
         var nm = String(p.nama_lengkap || '').trim();
-        var nk = String(p.nik || '').replace(/\D/g, '');
-        var wa = hp62(p.no_wa || '');
-        if (!nm || nk.length !== 16 || !wa) throw { code: 'VALIDATION', message: 'Nama lengkap, 16 digit NIK, dan nomor WhatsApp aktif wajib diisi.' };
+        var nk = String(p.nik || '').trim();
+        if (nm.length < 2 || !/^\d{16}$/.test(nk)) throw { code: 'VALIDATION', message: 'Nama lengkap (min. 2 huruf) dan NIK KTP tepat 16 digit angka wajib diisi.' };
+        var waParsed = validateDemoWa(p.no_wa || '');
+        var wa = waParsed.hp62;
         if (DB_STATE.members.some(function (x) { return x.nik === nk; })) throw { code: 'DUPLICATE_NIK', message: 'NIK tersebut sudah terdaftar dalam sistem.' };
 
         var yr2 = DB_STATE.settings.tahun_aktif || String(new Date().getFullYear());
@@ -487,9 +506,10 @@
         var tglNow = nowStr().slice(0, 10);
 
         DB_STATE.members.push({
-          id_anggota: newId, nik: nk, nama_lengkap: nm, no_wa: hp08(wa), alamat: String(p.alamat || 'Desa Sukamaju').trim(),
+          id_anggota: newId, nik: nk, nama_lengkap: nm, no_wa: waParsed.hp08, alamat: String(p.alamat || 'Desa Sukamaju').trim(),
           role: roleNew, jabatan_struktural: jabNew, status_aktif: 'Aktif', tanggal_gabung: tglNow,
-          foto_url: p.foto_url || '', pin_hash: hashSync(pinGen, saltGen), pin_salt: saltGen, custom_pin: true
+          foto_url: p.foto_url || '', foto_ganti_count: 0, nama_ajuan: '',
+          pin_hash: hashSync(pinGen, saltGen), pin_salt: saltGen, custom_pin: true
         });
 
         if (action === 'members.register' && p.setor_simpanan_pokok) {
@@ -502,6 +522,10 @@
           );
         }
 
+        if (action === 'auth.selfRegister') {
+          persist();
+          return { ok: true, data: { id_anggota: newId, nama_lengkap: nm, pin_plain: pinGen, self_register: true } };
+        }
         var msgWa = 'Halo ' + nm + ', akun resmi ' + DB_STATE.settings.nama_koperasi + ' Anda telah aktif!\nNo. Anggota: *' + newId + '*\nKata Sandi / PIN: *' + pinGen + '*';
         queueWa(wa, nm, msgWa, 'REGISTRASI', newId);
         persist();
@@ -512,12 +536,45 @@
         requireRoles(['bendahara']);
         var tm = DB_STATE.members.filter(function (x) { return x.id_anggota === p.id_anggota; })[0];
         if (!tm) throw { code: 'NOT_FOUND', message: 'Anggota tidak ditemukan.' };
-        if (p.nama_lengkap) tm.nama_lengkap = String(p.nama_lengkap).trim();
+        if (p.nama_lengkap && String(p.nama_lengkap).trim()) {
+          tm.nama_lengkap = String(p.nama_lengkap).trim();
+          tm.nama_ajuan = '';
+        }
         if (p.jabatan_struktural !== undefined) tm.jabatan_struktural = String(p.jabatan_struktural).trim();
+        if (p.no_wa && String(p.no_wa).trim()) tm.no_wa = validateDemoWa(p.no_wa).hp08;
         if (p.alamat !== undefined) tm.alamat = String(p.alamat).trim();
+        if (p.reset_kuota_foto) tm.foto_ganti_count = 0;
         if (p.foto_url) tm.foto_url = p.foto_url;
         persist();
         return { ok: true, data: { pesan: 'Data anggota ' + tm.nama_lengkap + ' berhasil diperbarui.' } };
+      }
+
+      if (action === 'members.reviewNameChange') {
+        requireRoles(['bendahara']);
+        var tmn = DB_STATE.members.filter(function (x) { return x.id_anggota === p.id_anggota; })[0];
+        if (!tmn || !tmn.nama_ajuan) throw { code: 'NOT_FOUND', message: 'Tidak ada pengajuan nama pada anggota ini.' };
+        var aj = tmn.nama_ajuan;
+        if (p.disetujui) {
+          tmn.nama_lengkap = aj;
+          tmn.nama_ajuan = '';
+          persist();
+          return { ok: true, data: { pesan: 'Perubahan nama menjadi "' + aj + '" disetujui (Kode ' + tmn.id_anggota + ' tetap permanen).' } };
+        }
+        tmn.nama_ajuan = '';
+        persist();
+        return { ok: true, data: { pesan: 'Pengajuan perubahan nama anggota ditolak.' } };
+      }
+
+      if (action === 'members.delete') {
+        requireRoles(['bendahara']);
+        if (p.id_anggota === user.id) throw { code: 'VALIDATION', message: 'Akun Super Admin yang sedang aktif tidak dapat dihapus.' };
+        var idxDel = DB_STATE.members.findIndex(function (x) { return x.id_anggota === p.id_anggota; });
+        if (idxDel === -1) throw { code: 'NOT_FOUND', message: 'Anggota tidak ditemukan.' };
+        var removed = DB_STATE.members.splice(idxDel, 1)[0];
+        DB_STATE.revoked[removed.id_anggota] = Date.now();
+        DB_STATE.crm = DB_STATE.crm.filter(function (c) { return c.RefID !== removed.id_anggota; });
+        persist();
+        return { ok: true, data: { pesan: 'Anggota "' + removed.nama_lengkap + '" (' + removed.id_anggota + ') berhasil dihapus.' } };
       }
 
       if (action === 'auth.forgotPin') {
@@ -581,34 +638,53 @@
       if (action === 'auth.updateProfile') {
         var meU = DB_STATE.members.filter(function (x) { return x.id_anggota === user.id; })[0];
         if (!meU) throw { code: 'NOT_FOUND', message: 'Akun tidak ditemukan.' };
-        if (user.role === 'bendahara' && p.nama_lengkap) {
-          var oldAdmId = meU.id_anggota;
-          meU.nama_lengkap = String(p.nama_lengkap).trim();
-          if (p.jabatan_struktural !== undefined) meU.jabatan_struktural = String(p.jabatan_struktural).trim();
-          if (String(oldAdmId).indexOf('MP-ADM-') === 0) {
-            var mSeq = String(oldAdmId).match(/(\d+)$/);
-            var newAdmId = 'MP-ADM-' + extractInitials(meU.nama_lengkap) + '-' + (mSeq ? mSeq[1] : '0001');
-            if (newAdmId !== oldAdmId && !DB_STATE.members.some(function (x) { return x.id_anggota === newAdmId; })) {
-              meU.id_anggota = newAdmId;
-              DB_STATE.savings.forEach(function (s) { if (s.id_anggota === oldAdmId) { s.id_anggota = newAdmId; s.nama_anggota = meU.nama_lengkap; } });
-              DB_STATE.products.forEach(function (pr) { if (pr.pengaju_id === oldAdmId) { pr.pengaju_id = newAdmId; pr.pengaju_nama = meU.nama_lengkap; } });
-              DB_STATE.crm.forEach(function (ck) { if (ck.RefID === oldAdmId) { ck.RefID = newAdmId; ck.Nama = meU.nama_lengkap; } });
-              DB_STATE.antrian_wa.forEach(function (aq) { if (aq.RefID === oldAdmId) aq.NamaPenerima = meU.nama_lengkap; });
+        if (user.role === 'bendahara') {
+          if (p.nama_lengkap && String(p.nama_lengkap).trim()) {
+            var oldAdmId = meU.id_anggota;
+            meU.nama_lengkap = String(p.nama_lengkap).trim();
+            if (oldAdmId === 'MP-ADM-DL-0001') {
+              var newAdmId = 'MP-ADM-' + extractInitials(meU.nama_lengkap) + '-0001';
+              if (newAdmId !== oldAdmId && !DB_STATE.members.some(function (x) { return x.id_anggota === newAdmId; })) {
+                meU.id_anggota = newAdmId;
+                DB_STATE.savings.forEach(function (s) { if (s.id_anggota === oldAdmId) { s.id_anggota = newAdmId; s.nama_anggota = meU.nama_lengkap; } });
+                DB_STATE.products.forEach(function (pr) { if (pr.pengaju_id === oldAdmId) { pr.pengaju_id = newAdmId; pr.pengaju_nama = meU.nama_lengkap; } });
+                DB_STATE.crm.forEach(function (ck) { if (ck.RefID === oldAdmId) { ck.RefID = newAdmId; ck.Nama = meU.nama_lengkap; } });
+              }
             }
+            DB_STATE.pengurus.forEach(function (st) {
+              if (st.jabatan.toUpperCase().indexOf('BENDAHARA') > -1) {
+                st.nama = meU.nama_lengkap;
+                if (p.foto_url) st.foto_url = p.foto_url;
+              }
+            });
           }
-          DB_STATE.pengurus.forEach(function (st) {
-            if (st.jabatan.toUpperCase().indexOf('BENDAHARA') > -1) {
-              st.nama = meU.nama_lengkap;
-              if (p.foto_url) st.foto_url = p.foto_url;
-            }
-          });
+          if (p.jabatan_struktural !== undefined) meU.jabatan_struktural = String(p.jabatan_struktural).trim();
+        } else if (p.nama_lengkap && String(p.nama_lengkap).trim() !== meU.nama_lengkap) {
+          throw { code: 'NAME_LOCKED', message: 'Nama akun terkunci. Gunakan pengajuan perubahan nama ke Super Admin.' };
         }
         if (p.alamat !== undefined) meU.alamat = String(p.alamat).trim();
-        if (p.no_wa) meU.no_wa = hp08(p.no_wa);
-        if (p.foto_url) meU.foto_url = p.foto_url;
+        if (p.no_wa && String(p.no_wa).trim()) meU.no_wa = validateDemoWa(p.no_wa).hp08;
+        if (p.foto_url && p.foto_url !== meU.foto_url) {
+          var cntF = Number(meU.foto_ganti_count) || 0;
+          if (user.role !== 'bendahara' && cntF >= 2) {
+            throw { code: 'PHOTO_LIMIT', message: 'Batas pergantian foto mandiri (maksimal 2 kali) telah habis.' };
+          }
+          meU.foto_url = p.foto_url;
+          if (user.role !== 'bendahara') meU.foto_ganti_count = cntF + 1;
+        }
         var tokU = signDemoToken({ u: meU.id_anggota, r: meU.role, n: meU.nama_lengkap, i: Date.now(), x: Date.now() + 3 * 3600000 });
         persist();
         return { ok: true, data: { user: safeProfile(meU), token: tokU, pesan: 'Profil & identitas berhasil diperbarui!' } };
+      }
+
+      if (action === 'auth.requestNameChange') {
+        var meR = DB_STATE.members.filter(function (x) { return x.id_anggota === user.id; })[0];
+        if (!meR) throw { code: 'NOT_FOUND', message: 'Akun tidak ditemukan.' };
+        var usul = String(p.nama_ajuan || '').trim();
+        if (usul.length < 2) throw { code: 'VALIDATION', message: 'Nama baru minimal 2 karakter.' };
+        meR.nama_ajuan = usul;
+        persist();
+        return { ok: true, data: { user: safeProfile(meR), pesan: 'Pengajuan perubahan nama menjadi "' + usul + '" telah dikirim ke Super Admin.' } };
       }
 
       if (action === 'admin.resetMemberPin') {
@@ -678,23 +754,39 @@
       }
 
       if (action === 'products.submit') {
-        requireRoles(['anggota', 'pengawas']);
+        requireRoles(['bendahara', 'anggota', 'pengawas']);
+        var isSup = user.role === 'bendahara';
         var hrg = Number(String(p.harga || '0').replace(/\D/g, '')) || 0;
         var nib = String(p.no_nib || '').replace(/\D/g, '');
         if (!p.nama_produk || hrg < 1000) throw { code: 'VALIDATION', message: 'Nama produk dan harga minimal Rp 1.000 wajib diisi.' };
         if (nib && nib.length !== 13) throw { code: 'VALIDATION', message: 'Nomor NIB (OSS) harus tepat 13 digit angka.' };
         var meP = DB_STATE.members.filter(function (x) { return x.id_anggota === user.id; })[0];
         var pid = 'PRD-' + Date.now().toString().slice(-5);
+        var waPrd = (isSup && p.penjual_wa) ? validateDemoWa(p.penjual_wa).hp62 : (meP ? hp62(meP.no_wa) : '6281234567890');
+        var nmPenjual = (isSup && p.penjual_nama) ? String(p.penjual_nama).trim() : (meP ? meP.nama_lengkap : user.nama);
+        var stAwal = isSup ? 'approved' : 'pending';
         DB_STATE.products.push({
           id_produk: pid, nama_produk: String(p.nama_produk).trim(), kategori: p.kategori || 'kuliner', harga: hrg,
           deskripsi: String(p.deskripsi || '').trim(),
           foto_url: p.foto_base64 || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80',
-          no_nib: nib, no_halal: String(p.no_halal || '').slice(0, 20), no_bpom: String(p.no_bpom || '').slice(0, 20),
-          pengaju_id: user.id, pengaju_nama: meP ? meP.nama_lengkap : user.nama, whatsapp: meP ? hp62(meP.no_wa) : '6281234567890',
-          status: 'pending', dibuat_pada: nowStr()
+          no_nib: nib,
+          no_halal: String(p.no_halal || '').slice(0, 25),
+          no_bpom: String(p.no_bpom || '').slice(0, 30),
+          sop_produk: String(p.sop_produk || '').slice(0, 350),
+          pengaju_id: user.id, pengaju_nama: nmPenjual, whatsapp: waPrd,
+          status: stAwal, dibuat_pada: nowStr()
         });
         persist();
-        return { ok: true, data: { id_produk: pid, pesan: 'Produk berhasil diajukan dan akan ditinjau oleh Pengurus Koperasi (Bendahara).' } };
+        return {
+          ok: true,
+          data: {
+            id_produk: pid,
+            status: stAwal,
+            pesan: isSup
+              ? 'Produk UMKM berhasil ditambahkan dan langsung tayang di Etalase Landing Page!'
+              : 'Produk berhasil diajukan dan akan ditinjau oleh Pengurus Koperasi (Bendahara).'
+          }
+        };
       }
 
       if (action === 'products.review') {

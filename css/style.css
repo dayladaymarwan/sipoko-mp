@@ -112,9 +112,15 @@ html.dark #appShell {
   background: rgba(42, 30, 77, 0.54);
   border: 1px solid rgba(201, 194, 227, 0.22);
   backdrop-filter: blur(12px);
-  border-radius: 16px;
-  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  padding: 0.8rem 0.85rem;
   transition: transform 0.2s ease, border-color 0.2s ease;
+}
+@media (min-width: 640px) {
+  .ws-glass-kpi {
+    border-radius: 16px;
+    padding: 1.1rem 1.2rem;
+  }
 }
 .ws-glass-kpi:hover {
   transform: translateY(-2px);
@@ -122,9 +128,9 @@ html.dark #appShell {
 }
 
 .ws-kpi-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
   background: rgba(139, 124, 199, 0.24);
   border: 1px solid rgba(201, 194, 227, 0.22);
   color: #C9C2E3;
@@ -132,6 +138,13 @@ html.dark #appShell {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .ws-kpi-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
 }
 
 .app-main-area {
@@ -199,7 +212,48 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
 }
 
 /* =========================================================
+ * MOBILE HORIZONTAL SCROLL-SNAP CAROUSELS (< 768px)
+ * Berlaku untuk Pilar Potensi Desa, Struktur Pengurus, Etalase UMKM, & Kartu Saldo Mobile
+ * ========================================================= */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-snap-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.875rem !important;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .mobile-snap-row::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-snap-row > article,
+  .mobile-snap-row > .snap-card-item {
+    flex: 0 0 78vw;
+    max-width: 292px;
+    scroll-snap-align: start;
+  }
+  .mobile-snap-row > .col-span-full {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* =========================================================
  * REVISI POIN 2: DESAIN BARU JAJARAN PENGURUS ("MEET THE TEAM" POSTER - GAMBAR 2)
+ * Mobile: Horizontal Swipe Proporsional | Desktop: 3-4 Kolom Pilar Vertikal
  * ========================================================= */
 .team-poster-section {
   background: radial-gradient(circle at 50% 15%, #581023 0%, #2C0712 58%, #1A030A 100%);
@@ -209,15 +263,9 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
 
 .team-pillar-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   align-items: end;
-}
-
-@media (min-width: 640px) {
-  .team-pillar-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 1024px) {
@@ -238,13 +286,30 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 390px;
+  min-height: 360px;
   transition: transform 0.28s ease;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: none;
 }
 
+@media (max-width: 767px) {
+  #teamPosterGrid.mobile-snap-row {
+    align-items: stretch;
+  }
+  #teamPosterGrid.mobile-snap-row > .team-pillar-card {
+    flex: 0 0 216px;
+    max-width: 66vw;
+    min-height: 292px;
+    border-radius: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    scroll-snap-align: start;
+  }
+}
+
 @media (min-width: 1024px) {
+  .team-pillar-card {
+    min-height: 390px;
+  }
   .team-pillar-card.elevated {
     min-height: 445px;
   }
@@ -270,9 +335,14 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
 .team-pillar-photo-wrap {
   position: relative;
   width: 100%;
-  height: 255px;
+  height: 186px;
   margin-top: auto;
   overflow: hidden;
+}
+@media (min-width: 768px) {
+  .team-pillar-photo-wrap {
+    height: 250px;
+  }
 }
 
 .team-pillar-photo-wrap::after {
@@ -381,11 +451,17 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
   }
 }
 .hero-metric-item {
-  padding: 1.15rem 1.35rem;
+  padding: 0.85rem 1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.3rem;
+  gap: 0.2rem;
+}
+@media (min-width: 640px) {
+  .hero-metric-item {
+    padding: 1.15rem 1.35rem;
+    gap: 0.3rem;
+  }
 }
 .hero-metric-item + .hero-metric-item {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -396,10 +472,11 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
   }
 }
 
-/* Mobile Touch Target & Table Safety */
+/* Mobile Form Touch Target Safety (tanpa merusak swatch bulat / ikon kecil) */
 @media (max-width: 639px) {
-  button, a[role="button"], input, select {
-    min-height: 44px;
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  select {
+    min-height: 42px;
   }
 }
 
@@ -567,14 +644,24 @@ html.dark .kdmp-card-front * {
     height: 54mm !important;
     max-width: none !important;
     box-shadow: none !important;
+    margin: 4mm auto !important;
     page-break-inside: avoid;
+    break-inside: avoid;
   }
   body.is-printing-target .officer-id-frame {
-    width: 64mm !important;
-    height: 101.4mm !important;
+    width: 54mm !important;
+    height: 85.6mm !important;
     max-width: none !important;
-    margin: 0 auto !important;
+    margin: 4mm auto !important;
     box-shadow: none !important;
+    border: none !important;
     page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  body.is-printing-target #cardPrintArea > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6mm !important;
   }
 }
