@@ -399,7 +399,7 @@
           throw { code: 'AUTH_FAILED', message: bf.until > Date.now() ? 'Akun dikunci 60 detik karena 5x gagal login.' : ('ID Anggota/NIK atau PIN tidak sesuai. (Percobaan ' + bf.n + '/5)') };
         }
         delete DB_STATE.brute[idIn.toUpperCase()];
-        var tok = signDemoToken({ u: found.id_anggota, r: found.role, n: found.nama_lengkap, i: Date.now(), x: Date.now() + 12 * 3600000 });
+        var tok = signDemoToken({ u: found.id_anggota, r: found.role, n: found.nama_lengkap, i: Date.now(), x: Date.now() + 3 * 3600000 });
         return { ok: true, data: { token: tok, user: safeProfile(found) } };
       }
 
@@ -573,7 +573,7 @@
         meC.pin_hash = hashSync(p.pin_baru, meC.pin_salt);
         meC.custom_pin = true;
         DB_STATE.revoked[meC.id_anggota] = Date.now();
-        var newTok = signDemoToken({ u: meC.id_anggota, r: meC.role, n: meC.nama_lengkap, i: Date.now() + 2, x: Date.now() + 12 * 3600000 });
+        var newTok = signDemoToken({ u: meC.id_anggota, r: meC.role, n: meC.nama_lengkap, i: Date.now() + 2, x: Date.now() + 3 * 3600000 });
         persist();
         return { ok: true, data: { pesan: 'Kata sandi / PIN berhasil diperbarui & sesi lama dicabut!', token: newTok } };
       }
@@ -606,7 +606,7 @@
         if (p.alamat !== undefined) meU.alamat = String(p.alamat).trim();
         if (p.no_wa) meU.no_wa = hp08(p.no_wa);
         if (p.foto_url) meU.foto_url = p.foto_url;
-        var tokU = signDemoToken({ u: meU.id_anggota, r: meU.role, n: meU.nama_lengkap, i: Date.now(), x: Date.now() + 12 * 3600000 });
+        var tokU = signDemoToken({ u: meU.id_anggota, r: meU.role, n: meU.nama_lengkap, i: Date.now(), x: Date.now() + 3 * 3600000 });
         persist();
         return { ok: true, data: { user: safeProfile(meU), token: tokU, pesan: 'Profil & identitas berhasil diperbarui!' } };
       }

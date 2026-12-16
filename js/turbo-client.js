@@ -63,7 +63,7 @@
 
   var Sesi = {
     KEY: 'sipoko_mp_sesi_v26',
-    IDLE_MS: 30 * 60 * 1000,
+    IDLE_MS: 3 * 60 * 60 * 1000,
     uid: 'publik',
     _setRaw: function (val) {
       try { localStorage.setItem(this.KEY, val); } catch (e) {}

@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/style.css?v=2.7.0" />
+  <link rel="stylesheet" href="./css/style.css?v=2.7.2" />
 
   <!-- Export Libraries (Deferred for Non-Blocking Render) -->
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -1298,30 +1298,30 @@
         </button>
       </div>
 
-      <form onsubmit="App.handleRegisterSubmit(event)" class="p-6 space-y-3.5 max-h-[84vh] overflow-y-auto">
+      <form id="formRegisterMember" autocomplete="off" onsubmit="App.handleRegisterSubmit(event)" class="p-6 space-y-3.5 max-h-[84vh] overflow-y-auto">
         <input type="hidden" id="regModeInput" value="self" />
         <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
           <div class="text-[11px] text-emerald-900">
             <strong class="font-jakarta block">Pratinjau ID Anggota &amp; PIN Otomatis</strong>
             <span>Kode unik berbasis peran + inisial nama agar tidak bentrok.</span>
           </div>
-          <span id="regIdPreviewBadge" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 font-mono text-xs font-extrabold text-emerald-800 shrink-0">MP-ANG-MBR-0005</span>
+          <span id="regIdPreviewBadge" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 font-mono text-xs font-extrabold text-emerald-800 shrink-0">MP-ANG-MBR-AUTO</span>
         </div>
         <div>
           <label for="regNama" class="block font-jakarta text-xs font-bold mb-1">Nama Lengkap Sesuai KTP</label>
-          <input type="text" id="regNama" required oninput="App.updateRegIdPreview()" placeholder="Nama lengkap..." class="w-full min-h-[42px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+          <input type="text" id="regNama" autocomplete="off" required oninput="App.updateRegIdPreview()" placeholder="Nama lengkap..." class="w-full min-h-[42px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
         </div>
         <div>
           <label for="regNik" class="block font-jakarta text-xs font-bold mb-1">NIK KTP (16 Digit Angka)</label>
-          <input type="text" id="regNik" required maxlength="16" pattern="\d{16}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,16)" placeholder="16 digit NIK" class="w-full min-h-[42px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
+          <input type="text" id="regNik" autocomplete="off" required maxlength="16" pattern="\d{16}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,16)" placeholder="16 digit NIK" class="w-full min-h-[42px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono" />
         </div>
         <div>
           <label for="regWa" class="block font-jakarta text-xs font-bold mb-1">Nomor WhatsApp Aktif</label>
-          <input type="tel" id="regWa" required placeholder="081234567890" class="w-full min-h-[42px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+          <input type="tel" id="regWa" autocomplete="off" required placeholder="081234567890" class="w-full min-h-[42px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
         </div>
         <div>
           <label for="regAlamat" class="block font-jakarta text-xs font-bold mb-1">Alamat Dusun / RT / RW</label>
-          <input type="text" id="regAlamat" required placeholder="Dusun Krajan RW 02" class="w-full min-h-[42px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+          <input type="text" id="regAlamat" autocomplete="off" required placeholder="Dusun Krajan RW 02" class="w-full min-h-[42px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
         </div>
 
         <!-- Opsi Tambahan Khusus Bendahara (Kategori Pengurus / Pengawas + Kotak Jabatan Otomatis) -->
@@ -1592,9 +1592,9 @@
       if (ic) ic.textContent = show ? 'visibility_off' : 'visibility';
     });
   </script>
-  <script src="./js/config.js?v=2.7.0"></script>
-  <script src="./js/demo-adapter.js?v=2.7.0"></script>
-  <script src="./js/turbo-client.js?v=2.7.0"></script>
-  <script src="./js/app.js?v=2.7.0"></script>
+  <script src="./js/config.js?v=2.7.2"></script>
+  <script src="./js/demo-adapter.js?v=2.7.2"></script>
+  <script src="./js/turbo-client.js?v=2.7.2"></script>
+  <script src="./js/app.js?v=2.7.2"></script>
 </body>
 </html>

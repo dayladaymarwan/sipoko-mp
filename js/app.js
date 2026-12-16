@@ -1096,7 +1096,25 @@
     }
   }
 
+  function resetRegisterFormFields() {
+    STATE.tempRegPhoto = '';
+    var frm = el('formRegisterMember');
+    if (frm && frm.reset) frm.reset();
+    ['regNama', 'regNik', 'regWa', 'regAlamat', 'fileRegPhoto'].forEach(function (id) {
+      if (el(id)) el(id).value = '';
+    });
+    if (el('regRoleCategory')) el('regRoleCategory').value = 'anggota';
+    if (el('regJabatanBox')) el('regJabatanBox').classList.add('hidden');
+    if (el('regJabatanSelect')) el('regJabatanSelect').innerHTML = '';
+    if (el('regSetorPokok')) el('regSetorPokok').checked = true;
+    if (el('regPhotoStatus')) el('regPhotoStatus').innerText = 'Belum dipilih';
+  }
+
   function closeAllModals() {
+    var regModal = el('registerModal');
+    if (regModal && !regModal.classList.contains('hidden')) {
+      resetRegisterFormFields();
+    }
     document.querySelectorAll('.modal-backdrop, #mobileAppDrawer').forEach(function (m) {
       m.classList.add('hidden');
       m.classList.remove('flex');
@@ -1107,19 +1125,25 @@
     if (e.key === 'Escape') closeAllModals();
   });
 
-  // Idle Session Timer (30 Menit Auto-Logout)
+  // Idle Session Timer (3 Jam Auto-Logout + Sinkronisasi Aktivitas)
   var idleHandle = null;
+  var lastIdleSync = 0;
   function touchIdle() {
     if (!STATE.user) return;
+    var now = Date.now();
+    if (now - lastIdleSync > 20000) {
+      lastIdleSync = now;
+      if (typeof Sesi !== 'undefined' && Sesi.perbaruiAktivitas) Sesi.perbaruiAktivitas(STATE.view);
+    }
     clearTimeout(idleHandle);
     idleHandle = setTimeout(function () {
       if (STATE.user) {
         App.handleLogout();
-        toast('Sesi ditutup otomatis karena tidak ada aktivitas selama 30 menit.', 'info');
+        toast('Sesi ditutup otomatis setelah 3 jam demi keamanan akun.', 'info');
       }
-    }, 30 * 60 * 1000);
+    }, 3 * 60 * 60 * 1000);
   }
-  ['click', 'keydown', 'touchstart'].forEach(function (ev) {
+  ['click', 'keydown', 'touchstart', 'mousemove', 'scroll'].forEach(function (ev) {
     document.addEventListener(ev, touchIdle, { passive: true });
   });
 
@@ -1535,29 +1559,26 @@
       var isSelf = el('regModeInput') && el('regModeInput').value === 'self';
       var cat = (!isSelf && el('regRoleCategory')) ? el('regRoleCategory').value : 'anggota';
       var prefix = cat === 'pengawas' ? 'PGW' : (cat === 'pengurus' ? 'PGR' : 'ANG');
-      var seq = ('0000' + ((STATE.members ? STATE.members.length : 4) + 1)).slice(-4);
+      var seq = isSelf ? 'AUTO' : ('0000' + ((STATE.members ? STATE.members.length : 4) + 1)).slice(-4);
       badge.innerText = 'MP-' + prefix + '-' + ini + '-' + seq;
     },
 
     openSelfRegisterModal: function () {
-      STATE.tempRegPhoto = '';
+      resetRegisterFormFields();
       el('regModeInput').value = 'self';
       el('regModalTitle').innerText = 'Daftar Anggota Mandiri Koperasi';
       el('regAdminExtraFields').classList.add('hidden');
-      el('regPhotoStatus').innerText = 'Belum dipilih';
       this.updateRegIdPreview();
       showModal('registerModal');
     },
 
     openRegisterMemberModal: function () {
       if (!STATE.user || STATE.user.role !== 'bendahara') return;
-      STATE.tempRegPhoto = '';
+      resetRegisterFormFields();
       el('regModeInput').value = 'admin';
       el('regModalTitle').innerText = 'Tambah Anggota / Pengurus / Pengawas';
       el('regAdminExtraFields').classList.remove('hidden');
-      if (el('regRoleCategory')) el('regRoleCategory').value = 'anggota';
       this.onRegCategoryChange();
-      el('regPhotoStatus').innerText = 'Belum dipilih';
       showModal('registerModal');
     },
 
