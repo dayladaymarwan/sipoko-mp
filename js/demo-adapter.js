@@ -164,9 +164,11 @@
         card_member_accent: '#C8102E',
         card_member_bg_front: '',
         card_member_bg_back: '',
+        card_member_bg_opacity: '15',
         card_officer_accent1: '#B45309',
         card_officer_accent2: '#1E1B4B',
         card_officer_bg: '',
+        card_officer_bg_opacity: '20',
         notif_wa_aktif: 'YA'
       },
       potensi: [
@@ -580,8 +582,20 @@
         var meU = DB_STATE.members.filter(function (x) { return x.id_anggota === user.id; })[0];
         if (!meU) throw { code: 'NOT_FOUND', message: 'Akun tidak ditemukan.' };
         if (user.role === 'bendahara' && p.nama_lengkap) {
+          var oldAdmId = meU.id_anggota;
           meU.nama_lengkap = String(p.nama_lengkap).trim();
           if (p.jabatan_struktural !== undefined) meU.jabatan_struktural = String(p.jabatan_struktural).trim();
+          if (String(oldAdmId).indexOf('MP-ADM-') === 0) {
+            var mSeq = String(oldAdmId).match(/(\d+)$/);
+            var newAdmId = 'MP-ADM-' + extractInitials(meU.nama_lengkap) + '-' + (mSeq ? mSeq[1] : '0001');
+            if (newAdmId !== oldAdmId && !DB_STATE.members.some(function (x) { return x.id_anggota === newAdmId; })) {
+              meU.id_anggota = newAdmId;
+              DB_STATE.savings.forEach(function (s) { if (s.id_anggota === oldAdmId) { s.id_anggota = newAdmId; s.nama_anggota = meU.nama_lengkap; } });
+              DB_STATE.products.forEach(function (pr) { if (pr.pengaju_id === oldAdmId) { pr.pengaju_id = newAdmId; pr.pengaju_nama = meU.nama_lengkap; } });
+              DB_STATE.crm.forEach(function (ck) { if (ck.RefID === oldAdmId) { ck.RefID = newAdmId; ck.Nama = meU.nama_lengkap; } });
+              DB_STATE.antrian_wa.forEach(function (aq) { if (aq.RefID === oldAdmId) aq.NamaPenerima = meU.nama_lengkap; });
+            }
+          }
           DB_STATE.pengurus.forEach(function (st) {
             if (st.jabatan.toUpperCase().indexOf('BENDAHARA') > -1) {
               st.nama = meU.nama_lengkap;

@@ -148,13 +148,14 @@
     var namaKop = cfg.nama_koperasi || 'KOPERASI DESA MERAH PUTIH';
     var desa = cfg.nama_desa || 'KELURAHAN SUKAMAJU';
     var ahu = cfg.nomor_ahu || 'AHU-0022726.AH.01.29.TAHUN 2026';
-    var bgCustom = cfg.card_member_bg_front ? 'background-image:url(\'' + esc(cfg.card_member_bg_front) + '\');background-size:cover;background-position:center;' : '';
+    var bgOp = (cfg.card_member_bg_opacity !== undefined && cfg.card_member_bg_opacity !== '') ? (Number(cfg.card_member_bg_opacity) / 100) : 0.15;
+    var bgCustom = cfg.card_member_bg_front ? 'background-image:url(\'' + esc(cfg.card_member_bg_front) + '\');background-size:cover;background-position:center;opacity:' + bgOp + ';' : '';
     var tglGabung = (member && member.tanggal_gabung) || (cfg.tahun_aktif ? ('01 Januari ' + cfg.tahun_aktif) : '01 Januari 2026');
     var clsFrame = mini ? 'kdmp-mini-card kdmp-card-front keep-light' : 'kdmp-card-frame kdmp-card-front keep-light';
 
     return ''
       + '<div class="' + clsFrame + ' p-3.5 sm:p-4 flex flex-col justify-between text-left">'
-      + (bgCustom ? '<div class="absolute inset-0 opacity-15 pointer-events-none" style="' + bgCustom + '"></div>' : '')
+      + (bgCustom ? '<div class="absolute inset-0 pointer-events-none" style="' + bgCustom + '"></div>' : '')
       // Pita Geometris Merah Sudut Kanan Atas & Gelombang Bawah (Persis Gambar 3)
       + '<svg class="absolute top-0 right-0 w-20 h-16 pointer-events-none" viewBox="0 0 100 80" preserveAspectRatio="none">'
       + '  <polygon points="35,0 100,0 100,65" fill="' + esc(accent) + '"/>'
@@ -237,34 +238,35 @@
     var jabatan = (member.jabatan_struktural || (member.role === 'pengawas' ? 'DEWAN PENGAWAS' : member.role === 'bendahara' ? 'BENDAHARA' : 'PENGURUS')).toUpperCase();
     var kategoriPita = member.role === 'pengawas' ? 'PENGAWAS' : 'PENGURUS';
     var bgLayer = cfg.card_officer_bg || avatarUrl(member);
+    var offOp = (cfg.card_officer_bg_opacity !== undefined && cfg.card_officer_bg_opacity !== '') ? (Number(cfg.card_officer_bg_opacity) / 100) : 0.20;
 
     return ''
-      + '<div class="officer-id-frame p-3.5 flex flex-col justify-between text-left" style="background:linear-gradient(165deg,' + esc(c1) + ' 0%,' + esc(c2) + ' 72%,#090B1A 100%)">'
+      + '<div class="officer-id-frame p-3 flex flex-col justify-between text-left" style="background:linear-gradient(165deg,' + esc(c1) + ' 0%,' + esc(c2) + ' 72%,#090B1A 100%)">'
       // Watermark Potret Latar Halus (Gaya Gambar 4)
-      + '  <div class="absolute inset-0 bg-cover bg-top opacity-20 mix-blend-luminosity pointer-events-none" style="background-image:url(\'' + esc(bgLayer) + '\')"></div>'
+      + '  <div class="absolute inset-0 bg-cover bg-top mix-blend-luminosity pointer-events-none" style="background-image:url(\'' + esc(bgLayer) + '\');opacity:' + offOp + '"></div>'
       // Lubang Slot Lanyard di Tengah Atas
-      + '  <div class="relative z-20 mx-auto w-10 h-2 rounded-full bg-black/45 border border-white/25 mb-1"></div>'
+      + '  <div class="relative z-20 mx-auto w-10 h-1.5 rounded-full bg-black/45 border border-white/25 mb-1"></div>'
 
       // Baris Atas: Lencana Putih Logo Kiri + Pita Sudut Kanan
-      + '  <div class="relative z-20 flex items-start justify-between gap-2">'
-      + '    <div class="bg-white keep-light text-navy-midnight rounded-full pl-1 pr-2.5 py-0.5 flex items-center gap-1.5 shadow-md max-w-[145px]">'
-      + '      <img src="' + esc(logo) + '" alt="Logo" width="22" height="22" class="w-5 h-5 rounded-full object-contain"/>'
-      + '      <span class="font-jakarta text-[7.5px] font-extrabold leading-tight truncate keep-dark-ink">' + esc(namaKop) + '</span>'
+      + '  <div class="relative z-20 flex items-center justify-between gap-1.5">'
+      + '    <div class="keep-light rounded-full pl-1 pr-2 py-0.5 flex items-center gap-1.5 shadow-md min-w-0 flex-1" style="background:#FFFFFF;color:#0E1027">'
+      + '      <img src="' + esc(logo) + '" alt="Logo" width="20" height="20" class="w-5 h-5 rounded-full object-contain shrink-0"/>'
+      + '      <span class="font-jakarta text-[7.5px] font-extrabold leading-tight truncate" style="color:#0E1027">' + esc(namaKop) + '</span>'
       + '    </div>'
-      + '    <span class="px-2 py-0.5 rounded-md bg-white/20 backdrop-blur-sm border border-white/30 font-jakarta text-[8.5px] font-extrabold tracking-wider uppercase">' + esc(kategoriPita) + '</span>'
+      + '    <span class="px-2 py-0.5 rounded-md bg-white/20 backdrop-blur-sm border border-white/30 font-jakarta text-[8px] font-extrabold tracking-wider uppercase text-white shrink-0">' + esc(kategoriPita) + '</span>'
       + '  </div>'
 
-      // Area Tengah: Jabatan Vertikal di Kiri + Foto Potret Utama di Kanan/Tengah
-      + '  <div class="relative z-20 flex items-center justify-between gap-2 my-auto py-2">'
-      + '    <div class="officer-vertical-role font-jakarta text-sm font-extrabold uppercase text-white tracking-widest pl-0.5 max-h-44 overflow-hidden">'
-      +        esc(jabatan)
+      // Area Tengah: Jabatan Vertikal di Kiri (rotate -90deg agar tajam di PDF) + Foto Potret Utama di Kanan
+      + '  <div class="relative z-20 flex items-center justify-between gap-1.5 my-auto py-1.5">'
+      + '    <div class="officer-vertical-role-wrap">'
+      + '      <div class="officer-vertical-role font-jakarta text-[10.5px] font-extrabold uppercase text-white">' + esc(jabatan) + '</div>'
       + '    </div>'
-      + '    <div class="w-36 h-44 rounded-2xl overflow-hidden border-2 border-white/70 shadow-xl bg-slate-800 shrink-0">'
-      + '      <img src="' + esc(avatarUrl(member)) + '" alt="Potret ' + esc(member.nama_lengkap) + '" width="144" height="176" class="w-full h-full object-cover object-top"/>'
+      + '    <div class="flex-1 max-w-[152px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-white/80 shadow-xl bg-slate-800">'
+      + '      <img src="' + esc(avatarUrl(member)) + '" alt="Potret ' + esc(member.nama_lengkap) + '" width="240" height="300" class="w-full h-full object-cover object-top"/>'
       + '    </div>'
       + '  </div>'
 
-      // Nameplate Pill Bagian Bawah (Persis Komposisi Gambar 4)
+      // Nameplate Pill Bagian Bawah
       + '  <div class="relative z-20 text-center space-y-1">'
       + '    <div class="rounded-full py-1.5 px-3 shadow-lg border border-white/40" style="background:linear-gradient(90deg,' + esc(c1) + ',#D97706)">'
       + '      <div class="font-jakarta text-xs font-extrabold uppercase tracking-wide text-white truncate">' + esc(member.nama_lengkap) + '</div>'
@@ -686,10 +688,10 @@
     };
     if (el('cashflowBarsContainer')) {
       el('cashflowBarsContainer').innerHTML =
-        barRow('Akumulasi Simpanan Pokok', k.total_pokok, 'bg-emerald-600') +
-        barRow('Akumulasi Simpanan Wajib', k.total_wajib, 'bg-blue-600') +
-        barRow('Simpanan Sukarela Anggota', k.total_sukarela, 'bg-amber-500') +
-        barRow('Total Pengeluaran & Beban Operasional', k.total_beban, 'bg-primary-bright');
+        barRow('Akumulasi Simpanan Pokok', k.total_pokok, 'bg-[#5A3B8C]') +
+        barRow('Akumulasi Simpanan Wajib', k.total_wajib, 'bg-[#8B7CC7]') +
+        barRow('Simpanan Sukarela Anggota', k.total_sukarela, 'bg-emerald-500') +
+        barRow('Total Pengeluaran & Beban Operasional', k.total_beban, 'bg-red-600');
     }
 
     // REVISI POIN 1: Render Kartu Live di Dashboard berdasarkan pengguna yang sedang login & desain template aktif!
@@ -859,6 +861,16 @@
       if (el('cardAccentColorInput')) el('cardAccentColorInput').value = STATE.settings.card_member_accent || '#C8102E';
       if (el('officerColor1Input')) el('officerColor1Input').value = STATE.settings.card_officer_accent1 || '#B45309';
       if (el('officerColor2Input')) el('officerColor2Input').value = STATE.settings.card_officer_accent2 || '#1E1B4B';
+      if (el('cardCoopNameInput')) el('cardCoopNameInput').value = STATE.settings.nama_koperasi || '';
+      if (el('cardDesaNameInput')) el('cardDesaNameInput').value = STATE.settings.nama_desa || '';
+      if (el('cardSubTextInput')) el('cardSubTextInput').value = STATE.settings.nomor_ahu || '';
+      if (el('cardWebInput')) el('cardWebInput').value = STATE.settings.web_koperasi || '';
+      var mOp = STATE.settings.card_member_bg_opacity !== undefined && STATE.settings.card_member_bg_opacity !== '' ? STATE.settings.card_member_bg_opacity : '15';
+      var oOp = STATE.settings.card_officer_bg_opacity !== undefined && STATE.settings.card_officer_bg_opacity !== '' ? STATE.settings.card_officer_bg_opacity : '20';
+      if (el('cardMemberOpacityInput')) el('cardMemberOpacityInput').value = mOp;
+      if (el('cardMemberOpacityVal')) el('cardMemberOpacityVal').innerText = mOp + '%';
+      if (el('cardOfficerOpacityInput')) el('cardOfficerOpacityInput').value = oOp;
+      if (el('cardOfficerOpacityVal')) el('cardOfficerOpacityVal').innerText = oOp + '%';
 
       switchCardKind(STATE.cardKind);
       showModal('cardStudioModal');
@@ -1012,7 +1024,18 @@
     var p = (STATE.potensi || [])[idx];
     if (!p) return;
     if (el('potJudul')) el('potJudul').value = p.judul || '';
-    if (el('potKategori')) el('potKategori').value = p.kategori || '';
+    if (el('potKategori')) {
+      var selPot = el('potKategori');
+      var curCat = p.kategori || 'Pertanian & Perkebunan';
+      var foundOpt = Array.from(selPot.options || []).some(function (o) { return o.value === curCat; });
+      if (!foundOpt && curCat) {
+        var opt = document.createElement('option');
+        opt.value = curCat;
+        opt.textContent = curCat;
+        selPot.appendChild(opt);
+      }
+      selPot.value = curCat;
+    }
     if (el('potSingkat')) el('potSingkat').value = p.deskripsi_singkat || '';
     if (el('potLengkap')) el('potLengkap').value = p.deskripsi_lengkap || '';
     if (el('potImgPreview')) el('potImgPreview').src = p.gambar || '';
@@ -1352,7 +1375,7 @@
     },
 
     handleProfilePhotoSelect: function (input) {
-      compressImage(input.files[0], 600, 0.85, function (b64) {
+      compressImage(input.files[0], 1200, 0.94, function (b64) {
         STATE.tempProfPhoto = b64;
         el('profPhotoPreview').src = b64;
       });
@@ -1429,13 +1452,26 @@
       STATE.settings.card_member_accent = el('cardAccentColorInput').value;
       STATE.settings.card_officer_accent1 = el('officerColor1Input').value;
       STATE.settings.card_officer_accent2 = el('officerColor2Input').value;
+      if (el('cardCoopNameInput')) STATE.settings.nama_koperasi = el('cardCoopNameInput').value;
+      if (el('cardDesaNameInput')) STATE.settings.nama_desa = el('cardDesaNameInput').value;
+      if (el('cardSubTextInput')) STATE.settings.nomor_ahu = el('cardSubTextInput').value;
+      if (el('cardWebInput')) STATE.settings.web_koperasi = el('cardWebInput').value;
+      if (el('cardMemberOpacityInput')) {
+        STATE.settings.card_member_bg_opacity = el('cardMemberOpacityInput').value;
+        if (el('cardMemberOpacityVal')) el('cardMemberOpacityVal').innerText = el('cardMemberOpacityInput').value + '%';
+      }
+      if (el('cardOfficerOpacityInput')) {
+        STATE.settings.card_officer_bg_opacity = el('cardOfficerOpacityInput').value;
+        if (el('cardOfficerOpacityVal')) el('cardOfficerOpacityVal').innerText = el('cardOfficerOpacityInput').value + '%';
+      }
+      applyBrandingAndLanding();
       renderCardStudioPreview();
       renderDashboardAndPortal();
     },
 
     handleCardCustomImage: function (input, settingKey) {
       if (!STATE.user || STATE.user.role !== 'bendahara') return;
-      compressImage(input.files[0], 1000, 0.85, function (b64) {
+      compressImage(input.files[0], 1400, 0.94, function (b64) {
         STATE.settings[settingKey] = b64;
         applyBrandingAndLanding();
         renderCardStudioPreview();
@@ -1526,7 +1562,7 @@
     },
 
     handleRegPhotoSelect: function (input) {
-      compressImage(input.files[0], 600, 0.85, function (b64) {
+      compressImage(input.files[0], 1200, 0.94, function (b64) {
         STATE.tempRegPhoto = b64;
         el('regPhotoStatus').innerText = 'Foto siap digunakan';
       });
@@ -1580,7 +1616,7 @@
     },
 
     onAdmEditFoto: function (inp) {
-      compressImage(inp.files[0], 600, 0.85, function (b64) { STATE.editingMemberPhoto = b64; });
+      compressImage(inp.files[0], 1200, 0.94, function (b64) { STATE.editingMemberPhoto = b64; });
     },
 
     submitEditMemberAdmin: function (e, idAnggota) {
@@ -1912,6 +1948,15 @@
       if (!p) return;
       p.judul = el('potJudul').value;
       p.kategori = el('potKategori').value;
+      var iconMap = {
+        'Pertanian & Perkebunan': 'agriculture',
+        'Kuliner & Olahan Pangan': 'restaurant_menu',
+        'Kerajinan & Kriya Desa': 'palette',
+        'Peternakan & Perikanan': 'pets',
+        'Wisata & Jasa Desa': 'tour',
+        'Perdagangan & UMKM': 'storefront'
+      };
+      if (iconMap[p.kategori]) p.icon = iconMap[p.kategori];
       p.deskripsi_singkat = el('potSingkat').value;
       p.deskripsi_lengkap = el('potLengkap').value;
     },
@@ -2034,14 +2079,15 @@
     exportActiveCardPDF: function () {
       if (typeof html2pdf === 'undefined') { toast('Pustaka PDF sedang dimuat, coba sesaat lagi.', 'error'); return; }
       var target = el('cardPrintArea');
-      toast('Menyiapkan berkas PDF kartu...', 'info');
+      toast('Menyiapkan berkas PDF kartu kualitas HD...', 'info');
       html2pdf().set({
-        margin: 10,
+        margin: [10, 10, 10, 10],
         filename: 'Kartu_Identitas_SIPOKO_' + (STATE.user ? STATE.user.id_anggota : 'KMP') + '.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      }).from(target).save().then(function () { toast('PDF Kartu berhasil diunduh!', 'success'); });
+        image: { type: 'jpeg', quality: 0.99 },
+        html2canvas: { scale: 4, useCORS: true, allowTaint: true, backgroundColor: '#FFFFFF', scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all'] }
+      }).from(target).save().then(function () { toast('PDF Kartu HD berhasil diunduh!', 'success'); });
     },
 
     exportMembersExcel: function () {

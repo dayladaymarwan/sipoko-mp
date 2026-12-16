@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/style.css?v=2.7.0" />
 
   <!-- Export Libraries (Deferred for Non-Blocking Render) -->
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -251,21 +251,35 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- 2. INTERNAL APPLICATION SHELL (Desktop Pill Dock + Mobile Bottom)   -->
+  <!-- 2. INTERNAL APPLICATION SHELL (Stitch Launchly + Violet-Indigo)     -->
   <!-- =================================================================== -->
-  <div id="appShell" class="hidden min-h-screen w-full bg-cream-village">
+  <div id="appShell" class="hidden min-h-screen w-full">
 
-    <!-- DESKTOP FLOATING PILL SIDEBAR (lg and up) -->
-    <aside aria-label="Menu Samping Aplikasi" class="hidden lg:flex fixed left-5 top-5 bottom-5 w-20 z-50 flex-col items-center py-5 bg-navy-midnight rounded-3xl shadow-2xl border border-white/10">
-      <button type="button" onclick="App.goHomeInApp()" aria-label="Beranda Aplikasi" title="Beranda Aplikasi" class="w-12 h-12 rounded-2xl bg-white p-1 mb-5 shadow-md hover:scale-105 transition-transform">
-        <img id="sidebarLogoImg" src="./assets/logos/logo-2.jpg" alt="Logo Aplikasi" width="40" height="40" class="w-full h-full object-contain rounded-xl" />
+    <!-- DESKTOP FULL LEFT SIDEBAR (240px, #0E0B1D) -->
+    <aside aria-label="Menu Samping Aplikasi" class="ws-sidebar hidden lg:flex fixed left-0 top-0 bottom-0 w-[240px] z-50 flex-col py-5 px-3.5 shadow-2xl">
+      <button type="button" onclick="App.goHomeInApp()" aria-label="Beranda Aplikasi" class="flex items-center gap-3 px-2 mb-6 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-white p-1 shadow-md shrink-0 group-hover:scale-105 transition-transform">
+          <img id="sidebarLogoImg" src="./assets/logos/logo-2.jpg" alt="Logo Aplikasi" width="36" height="36" class="w-full h-full object-contain rounded-lg" />
+        </div>
+        <div class="min-w-0">
+          <strong class="font-jakarta text-sm font-extrabold text-white block truncate tracking-tight">SIPOKO-MP</strong>
+          <span class="text-[11px] text-[#C9C2E3] block truncate">Koperasi Merah Putih</span>
+        </div>
       </button>
 
-      <nav id="desktopSidebarNav" class="flex-1 flex flex-col items-center gap-2.5 w-full px-2 overflow-y-auto"></nav>
+      <nav id="desktopSidebarNav" class="flex-1 flex flex-col gap-1.5 w-full overflow-y-auto pr-0.5"></nav>
 
-      <div class="pt-3 border-t border-white/10 w-full flex flex-col items-center">
-        <button type="button" onclick="App.handleLogout()" aria-label="Keluar dari Akun" title="Keluar Akun" class="w-11 h-11 rounded-2xl text-slate-400 hover:bg-red-500/20 hover:text-red-300 flex items-center justify-center transition-colors">
-          <span class="material-symbols-outlined text-[21px]" aria-hidden="true">logout</span>
+      <div class="pt-3 mt-3 border-t border-white/10 space-y-2">
+        <button type="button" onclick="App.openProfileModal()" class="w-full p-2.5 rounded-xl bg-[#2A1E4D]/80 hover:bg-[#2A1E4D] border border-[#C9C2E3]/15 flex items-center gap-2.5 text-left transition-colors">
+          <div id="sidebarUserAvatar" class="w-8 h-8 rounded-lg bg-[#5A3B8C] text-white font-jakarta font-extrabold text-xs flex items-center justify-center overflow-hidden shrink-0">U</div>
+          <div class="min-w-0 flex-1">
+            <div id="sidebarUserName" class="font-jakarta text-xs font-bold text-white truncate">Pengguna</div>
+            <div id="sidebarUserRole" class="text-[10px] text-[#C9C2E3] truncate">PERAN</div>
+          </div>
+        </button>
+        <button type="button" onclick="App.handleLogout()" aria-label="Keluar dari Akun" class="w-full min-h-[40px] px-3 rounded-xl text-[#C9C2E3] hover:bg-red-500/15 hover:text-red-300 flex items-center gap-2.5 font-jakarta text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Keluar</span>
         </button>
       </div>
     </aside>
@@ -274,176 +288,186 @@
     <nav id="mobileBottomNav" aria-label="Navigasi Bawah Seluler" class="lg:hidden mobile-bottom-nav grid grid-cols-5 px-1"></nav>
 
     <!-- MAIN WORKSPACE AREA -->
-    <div class="app-main-area max-w-[1440px] mx-auto flex flex-col min-h-screen">
-      <!-- Top App Bar -->
-      <header class="w-full bg-white rounded-2xl px-4 sm:px-6 py-3 mb-5 flex items-center justify-between gap-2 shadow-sm border border-slate-200/80">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button type="button" onclick="App.goHomeInApp()" class="lg:hidden w-9 h-9 rounded-xl bg-white border border-slate-200 p-0.5 shrink-0" aria-label="Beranda Aplikasi">
-            <img id="mobileHeaderLogo" src="./assets/logos/logo-2.jpg" alt="" width="32" height="32" class="w-full h-full object-contain rounded-lg" />
-          </button>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <strong id="appHeaderTitle" class="font-jakarta text-sm sm:text-base font-extrabold text-navy-midnight truncate">SIPOKO-MP</strong>
-              <span id="roleBadgeHeader" class="font-jakarta text-[10px] bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-bold uppercase">BENDAHARA</span>
-            </div>
-            <span id="appHeaderSub" class="text-[11px] text-slate-500 block truncate">Koperasi Desa Merah Putih</span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- REVISI POIN 5: Studio Kartu & Setor Simpanan HANYA untuk Bendahara Super Admin -->
-          <button type="button" id="btnTopStudioKartu" onclick="App.openCardStudio(true)" class="hidden md:inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-full bg-navy-midnight hover:bg-primary text-white font-jakarta text-xs font-bold transition-colors">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">badge</span>
-            <span>Studio Kartu</span>
-          </button>
-
-          <button type="button" id="btnTopSetorSimpanan" onclick="App.openSimpananModal()" class="hidden sm:inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-full bg-primary-bright hover:bg-primary text-white font-jakarta text-xs font-bold transition-colors">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_circle</span>
-            <span>Setor Simpanan</span>
-          </button>
-
-          <button type="button" onclick="App.toggleDarkMode()" aria-label="Ubah Mode Gelap atau Terang" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-midnight flex items-center justify-center border border-slate-200">
-            <span class="material-symbols-outlined theme-icon text-[19px]" aria-hidden="true">dark_mode</span>
-          </button>
-
-          <!-- Tombol Profil, Ganti Sandi, & Ganti Nama Super Admin (Revisi Poin 7) -->
-          <button type="button" onclick="App.openProfileModal()" class="min-h-[42px] pl-2.5 pr-2 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center gap-2 transition-colors" title="Pengaturan Profil &amp; Ganti Kata Sandi">
-            <div class="text-right hidden sm:block max-w-[140px]">
-              <div id="topUserName" class="font-jakarta text-xs font-extrabold text-navy-midnight truncate">Pengguna</div>
-              <div id="topUserRoleDesc" class="font-jakarta text-[10px] text-primary font-bold truncate">PERAN</div>
-            </div>
-            <div id="topUserAvatar" class="w-8 h-8 rounded-full bg-primary text-white font-jakarta font-extrabold text-xs flex items-center justify-center overflow-hidden shrink-0">U</div>
-          </button>
-        </div>
-      </header>
-
-      <!-- Role Banner Notice -->
-      <div id="roleBannerNotice" class="hidden mb-5 p-3.5 rounded-2xl border text-xs font-jakarta font-bold"></div>
-
-      <!-- =============================================================== -->
-      <!-- VIEW A: DASHBOARD UTAMA (Bendahara & Pengawas)                  -->
-      <!-- =============================================================== -->
-      <section id="view-dashboard" class="workspace-view flex flex-col gap-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h1 id="greetingHeadline" class="font-jakarta text-xl sm:text-2xl font-extrabold text-navy-midnight">Halo!</h1>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Ringkasan buku kas berimbang, rasio keuangan, dan kartu identitas aktif Anda.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-xs font-jakarta font-bold text-navy-midnight border border-slate-200">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>Tahun Buku <span id="badgeActiveYear">2026</span></span>
-            </span>
-            <!-- REVISI POIN 5: Tombol Ajukan UMKM untuk Pengawas & Tombol Landing Page HANYA untuk Bendahara -->
-            <button type="button" id="btnDashUmkmSubmit" onclick="App.openUmkmModal()" class="hidden items-center gap-1.5 min-h-[38px] px-4 rounded-full bg-primary-bright hover:bg-primary text-xs font-jakarta font-bold text-white shadow-sm">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_business</span>
-              <span>Ajukan Produk UMKM</span>
-            </button>
-            <button type="button" id="btnDashLanding" onclick="App.navigate('landing')" class="hidden items-center gap-1 min-h-[38px] px-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-xs font-jakarta font-bold text-navy-midnight">
-              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">public</span>
-              <span>Lihat Landing Page</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 4 Kartu Metrik Utama -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-            <span class="font-jakarta text-[11px] uppercase font-bold text-slate-500">Kas Masuk Bulan Ini</span>
-            <div id="metricKasMasuk" class="font-jakarta text-2xl font-extrabold text-navy-midnight tabular-nums mt-1">Rp 0</div>
-            <span class="text-[11px] text-emerald-700 font-semibold mt-3 block">Arus Masuk Buku Kas</span>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-            <span class="font-jakarta text-[11px] uppercase font-bold text-slate-500">Anggota Terdaftar</span>
-            <div id="metricAnggota" class="font-jakarta text-2xl font-extrabold text-navy-midnight tabular-nums mt-1">0 Jiwa</div>
-            <span class="text-[11px] text-slate-500 font-semibold mt-3 block">NIK Tervalidasi Unik</span>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-            <span class="font-jakarta text-[11px] uppercase font-bold text-slate-500">Beban Operasional</span>
-            <div id="metricBeban" class="font-jakarta text-2xl font-extrabold text-kredit-flow tabular-nums mt-1">Rp 0</div>
-            <span class="text-[11px] text-slate-500 font-semibold mt-3 block">Akumulasi Pengeluaran</span>
-          </div>
-          <div class="bg-navy-midnight keep-light text-white rounded-2xl p-5 shadow-md">
-            <span class="font-jakarta text-[11px] uppercase font-bold text-amber-300">Saldo Kas Utama</span>
-            <div id="metricKasUtama" class="font-jakarta text-2xl font-extrabold text-white tabular-nums mt-1">Rp 0</div>
-            <span class="text-[11px] text-emerald-300 font-semibold mt-3 block">Tunai + Rekening Bank</span>
-          </div>
-        </div>
-
-        <!-- Baris Tengah: Ringkasan Arus Kas & Proyeksi SHU -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div>
-                <h2 class="font-jakarta text-base sm:text-lg font-extrabold text-navy-midnight">Perbandingan Simpanan &amp; Arus Kas</h2>
-                <p class="text-xs text-slate-500">Komposisi Simpanan Pokok, Simpanan Wajib, Sukarela, dan Pengeluaran</p>
+    <div class="app-main-area flex flex-col min-h-screen">
+      <!-- TOP GRADIENT HERO BAR (Stitch Reference) -->
+      <div class="ws-hero-band px-4 sm:px-6 lg:px-8 pt-4 pb-6 text-white">
+        <div class="max-w-[1320px] mx-auto space-y-5">
+          <!-- Top App Bar -->
+          <header class="flex items-center justify-between gap-2.5 flex-wrap">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button type="button" onclick="App.goHomeInApp()" class="lg:hidden w-9 h-9 rounded-xl bg-white p-0.5 shrink-0" aria-label="Beranda Aplikasi">
+                <img id="mobileHeaderLogo" src="./assets/logos/logo-2.jpg" alt="" width="32" height="32" class="w-full h-full object-contain rounded-lg" />
+              </button>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <strong id="appHeaderTitle" class="font-jakarta text-sm sm:text-base font-extrabold text-white truncate">SIPOKO-MP</strong>
+                  <span id="roleBadgeHeader" class="font-jakarta text-[10px] bg-[#5A3B8C] border border-[#C9C2E3]/25 text-white px-2.5 py-0.5 rounded-full font-bold uppercase">BENDAHARA</span>
+                </div>
+                <span id="appHeaderSub" class="text-[11px] text-[#C9C2E3] block truncate">Koperasi Desa Merah Putih</span>
               </div>
-              <button type="button" onclick="App.openNeracaModal()" class="min-h-[40px] px-4 rounded-xl bg-navy-midnight hover:bg-primary text-white font-jakarta text-xs font-bold">
-                Buka Neraca Saldo
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+              <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-[#C9C2E3]/20 text-xs font-jakarta font-bold text-white">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Tahun Buku <span id="badgeActiveYear">2026</span></span>
+              </span>
+
+              <button type="button" id="btnTopStudioKartu" onclick="App.openCardStudio(true)" class="hidden md:inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-[#C9C2E3]/25 text-white font-jakarta text-xs font-bold transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">badge</span>
+                <span>Studio Kartu</span>
+              </button>
+
+              <button type="button" id="btnTopSetorSimpanan" onclick="App.openSimpananModal()" class="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-[#EFEAFF] hover:bg-white text-[#2A1E4D] font-jakarta text-xs font-extrabold shadow-sm transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_circle</span>
+                <span>Setor Simpanan</span>
+              </button>
+
+              <button type="button" onclick="App.toggleDarkMode()" aria-label="Ubah Mode Gelap atau Terang" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-[#C9C2E3]/25">
+                <span class="material-symbols-outlined theme-icon text-[19px]" aria-hidden="true">dark_mode</span>
+              </button>
+
+              <button type="button" onclick="App.openProfileModal()" class="min-h-[40px] pl-2.5 pr-1.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-[#C9C2E3]/25 flex items-center gap-2 transition-colors" title="Pengaturan Profil &amp; Ganti Kata Sandi">
+                <div class="text-right hidden sm:block max-w-[130px]">
+                  <div id="topUserName" class="font-jakarta text-xs font-extrabold text-white truncate">Pengguna</div>
+                  <div id="topUserRoleDesc" class="font-jakarta text-[10px] text-[#C9C2E3] font-semibold truncate">PERAN</div>
+                </div>
+                <div id="topUserAvatar" class="w-8 h-8 rounded-full bg-[#8B7CC7] text-white font-jakarta font-extrabold text-xs flex items-center justify-center overflow-hidden shrink-0">U</div>
               </button>
             </div>
-            <div id="cashflowBarsContainer" class="space-y-3 pt-1"></div>
+          </header>
+
+          <!-- Greeting Row (Visible on Dashboard) -->
+          <div id="wsHeroGreetingRow" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div>
+              <h1 id="greetingHeadline" class="font-jakarta text-xl sm:text-2xl font-extrabold text-white tracking-tight">Halo!</h1>
+              <p class="text-xs sm:text-sm text-[#C9C2E3] mt-0.5">Ringkasan buku kas berimbang, rasio keuangan, dan kartu identitas aktif Anda.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btnDashUmkmSubmit" onclick="App.openUmkmModal()" class="hidden items-center gap-1.5 min-h-[38px] px-4 rounded-full bg-[#EFEAFF] hover:bg-white text-xs font-jakarta font-extrabold text-[#2A1E4D] shadow-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_business</span>
+                <span>Ajukan Produk UMKM</span>
+              </button>
+              <button type="button" id="btnDashLanding" onclick="App.navigate('landing')" class="hidden items-center gap-1.5 min-h-[38px] px-4 rounded-full bg-white/10 hover:bg-white/20 border border-[#C9C2E3]/25 text-xs font-jakarta font-bold text-white">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">public</span>
+                <span>Lihat Landing Page</span>
+              </button>
+            </div>
           </div>
 
-          <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-4">
-            <div>
-              <h2 class="font-jakarta text-base sm:text-lg font-extrabold text-navy-midnight">Estimasi SHU Tahun Berjalan</h2>
-              <p class="text-xs text-slate-500">Selisih pendapatan usaha terhadap beban operasional</p>
-              <div class="mt-4 space-y-2.5 text-xs">
-                <div class="flex justify-between p-3 rounded-xl bg-slate-50">
-                  <span class="text-slate-600 font-semibold">Total Pendapatan</span>
-                  <strong id="dashPendapatan" class="font-jakarta font-extrabold text-navy-midnight tabular-nums">Rp 0</strong>
-                </div>
-                <div class="flex justify-between p-3 rounded-xl bg-slate-50">
-                  <span class="text-slate-600 font-semibold">Total Beban</span>
-                  <strong id="dashBeban" class="font-jakarta font-extrabold text-kredit-flow tabular-nums">Rp 0</strong>
-                </div>
-                <div class="flex justify-between p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-                  <span class="text-emerald-900 font-bold">Surplus / SHU Bersih</span>
-                  <strong id="dashShuNetto" class="font-jakarta font-extrabold text-emerald-700 tabular-nums">Rp 0</strong>
-                </div>
+          <!-- 4 Glassmorphic KPI Cards inside Hero Band (Visible on Dashboard) -->
+          <div id="wsHeroKpiRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">
+            <div class="ws-glass-kpi flex items-start gap-3">
+              <div class="ws-kpi-icon"><span class="material-symbols-outlined text-[20px]">payments</span></div>
+              <div class="min-w-0">
+                <span class="font-jakarta text-[11px] font-semibold text-[#C9C2E3] block">Kas Masuk Bulan Ini</span>
+                <div id="metricKasMasuk" class="font-jakarta text-xl sm:text-2xl font-extrabold text-white tabular-nums mt-0.5 truncate">Rp 0</div>
+                <span class="text-[11px] text-emerald-300 font-semibold mt-1 block">Arus Masuk Buku Kas</span>
               </div>
             </div>
-            <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
-              <span>Pengawas Aktif:</span>
-              <strong id="dashPengawasName" class="text-navy-midnight">-</strong>
+            <div class="ws-glass-kpi flex items-start gap-3">
+              <div class="ws-kpi-icon"><span class="material-symbols-outlined text-[20px]">group</span></div>
+              <div class="min-w-0">
+                <span class="font-jakarta text-[11px] font-semibold text-[#C9C2E3] block">Anggota Terdaftar</span>
+                <div id="metricAnggota" class="font-jakarta text-xl sm:text-2xl font-extrabold text-white tabular-nums mt-0.5 truncate">0 Jiwa</div>
+                <span class="text-[11px] text-[#C9C2E3] mt-1 block">NIK Tervalidasi Unik</span>
+              </div>
+            </div>
+            <div class="ws-glass-kpi flex items-start gap-3">
+              <div class="ws-kpi-icon"><span class="material-symbols-outlined text-[20px]">receipt_long</span></div>
+              <div class="min-w-0">
+                <span class="font-jakarta text-[11px] font-semibold text-[#C9C2E3] block">Beban Operasional</span>
+                <div id="metricBeban" class="font-jakarta text-xl sm:text-2xl font-extrabold text-white tabular-nums mt-0.5 truncate">Rp 0</div>
+                <span class="text-[11px] text-amber-300 mt-1 block">Akumulasi Pengeluaran</span>
+              </div>
+            </div>
+            <div class="ws-glass-kpi flex items-start gap-3">
+              <div class="ws-kpi-icon"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span></div>
+              <div class="min-w-0">
+                <span class="font-jakarta text-[11px] font-semibold text-[#C9C2E3] block">Saldo Kas Utama</span>
+                <div id="metricKasUtama" class="font-jakarta text-xl sm:text-2xl font-extrabold text-white tabular-nums mt-0.5 truncate">Rp 0</div>
+                <span class="text-[11px] text-emerald-300 font-semibold mt-1 block">Tunai + Rekening Bank</span>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Baris Bawah: REVISI POIN 1 (Kartu Mengikuti Nama Akun Login & Template Desain Super Admin) + Jurnal Terkini -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-primary font-jakarta text-[10px] font-bold uppercase">Identitas Resmi Login</span>
-                <span class="text-[11px] font-mono text-slate-400">ISO CR80 / ID</span>
+      <!-- WORKSPACE CONTENT BODY -->
+      <div class="max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div id="roleBannerNotice" class="hidden mb-5 p-3.5 rounded-2xl border text-xs font-jakarta font-bold"></div>
+
+        <!-- VIEW A: DASHBOARD UTAMA (Bendahara & Pengawas) -->
+        <section id="view-dashboard" class="workspace-view flex flex-col gap-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 border border-[#E4E0F0] shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="font-jakarta text-base sm:text-lg font-extrabold text-navy-midnight">Perbandingan Simpanan &amp; Arus Kas</h2>
+                  <p class="text-xs text-slate-500">Komposisi Simpanan Pokok, Simpanan Wajib, Sukarela, dan Pengeluaran</p>
+                </div>
+                <button type="button" onclick="App.openNeracaModal()" class="min-h-[40px] px-4 rounded-full bg-[#5A3B8C] hover:bg-[#422273] text-white font-jakarta text-xs font-bold transition-colors">
+                  Buka Neraca Saldo
+                </button>
               </div>
-              <h2 class="font-jakarta text-base sm:text-lg font-extrabold text-navy-midnight mt-1">Kartu Identitas Digital Saya</h2>
-              <p class="text-xs text-slate-500">Menampilkan nama akun yang sedang login dengan desain resmi koperasi.</p>
+              <div id="cashflowBarsContainer" class="space-y-3 pt-1"></div>
             </div>
 
-            <!-- Live Mini Card Rendered Dynamically by App.renderDashboardMiniCard() -->
-            <div id="dashLiveCardMount" class="flex justify-center py-1"></div>
-
-            <button type="button" id="btnDashCardAction" onclick="App.handleDashboardCardButton()" class="w-full min-h-[44px] rounded-full bg-primary-bright hover:bg-primary text-white font-jakarta text-xs font-bold shadow-sm transition-colors flex items-center justify-center gap-2">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
-              <span id="lblDashCardAction">Lihat &amp; Cetak Kartu Saya</span>
-            </button>
-          </div>
-
-          <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 border border-[#E4E0F0] shadow-sm flex flex-col justify-between space-y-4">
               <div>
-                <h2 class="font-jakarta text-base sm:text-lg font-extrabold text-navy-midnight">Mutasi Jurnal Terkini</h2>
-                <p class="text-xs text-slate-500">Pencatatan kas masuk &amp; pengeluaran terbaru</p>
+                <h2 class="font-jakarta text-base sm:text-lg font-extrabold text-navy-midnight">Estimasi SHU Tahun Berjalan</h2>
+                <p class="text-xs text-slate-500">Selisih pendapatan usaha terhadap beban operasional</p>
+                <div class="mt-4 space-y-2.5 text-xs">
+                  <div class="flex justify-between p-3 rounded-xl bg-slate-50">
+                    <span class="text-slate-600 font-semibold">Total Pendapatan</span>
+                    <strong id="dashPendapatan" class="font-jakarta font-extrabold text-navy-midnight tabular-nums">Rp 0</strong>
+                  </div>
+                  <div class="flex justify-between p-3 rounded-xl bg-slate-50">
+                    <span class="text-slate-600 font-semibold">Total Beban</span>
+                    <strong id="dashBeban" class="font-jakarta font-extrabold text-kredit-flow tabular-nums">Rp 0</strong>
+                  </div>
+                  <div class="flex justify-between p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <span class="text-emerald-900 font-bold">Surplus / SHU Bersih</span>
+                    <strong id="dashShuNetto" class="font-jakarta font-extrabold text-emerald-700 tabular-nums">Rp 0</strong>
+                  </div>
+                </div>
               </div>
-              <button type="button" onclick="App.navigate('jurnal')" class="text-xs font-jakarta font-bold text-primary hover:underline">Lihat Buku Besar</button>
+              <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+                <span>Pengawas Aktif:</span>
+                <strong id="dashPengawasName" class="text-navy-midnight">-</strong>
+              </div>
             </div>
-            <div id="dashRecentJournals" class="space-y-2.5"></div>
           </div>
-        </div>
-      </section>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-[#E4E0F0] shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#EFECFF] text-[#5A3B8C] font-jakarta text-[10px] font-bold uppercase">Identitas Resmi Login</span>
+                  <span class="text-[11px] font-mono text-slate-400">ISO CR80 / ID</span>
+                </div>
+                <h2 class="font-jakarta text-base sm:text-lg font-extrabold text-navy-midnight mt-1">Kartu Identitas Digital Saya</h2>
+                <p class="text-xs text-slate-500">Menampilkan nama akun yang sedang login dengan desain resmi koperasi.</p>
+              </div>
+              <div id="dashLiveCardMount" class="flex justify-center py-1"></div>
+              <button type="button" id="btnDashCardAction" onclick="App.handleDashboardCardButton()" class="w-full min-h-[44px] rounded-full bg-[#5A3B8C] hover:bg-[#422273] text-white font-jakarta text-xs font-bold shadow-sm transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+                <span id="lblDashCardAction">Lihat &amp; Cetak Kartu Saya</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-[#E4E0F0] shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="font-jakarta text-base sm:text-lg font-extrabold text-navy-midnight">Mutasi Jurnal Terkini</h2>
+                  <p class="text-xs text-slate-500">Pencatatan kas masuk &amp; pengeluaran terbaru</p>
+                </div>
+                <button type="button" onclick="App.navigate('jurnal')" class="text-xs font-jakarta font-bold text-[#5A3B8C] hover:underline">Lihat Buku Besar</button>
+              </div>
+              <div id="dashRecentJournals" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
 
       <!-- =============================================================== -->
       <!-- VIEW B: PORTAL ANGGOTA & PENGURUS (Revisi Poin 1, 3, 4, 5, 6)   -->
@@ -876,8 +900,15 @@
                   <input type="text" id="potJudul" oninput="App.syncActivePotensiField()" class="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
                 </div>
                 <div>
-                  <label for="potKategori" class="block font-jakarta text-xs font-bold mb-1">Label Kategori</label>
-                  <input type="text" id="potKategori" oninput="App.syncActivePotensiField()" class="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+                  <label for="potKategori" class="block font-jakarta text-xs font-bold mb-1">Kategori Potensi Desa</label>
+                  <select id="potKategori" onchange="App.syncActivePotensiField()" class="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                    <option value="Pertanian &amp; Perkebunan">Pertanian &amp; Perkebunan</option>
+                    <option value="Kuliner &amp; Olahan Pangan">Kuliner &amp; Olahan Pangan</option>
+                    <option value="Kerajinan &amp; Kriya Desa">Kerajinan &amp; Kriya Desa</option>
+                    <option value="Peternakan &amp; Perikanan">Peternakan &amp; Perikanan</option>
+                    <option value="Wisata &amp; Jasa Desa">Wisata &amp; Jasa Desa</option>
+                    <option value="Perdagangan &amp; UMKM">Perdagangan &amp; UMKM</option>
+                  </select>
                 </div>
               </div>
               <div>
@@ -930,6 +961,7 @@
           </div>
         </div>
       </section>
+      </div>
     </div>
   </div>
 
@@ -1198,6 +1230,39 @@
               </div>
             </div>
           </div>
+
+          <!-- Edit Identitas Teks Kartu & Opacity Latar (Revisi Poin 3) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-200/80 text-xs">
+            <div>
+              <label for="cardCoopNameInput" class="block font-jakarta text-[11px] font-bold mb-1">Nama Koperasi di Kartu</label>
+              <input type="text" id="cardCoopNameInput" oninput="App.onCardDesignInput()" placeholder="KOPERASI DESA MERAH PUTIH" class="w-full min-h-[36px] px-2.5 rounded-lg bg-white border border-slate-300 text-xs font-bold" />
+            </div>
+            <div>
+              <label for="cardDesaNameInput" class="block font-jakarta text-[11px] font-bold mb-1">Kelurahan / Desa</label>
+              <input type="text" id="cardDesaNameInput" oninput="App.onCardDesignInput()" placeholder="KELURAHAN SUKAMAJU" class="w-full min-h-[36px] px-2.5 rounded-lg bg-white border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label for="cardSubTextInput" class="block font-jakarta text-[11px] font-bold mb-1">Keterangan / No. AHU Kartu</label>
+              <input type="text" id="cardSubTextInput" oninput="App.onCardDesignInput()" placeholder="AHU / Keterangan singkat" class="w-full min-h-[36px] px-2.5 rounded-lg bg-white border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label for="cardWebInput" class="block font-jakarta text-[11px] font-bold mb-1">Website / Teks Belakang</label>
+              <input type="text" id="cardWebInput" oninput="App.onCardDesignInput()" placeholder="www.kopdesmp.id" class="w-full min-h-[36px] px-2.5 rounded-lg bg-white border border-slate-300 text-xs" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
+            <div class="flex items-center gap-3 bg-white px-3 py-2 rounded-xl border border-slate-200">
+              <label for="cardMemberOpacityInput" class="font-jakarta text-[11px] font-bold shrink-0">Opacity Latar KTA:</label>
+              <input type="range" id="cardMemberOpacityInput" min="0" max="100" value="15" oninput="App.onCardDesignInput()" class="flex-1 accent-primary cursor-pointer" />
+              <span id="cardMemberOpacityVal" class="font-mono text-[11px] font-bold w-9 text-right">15%</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white px-3 py-2 rounded-xl border border-slate-200">
+              <label for="cardOfficerOpacityInput" class="font-jakarta text-[11px] font-bold shrink-0">Opacity Latar ID Pengurus:</label>
+              <input type="range" id="cardOfficerOpacityInput" min="0" max="100" value="20" oninput="App.onCardDesignInput()" class="flex-1 accent-primary cursor-pointer" />
+              <span id="cardOfficerOpacityVal" class="font-mono text-[11px] font-bold w-9 text-right">20%</span>
+            </div>
+          </div>
         </div>
 
         <!-- AREA CETAK KARTU (Gambar 3 atau Gambar 4 Dirender Dinamis) -->
@@ -1393,9 +1458,11 @@
           <div>
             <label for="umkmKat" class="block font-jakarta text-xs font-bold mb-1">Kategori</label>
             <select id="umkmKat" class="w-full min-h-[42px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
-              <option value="kuliner">Kuliner &amp; Olahan</option>
-              <option value="pertanian">Pertanian &amp; Kebun</option>
-              <option value="kerajinan">Kerajinan Desa</option>
+              <option value="kuliner">Kuliner &amp; Olahan Pangan</option>
+              <option value="pertanian">Pertanian &amp; Perkebunan</option>
+              <option value="kerajinan">Kerajinan &amp; Kriya Desa</option>
+              <option value="peternakan">Peternakan &amp; Perikanan</option>
+              <option value="jasa">Wisata, Jasa, &amp; Lainnya</option>
             </select>
           </div>
           <div>
@@ -1525,9 +1592,9 @@
       if (ic) ic.textContent = show ? 'visibility_off' : 'visibility';
     });
   </script>
-  <script src="./js/config.js"></script>
-  <script src="./js/demo-adapter.js"></script>
-  <script src="./js/turbo-client.js"></script>
-  <script src="./js/app.js"></script>
+  <script src="./js/config.js?v=2.7.0"></script>
+  <script src="./js/demo-adapter.js?v=2.7.0"></script>
+  <script src="./js/turbo-client.js?v=2.7.0"></script>
+  <script src="./js/app.js?v=2.7.0"></script>
 </body>
 </html>
