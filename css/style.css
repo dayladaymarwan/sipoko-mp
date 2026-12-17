@@ -270,11 +270,11 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
 
 @media (min-width: 768px) {
   .team-pillar-grid.cols-1 {
-    grid-template-columns: minmax(0, 320px);
+    grid-template-columns: minmax(0, 310px);
     justify-content: center;
   }
   .team-pillar-grid.cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 300px));
+    grid-template-columns: repeat(2, minmax(0, 295px));
     justify-content: center;
   }
 }
@@ -282,7 +282,7 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
 @media (min-width: 1024px) {
   .team-pillar-grid.cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 980px;
+    max-width: 960px;
     margin-inline: auto;
   }
   .team-pillar-grid.cols-4 {
@@ -292,15 +292,17 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
 
 .team-pillar-card {
   position: relative;
-  border-radius: 18px 18px 0 0;
+  border-radius: 20px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 390px;
-  transition: transform 0.28s ease;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: none;
+  justify-content: flex-end;
+  aspect-ratio: 3 / 4;
+  min-height: 360px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+  background-color: #1A030A;
 }
 
 @media (max-width: 767px) {
@@ -308,67 +310,132 @@ html.dark #appShell .bg-slate-100:not(.keep-light) {
     align-items: stretch;
   }
   #teamPosterGrid.mobile-snap-row > .team-pillar-card {
-    flex: 0 0 78vw;
-    max-width: 295px;
-    min-height: 395px;
-    border-radius: 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    flex: 0 0 74vw;
+    max-width: 285px;
+    min-height: 350px;
     scroll-snap-align: start;
   }
   #teamPosterGrid.mobile-snap-row > .team-pillar-card:only-child {
-    flex: 0 0 84vw;
-    max-width: 330px;
-    min-height: 410px;
+    flex: 0 0 82vw;
+    max-width: 310px;
+    min-height: 380px;
     margin-inline: auto;
   }
 }
 
 @media (min-width: 1024px) {
   .team-pillar-card {
-    min-height: 405px;
+    min-height: 385px;
   }
   .team-pillar-card.elevated {
-    min-height: 455px;
+    transform: translateY(-10px);
   }
 }
 
 .team-pillar-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -10px rgba(0, 0, 0, 0.58);
 }
 
 .pillar-amber {
-  background: linear-gradient(180deg, #9A5B13 0%, #6E3B0C 48%, rgba(44, 7, 18, 0.92) 100%);
+  --pillar-accent: #D97706;
+  --pillar-mid: rgba(120, 62, 12, 0.88);
+  --pillar-base: #2B1306;
 }
 .pillar-rose {
-  background: linear-gradient(180deg, #8F3A4B 0%, #632030 50%, rgba(44, 7, 18, 0.95) 100%);
+  --pillar-accent: #D90429;
+  --pillar-mid: rgba(114, 29, 48, 0.88);
+  --pillar-base: #2A0610;
 }
 .pillar-teal {
-  background: linear-gradient(180deg, #2D6169 0%, #1C3E47 50%, rgba(44, 7, 18, 0.95) 100%);
+  --pillar-accent: #0D9488;
+  --pillar-mid: rgba(24, 68, 76, 0.88);
+  --pillar-base: #091E24;
 }
 .pillar-indigo {
-  background: linear-gradient(180deg, #433878 0%, #27204D 50%, rgba(44, 7, 18, 0.95) 100%);
+  --pillar-accent: #7C3AED;
+  --pillar-mid: rgba(54, 42, 108, 0.88);
+  --pillar-base: #130E2A;
 }
 
-.team-pillar-photo-wrap {
-  position: relative;
-  width: 100%;
-  height: 275px;
-  margin-top: auto;
-  overflow: hidden;
-}
-@media (min-width: 768px) {
-  .team-pillar-photo-wrap {
-    height: 270px;
-  }
-}
-
-.team-pillar-photo-wrap::after {
+.team-pillar-card::before {
   content: '';
   position: absolute;
-  inset: auto 0 0 0;
-  height: 46px;
-  background: linear-gradient(to top, rgba(26, 3, 10, 0.85) 0%, transparent 100%);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--pillar-accent, #D97706);
+  z-index: 30;
+}
+
+.team-pillar-photo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  z-index: 1;
+  transition: transform 0.45s ease;
+}
+
+.team-pillar-card:hover .team-pillar-photo-bg {
+  transform: scale(1.03);
+}
+
+.team-pillar-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(
+    to top,
+    var(--pillar-base, #240610) 0%,
+    var(--pillar-mid, rgba(99, 32, 48, 0.85)) 26%,
+    rgba(20, 4, 10, 0.25) 48%,
+    rgba(0, 0, 0, 0) 68%
+  );
   pointer-events: none;
+}
+
+/* =========================================================
+ * BRANDED LOADING OVERLAY & BUTTON SPINNER
+ * ========================================================= */
+#appLoadingOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #2A1E4D 0%, #0E0B1D 78%);
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+#appLoadingOverlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.sipoko-spinner {
+  width: 58px;
+  height: 58px;
+  border-radius: 9999px;
+  border: 3.5px solid rgba(201, 194, 227, 0.2);
+  border-top-color: #D90429;
+  border-right-color: #F59E0B;
+  animation: sipokoSpin 0.82s linear infinite;
+}
+.btn-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #FFFFFF;
+  animation: sipokoSpin 0.7s linear infinite;
+}
+@keyframes sipokoSpin {
+  to { transform: rotate(360deg); }
 }
 
 .team-footer-pill {

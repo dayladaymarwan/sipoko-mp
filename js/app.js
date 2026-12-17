@@ -284,10 +284,45 @@
       + '</div>';
   }
 
+  var LANDING_SNAP_KEY = 'sipoko_mp_landing_snap_v1';
+  var DEFAULT_HERO_IMG = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80';
+
+  function setAppLoading(show, text) {
+    var ov = el('appLoadingOverlay');
+    if (!ov) return;
+    if (text && el('appLoaderText')) el('appLoaderText').innerText = text;
+    if (show) ov.classList.remove('is-hidden');
+    else ov.classList.add('is-hidden');
+  }
+
+  function saveLandingSnapshot(statsObj) {
+    try {
+      var prev = {};
+      try { prev = JSON.parse(localStorage.getItem(LANDING_SNAP_KEY) || '{}') || {}; } catch (e0) {}
+      localStorage.setItem(LANDING_SNAP_KEY, JSON.stringify({
+        settings: STATE.settings || {},
+        potensi: STATE.potensi || [],
+        pengurus: STATE.pengurus || [],
+        produk: STATE.products || [],
+        stats: statsObj || prev.stats || null,
+        ts: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function loadLandingSnapshot() {
+    try {
+      var raw = localStorage.getItem(LANDING_SNAP_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   // =========================================================
   // RENDER LANDING PAGE & JAJARAN PENGURUS BARU (GAMBAR 2)
   // =========================================================
-  function applyBrandingAndLanding() {
+  function applyBrandingAndLanding(allowDefaultHero) {
     var cfg = STATE.settings || {};
     var logo = cfg.logo_url || './assets/logos/logo-2.jpg';
     var fav = cfg.favicon_url || logo;
@@ -298,7 +333,7 @@
     if (favEl) favEl.href = fav;
     if (appIconEl) appIconEl.href = fav;
 
-    ['landingLogoImg', 'footerLogoImg', 'sidebarLogoImg', 'mobileHeaderLogo', 'loginModalLogo', 'cmsLogoPreview'].forEach(function (id) {
+    ['landingLogoImg', 'footerLogoImg', 'sidebarLogoImg', 'mobileHeaderLogo', 'loginModalLogo', 'cmsLogoPreview', 'appLoaderLogo'].forEach(function (id) {
       var img = el(id);
       if (img) img.src = logo;
     });
@@ -310,11 +345,21 @@
     if (el('landingDesaName')) el('landingDesaName').innerText = desa;
     if (el('footerCoopName')) el('footerCoopName').innerText = kop;
     if (el('appHeaderSub')) el('appHeaderSub').innerText = kop;
+    if (el('appLoaderTitle')) el('appLoaderTitle').innerText = kop;
     if (el('neracaCoopTitle')) el('neracaCoopTitle').innerText = 'LAPORAN NERACA SALDO ' + kop;
     if (el('footerWebText')) el('footerWebText').innerText = cfg.web_koperasi || 'www.kopdesmp.id';
     if (el('heroHeadlineEl') && cfg.hero_headline) el('heroHeadlineEl').innerText = cfg.hero_headline;
     if (el('heroSubheadlineEl') && cfg.hero_subheadline) el('heroSubheadlineEl').innerText = cfg.hero_subheadline;
-    if (el('heroImageEl') && cfg.hero_image_url) el('heroImageEl').src = cfg.hero_image_url;
+
+    var heroImg = el('heroImageEl');
+    if (heroImg) {
+      var targetHero = cfg.hero_image_url || (allowDefaultHero ? DEFAULT_HERO_IMG : '');
+      if (targetHero) {
+        if (heroImg.getAttribute('src') !== targetHero) heroImg.src = targetHero;
+        heroImg.classList.remove('opacity-0');
+        heroImg.classList.add('opacity-40');
+      }
+    }
 
     if (el('footerAlamat') && cfg.footer_alamat) el('footerAlamat').innerText = cfg.footer_alamat;
     if (el('footerEmail') && cfg.footer_email) el('footerEmail').innerText = cfg.footer_email;
@@ -394,14 +439,13 @@
 
       return ''
         + '<article class="team-pillar-card ' + esc(pillarCls) + (isCenterElevated ? ' elevated' : '') + '">'
-        + '  <div class="p-5 sm:p-6 pb-2 sm:pb-3 z-10">'
-        + '    <h3 class="font-jakarta text-2xl sm:text-[26px] font-extrabold text-white leading-[1.12] tracking-tight">'
+        + '  <img src="' + esc(t.foto_url || avatarUrl({ nama_lengkap: t.nama })) + '" alt="' + esc(t.nama) + '" width="400" height="533" loading="lazy" class="team-pillar-photo-bg"/>'
+        + '  <div class="team-pillar-scrim"></div>'
+        + '  <div class="relative z-20 p-5 sm:p-6 pt-16 mt-auto text-left">'
+        + '    <h3 class="font-jakarta text-xl sm:text-2xl font-extrabold text-white leading-[1.12] tracking-tight drop-shadow">'
         +        esc(line1) + (line2 ? '<br/>' + esc(line2) : '')
         + '    </h3>'
-        + (jabDisplay ? ('    <p class="font-inter text-xs sm:text-[13px] text-white/85 font-medium mt-2">' + esc(jabDisplay) + '</p>') : '')
-        + '  </div>'
-        + '  <div class="team-pillar-photo-wrap">'
-        + '    <img src="' + esc(t.foto_url || avatarUrl({ nama_lengkap: t.nama })) + '" alt="' + esc(t.nama) + '" width="400" height="360" loading="lazy" class="w-full h-full object-cover object-top"/>'
+        + (jabDisplay ? ('    <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 font-jakarta text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider text-white">' + esc(jabDisplay) + '</span>') : '')
         + '  </div>'
         + '</article>';
     }).join('');
@@ -1279,14 +1323,40 @@
       document.documentElement.classList.toggle('dark', isDark);
       document.querySelectorAll('.theme-icon').forEach(function (ic) { ic.innerText = isDark ? 'light_mode' : 'dark_mode'; });
 
+      var savedSesi = Sesi.baca();
+      var snap = loadLandingSnapshot();
+      var loaderReleased = false;
+      var releaseLoader = function (delayMs) {
+        if (loaderReleased) return;
+        loaderReleased = true;
+        setTimeout(function () { setAppLoading(false); }, delayMs || 0);
+      };
+      // Pengaman maksimal 5 detik agar overlay loading tidak pernah macet
+      setTimeout(function () { releaseLoader(0); }, 5000);
+
+      // 0. Hidrasi Instan dari Snapshot Lokal (Anti-Flash Gambar Hero/Logo Saat Refresh!)
+      if (snap) {
+        STATE.settings = Object.assign({}, STATE.settings, snap.settings || {});
+        if (Array.isArray(snap.potensi)) STATE.potensi = snap.potensi;
+        if (Array.isArray(snap.pengurus)) STATE.pengurus = snap.pengurus;
+        if (Array.isArray(snap.produk)) STATE.products = snap.produk;
+        if (snap.stats) {
+          if (el('statTotalKas')) el('statTotalKas').innerText = rp(snap.stats.total_kas);
+          if (el('statTotalAnggota')) el('statTotalAnggota').innerText = snap.stats.total_anggota + ' Orang';
+          if (el('statTotalProduk')) el('statTotalProduk').innerText = snap.stats.total_produk + ' Produk';
+        }
+        applyBrandingAndLanding(false);
+        if (!savedSesi) releaseLoader(240);
+      }
+
       if (API.isLiveGas()) {
         if (el('demoQuickLoginBox')) el('demoQuickLoginBox').classList.add('hidden');
         API.hangatkan('boot');
       }
 
-      // 1. Load Public Landing Data
+      // 1. Load Public Landing Data (Sinkronisasi Segar dari Server & Simpan Snapshot)
       Q('public.landing').then(function (d) {
-        if (!d) return;
+        if (!d) { releaseLoader(100); return; }
         STATE.settings = Object.assign({}, STATE.settings, d.settings || {});
         STATE.potensi = d.potensi || [];
         STATE.pengurus = d.pengurus || [];
@@ -1296,12 +1366,17 @@
           if (el('statTotalAnggota')) el('statTotalAnggota').innerText = d.stats.total_anggota + ' Orang';
           if (el('statTotalProduk')) el('statTotalProduk').innerText = d.stats.total_produk + ' Produk';
         }
-        applyBrandingAndLanding();
-      }).catch(function () {});
+        applyBrandingAndLanding(true);
+        saveLandingSnapshot(d.stats);
+        releaseLoader(150);
+      }).catch(function () {
+        applyBrandingAndLanding(true);
+        releaseLoader(100);
+      });
 
       // 2. Restore Active Session on F5 Refresh (Zero Waiting - Revisi Poin 8 & Turbo2 §4.3)
-      var savedSesi = Sesi.baca();
       if (savedSesi && savedSesi.token && savedSesi.user) {
+        setAppLoading(true, 'Memulihkan sesi portal Anda...');
         API.token = savedSesi.token;
         STATE.user = savedSesi.user;
         window.Turbo.Data.pulihkanSesi();
@@ -1310,6 +1385,7 @@
           ? savedSesi.view
           : (savedSesi.user.role === 'anggota' ? 'member-portal' : 'dashboard');
         navigate(startView);
+        releaseLoader(280);
 
         // Revalidasi sesi diam-diam di latar
         API.panggil('auth.boot', {}, { diam: true }).then(function (b) {
@@ -1319,7 +1395,8 @@
           STATE.badges = b.badges || STATE.badges;
           STATE.rahasia = b.rahasia || null;
           Sesi.simpan(API.token, STATE.user, STATE.view);
-          applyBrandingAndLanding();
+          applyBrandingAndLanding(true);
+          saveLandingSnapshot();
           renderNavigationShell();
         }).catch(function () {});
       }
@@ -1416,11 +1493,17 @@
       el('loginPin').value = pin;
     },
 
-    // Turbo2 §4.3: Login + Boot + Summary dalam 1 perjalanan jaringan (_sesudah)!
+    // Turbo2 §4.3: Login + Boot + Summary dalam 1 perjalanan jaringan (_sesudah) + Loading Overlay!
     handleLoginSubmit: function (e) {
       e.preventDefault();
       var id = el('loginIdentifier').value.trim();
       var pin = el('loginPin').value.trim();
+      var btn = el('btnLoginSubmit');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="btn-spinner"></span><span>Memverifikasi Akun...</span>';
+      }
+      setAppLoading(true, 'Sedang masuk ke Portal SIPOKO-MP...');
       window.Turbo.Data.hapusSemua();
 
       T('auth.login', { identifier: id, pin: pin }, {
@@ -1446,11 +1529,19 @@
         touchIdle();
         closeAllModals();
         el('loginPin').value = '';
-        applyBrandingAndLanding();
+        applyBrandingAndLanding(true);
+        saveLandingSnapshot();
         navigate(targetView);
+        setTimeout(function () { setAppLoading(false); }, 180);
         toast('Selamat datang, ' + STATE.user.nama_lengkap + '!', 'success');
       }).catch(function (err) {
+        setAppLoading(false);
         toast(err.message || 'Gagal masuk.', 'error');
+      }).then(function () {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>Masuk Sekarang</span>';
+        }
       });
     },
 
@@ -2465,6 +2556,7 @@
         if (d && Array.isArray(d.potensi)) STATE.potensi = d.potensi;
         renderPilarDesaEditor();
         renderPotensiCards();
+        saveLandingSnapshot();
         toast('Seluruh Pilar Potensi Desa & foto berhasil disimpan permanen!', 'success');
       }).catch(function (err) { toast(err.message, 'error'); });
     },
@@ -2550,7 +2642,8 @@
       }, { sesudah: [['public.landing', {}]] }).then(function (d) {
         if (d && d.settings) STATE.settings = Object.assign({}, STATE.settings, d.settings);
         if (d && Array.isArray(d.pengurus)) STATE.pengurus = d.pengurus;
-        applyBrandingAndLanding();
+        applyBrandingAndLanding(true);
+        saveLandingSnapshot();
         renderDashboardAndPortal();
         toast(d.pesan, 'success');
       }).catch(function (err) { toast(err.message, 'error'); });
