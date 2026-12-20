@@ -1,15 +1,85 @@
-/* css/style.css — Sistem Desain Responsif Mobile-First, Dark Mode, Poster Pengurus (Gbr 2), Kartu Anggota Kopdes (Gbr 3), & ID Card Pengurus (Gbr 4) */
+/* hallmark · v2.9.0 · scope: app-shell · style: tactile-skeuomorphism-ledger · unslop + antislop
+ * critique: removed violet-indigo SaaS gradients, glassmorphism blur cards, excessive pills, and uppercase tracked labels; introduced warm ledger paper, brushed graphite rail, bevel hairlines, and tactile press physics.
+ */
+/* css/style.css — Sistem Desain Responsif Mobile-First, Dark Mode, Workspace Tactile Ledger, Poster Pengurus, Kartu Anggota Kopdes, & ID Card Pengurus */
 
 :root {
+  /* Brand & Semantic Tokens */
   --primary: #AC001E;
-  --primary-bright: #D90429;
+  --primary-bright: #B8102A;
+  --primary-dark: #8C0018;
   --maroon-deep: #3B0A18;
   --maroon-canvas: #240610;
   --navy: #0E1027;
   --cream: #FDFBF7;
   --surface: #FFFFFF;
-  --emerald: #10B981;
-  --amber: #D97706;
+  --emerald: #156B45;
+  --amber: #B45309;
+
+  /* Tactile Skeuomorphic Workspace Tokens (Light: Warm Ledger Paper + Graphite Rail) */
+  --ws-bg: #F3F0EA;
+  --ws-bg-subtle: #EAE5DC;
+  --ws-rail-top: #232528;
+  --ws-rail-bot: #17181A;
+  --ws-rail-border: rgba(255, 255, 255, 0.08);
+  --ws-rail-ink: #D8D6D0;
+  --ws-rail-muted: #9C9991;
+  --ws-surface: #FCFAF6;
+  --ws-surface-raised: #FFFFFF;
+  --ws-surface-well: #ECE8E0;
+  --ws-ink: #1A1A1A;
+  --ws-ink-secondary: #4A4A4A;
+  --ws-ink-muted: #66635D;
+  --ws-border: rgba(26, 26, 26, 0.12);
+  --ws-border-strong: rgba(26, 26, 26, 0.2);
+  --ws-bevel-top: rgba(255, 255, 255, 0.85);
+  --ws-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 2px 6px rgba(26, 26, 26, 0.06), 0 10px 24px -10px rgba(26, 26, 26, 0.08);
+  --ws-shadow-well: inset 0 1px 3px rgba(26, 26, 26, 0.1), inset 0 0 0 1px rgba(26, 26, 26, 0.06);
+  --ws-shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 2px 4px rgba(0, 0, 0, 0.16);
+  --ws-shadow-btn-secondary: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 1px 2px rgba(26, 26, 26, 0.08);
+  --ws-accent: #AC001E;
+  --ws-accent-hover: #8E0019;
+  --ws-accent-ink: #AC001E;
+  --ws-accent-soft: rgba(172, 0, 30, 0.08);
+  --ws-debit: #156B45;
+  --ws-debit-soft: #E6F2EC;
+  --ws-kredit: #B42318;
+  --ws-kredit-soft: #FAEAE8;
+  --ws-radius-control: 8px;
+  --ws-radius-card: 12px;
+  --ws-radius-panel: 16px;
+  --ws-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  --ws-bg: #131416;
+  --ws-bg-subtle: #191B1E;
+  --ws-rail-top: #181A1D;
+  --ws-rail-bot: #101113;
+  --ws-rail-border: rgba(255, 255, 255, 0.07);
+  --ws-rail-ink: #DFDDD7;
+  --ws-rail-muted: #98968F;
+  --ws-surface: #1C1E21;
+  --ws-surface-raised: #222428;
+  --ws-surface-well: #151719;
+  --ws-ink: #F2F0EC;
+  --ws-ink-secondary: #C7C4BC;
+  --ws-ink-muted: #9A978F;
+  --ws-border: rgba(255, 255, 255, 0.09);
+  --ws-border-strong: rgba(255, 255, 255, 0.16);
+  --ws-bevel-top: rgba(255, 255, 255, 0.07);
+  --ws-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 4px 12px rgba(0, 0, 0, 0.34);
+  --ws-shadow-well: inset 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --ws-shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 2px 6px rgba(0, 0, 0, 0.42);
+  --ws-shadow-btn-secondary: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 1px 3px rgba(0, 0, 0, 0.32);
+  --ws-accent: #B8102A;
+  --ws-accent-hover: #9C0D23;
+  --ws-accent-ink: #F28B96;
+  --ws-accent-soft: rgba(217, 4, 41, 0.14);
+  --ws-debit: #58C894;
+  --ws-debit-soft: rgba(21, 107, 69, 0.2);
+  --ws-kredit: #F28B82;
+  --ws-kredit-soft: rgba(180, 35, 24, 0.2);
 }
 
 *, *::before, *::after {
@@ -19,15 +89,15 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   background-color: var(--cream);
-  color: #1A1B22;
+  color: #1A1A1A;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100dvh;
 }
 
@@ -55,111 +125,360 @@ input[type="password"]::-ms-clear {
 }
 
 /* =========================================================
- * STITCH WORKSPACE THEME (Palette: #0E0B1D, #2A1E4D, #5A3B8C, #8B7CC7, #C9C2E3, #3A3A52)
+ * TACTILE SKEUOMORPHIC LEDGER WORKSPACE (unslop + antislop + hallmark + design.md)
+ * Warm ledger paper + brushed graphite rail + crisp bevel depth + cooperative crimson accent
  * ========================================================= */
-:root {
-  --ws-void: #0E0B1D;
-  --ws-indigo: #2A1E4D;
-  --ws-violet: #5A3B8C;
-  --ws-lavender: #8B7CC7;
-  --ws-mist: #C9C2E3;
-  --ws-slate: #3A3A52;
-}
-
 #appShell {
-  background-color: #FCF8FF;
+  background-color: var(--ws-bg);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 240px);
+  color: var(--ws-ink);
+  min-height: 100dvh;
 }
 html.dark #appShell {
-  background-color: #0E0B1D !important;
+  background-color: var(--ws-bg) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0) 220px);
+  color: var(--ws-ink);
 }
 
+/* Brushed Graphite Left Sidebar */
 .ws-sidebar {
-  background: linear-gradient(180deg, #161229 0%, #0E0B1D 100%);
-  border-right: 1px solid rgba(201, 194, 227, 0.1);
+  background: linear-gradient(180deg, var(--ws-rail-top) 0%, #1C1E21 55%, var(--ws-rail-bot) 100%);
+  border-right: 1px solid #0E0F11;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.05), 4px 0 20px rgba(0, 0, 0, 0.14);
+}
+
+.ws-brand-plate {
+  background: linear-gradient(180deg, #2B2E32 0%, #202225 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.28);
+  border-radius: 10px;
 }
 
 .ws-sidebar-btn {
   width: 100%;
-  min-height: 44px;
-  padding: 0.6rem 0.9rem;
-  border-radius: 12px;
+  min-height: 40px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--ws-radius-control);
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  color: #C9C2E3;
-  font-family: 'Inter', sans-serif;
+  gap: 0.65rem;
+  color: var(--ws-rail-ink);
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 13px;
-  font-weight: 600;
-  transition: all 0.18s ease;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: background-color 0.15s var(--ws-ease), color 0.15s var(--ws-ease), border-color 0.15s var(--ws-ease), transform 0.12s var(--ws-ease);
   text-align: left;
 }
+.ws-sidebar-btn .material-symbols-outlined {
+  color: var(--ws-rail-muted);
+  font-size: 18px;
+  transition: color 0.15s var(--ws-ease);
+}
 .ws-sidebar-btn:hover {
-  background: rgba(139, 124, 199, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.06);
   color: #FFFFFF;
+}
+.ws-sidebar-btn:hover .material-symbols-outlined {
+  color: #FFFFFF;
+}
+.ws-sidebar-btn:active {
+  transform: translateY(1px);
 }
 .ws-sidebar-btn.active {
-  background: linear-gradient(90deg, #5A3B8C 0%, #6F4BA8 100%);
+  background: linear-gradient(180deg, #32353A 0%, #26282C 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 3px 0 0 #D92B44, 0 2px 6px rgba(0, 0, 0, 0.35);
   color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(90, 59, 140, 0.38);
+  font-weight: 600;
+}
+.ws-sidebar-btn.active .material-symbols-outlined {
+  color: #FFFFFF;
 }
 
+.ws-profile-plate {
+  background: linear-gradient(180deg, #27292D 0%, #1D1F22 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 3px rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  transition: background-color 0.15s var(--ws-ease), border-color 0.15s var(--ws-ease);
+}
+.ws-profile-plate:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, #2E3136 0%, #23262A 100%);
+}
+
+/* Tactile Top Bar & Header Band (Replaces Purple Gradient Hero!) */
 .ws-hero-band {
-  background: linear-gradient(135deg, #0E0B1D 0%, #2A1E4D 54%, #5A3B8C 100%);
-  border-bottom: 1px solid rgba(201, 194, 227, 0.15);
+  background: linear-gradient(180deg, var(--ws-surface-raised) 0%, var(--ws-surface) 100%);
+  border-bottom: 1px solid var(--ws-border-strong);
+  box-shadow: inset 0 -1px 0 var(--ws-bevel-top), 0 4px 16px -8px rgba(26, 26, 26, 0.12);
+  color: var(--ws-ink);
+}
+html.dark .ws-hero-band {
+  background: linear-gradient(180deg, #202226 0%, #191B1E 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 20px -10px rgba(0, 0, 0, 0.55);
 }
 
-.ws-glass-kpi {
-  background: rgba(42, 30, 77, 0.54);
-  border: 1px solid rgba(201, 194, 227, 0.22);
-  backdrop-filter: blur(12px);
-  border-radius: 14px;
-  padding: 0.8rem 0.85rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+/* Tactile Raised Ledger Stat Plates (Replaces Glassmorphism KPI!) */
+.ws-glass-kpi,
+.ws-ledger-kpi {
+  background: linear-gradient(180deg, var(--ws-surface-raised) 0%, var(--ws-surface) 100%);
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-radius-card);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--ws-shadow-card);
+  transition: transform 0.16s var(--ws-ease), border-color 0.16s var(--ws-ease), box-shadow 0.16s var(--ws-ease);
 }
 @media (min-width: 640px) {
-  .ws-glass-kpi {
-    border-radius: 16px;
-    padding: 1.1rem 1.2rem;
+  .ws-glass-kpi,
+  .ws-ledger-kpi {
+    padding: 1.1rem 1.25rem;
   }
 }
-.ws-glass-kpi:hover {
-  transform: translateY(-2px);
-  border-color: rgba(201, 194, 227, 0.42);
+.ws-glass-kpi:hover,
+.ws-ledger-kpi:hover {
+  transform: translateY(-1px);
+  border-color: var(--ws-border-strong);
 }
 
-.ws-kpi-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: rgba(139, 124, 199, 0.24);
-  border: 1px solid rgba(201, 194, 227, 0.22);
-  color: #C9C2E3;
-  display: flex;
+.ws-kpi-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ws-ink-muted);
+  display: block;
+}
+.ws-kpi-value {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ws-ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin-top: 0.25rem;
+}
+@media (min-width: 640px) {
+  .ws-kpi-value {
+    font-size: 1.45rem;
+  }
+}
+.ws-kpi-meta {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ws-ink-secondary);
+  margin-top: 0.35rem;
+  display: block;
+}
+.ws-kpi-meta.is-positive {
+  color: var(--ws-debit);
+}
+.ws-kpi-meta.is-expense {
+  color: var(--ws-kredit);
+}
+
+/* Tactile Buttons (Machined Bevel + Press Feedback) */
+.ws-btn-primary {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: var(--ws-radius-control);
+  background: linear-gradient(180deg, #C4122F 0%, #AC001E 100%);
+  border: 1px solid #8A0018;
+  color: #FFFFFF;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--ws-shadow-btn);
+  transition: background-color 0.15s var(--ws-ease), transform 0.12s var(--ws-ease), box-shadow 0.15s var(--ws-ease);
 }
-@media (min-width: 640px) {
-  .ws-kpi-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-  }
+.ws-btn-primary:hover {
+  background: linear-gradient(180deg, #B50E29 0%, #98001A 100%);
+}
+.ws-btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
+.ws-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border-radius: var(--ws-radius-control);
+  background: linear-gradient(180deg, var(--ws-surface-raised) 0%, var(--ws-bg-subtle) 100%);
+  border: 1px solid var(--ws-border-strong);
+  color: var(--ws-ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--ws-shadow-btn-secondary);
+  transition: background-color 0.15s var(--ws-ease), border-color 0.15s var(--ws-ease), transform 0.12s var(--ws-ease);
+}
+.ws-btn-secondary:hover {
+  border-color: var(--ws-ink-muted);
+}
+.ws-btn-secondary:active {
+  transform: translateY(1px);
+  box-shadow: var(--ws-shadow-well);
+}
+
+.ws-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: var(--ws-radius-control);
+  background: linear-gradient(180deg, #2D3035 0%, #1C1E21 100%);
+  border: 1px solid #121315;
+  color: #F4F2EE;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--ws-shadow-btn);
+  transition: background-color 0.15s var(--ws-ease), transform 0.12s var(--ws-ease);
+}
+.ws-btn-dark:hover {
+  background: linear-gradient(180deg, #363A40 0%, #23262A 100%);
+}
+.ws-btn-dark:active {
+  transform: translateY(1px);
+}
+
+.ws-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ws-radius-control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--ws-surface-raised) 0%, var(--ws-bg-subtle) 100%);
+  border: 1px solid var(--ws-border-strong);
+  color: var(--ws-ink-secondary);
+  box-shadow: var(--ws-shadow-btn-secondary);
+  transition: color 0.15s var(--ws-ease), border-color 0.15s var(--ws-ease), transform 0.12s var(--ws-ease);
+}
+.ws-icon-btn:hover {
+  color: var(--ws-ink);
+  border-color: var(--ws-ink-muted);
+}
+.ws-icon-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--ws-shadow-well);
+}
+
+/* Tactile Workspace Surface Panels */
+#appShell .ws-panel,
+#appShell .bg-white:not(.kdmp-card-front):not(.keep-light) {
+  background: linear-gradient(180deg, var(--ws-surface-raised) 0%, var(--ws-surface) 100%) !important;
+  border: 1px solid var(--ws-border) !important;
+  box-shadow: var(--ws-shadow-card);
+  color: var(--ws-ink);
+}
+
+#appShell .rounded-2xl:not(.kdmp-card-front):not(.officer-id-frame):not(.keep-light) {
+  border-radius: var(--ws-radius-card);
+}
+
+#appShell .ws-well,
+#appShell .bg-slate-50:not(.keep-light) {
+  background-color: var(--ws-surface-well) !important;
+  border-color: var(--ws-border) !important;
+  color: var(--ws-ink);
+}
+
+#appShell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+#appShell select,
+#appShell textarea {
+  border-radius: var(--ws-radius-control);
+  box-shadow: var(--ws-shadow-well);
+  border-color: var(--ws-border-strong);
+  background-color: var(--ws-surface-raised);
+  color: var(--ws-ink);
+}
+
+#appShell table thead {
+  background-color: var(--ws-surface-well) !important;
+  color: var(--ws-ink-secondary) !important;
+  border-bottom: 1px solid var(--ws-border-strong) !important;
+}
+#appShell table thead th {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ws-ink-secondary);
+}
+#appShell table tbody tr {
+  border-bottom: 1px solid var(--ws-border);
+  transition: background-color 0.12s var(--ws-ease);
+}
+#appShell table tbody tr:hover {
+  background-color: var(--ws-surface-well) !important;
+}
+
+#appShell .ws-bar-track {
+  height: 10px;
+  border-radius: 6px;
+  background-color: var(--ws-surface-well);
+  box-shadow: var(--ws-shadow-well);
+  overflow: hidden;
+}
+#appShell .ws-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.ws-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 30px;
+  padding: 0 0.65rem;
+  border-radius: 6px;
+  background-color: var(--ws-surface-well);
+  border: 1px solid var(--ws-border);
+  box-shadow: var(--ws-shadow-well);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ws-ink-secondary);
+}
+
+.ws-role-banner {
+  background-color: var(--ws-surface-well);
+  border: 1px solid var(--ws-border-strong);
+  box-shadow: var(--ws-shadow-card);
+  color: var(--ws-ink);
+  border-radius: var(--ws-radius-card);
+}
+
+/* Main Content Area & Mobile Bottom Bar */
 .app-main-area {
   padding-left: 0;
   padding-right: 0;
   padding-top: 0;
   padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
   width: 100%;
-  max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (min-width: 1024px) {
   .app-main-area {
-    padding-left: 240px;
+    padding-left: 248px;
     padding-right: 0;
     padding-top: 0;
     padding-bottom: 3rem;
@@ -172,9 +491,9 @@ html.dark #appShell {
   right: 0;
   bottom: 0;
   z-index: 60;
-  background: rgba(14, 11, 29, 0.96);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(201, 194, 227, 0.14);
+  background: linear-gradient(180deg, #222428 0%, #161719 100%);
+  border-top: 1px solid #0E0F11;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 -4px 18px rgba(0, 0, 0, 0.2);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -186,29 +505,45 @@ html.dark #appShell {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  color: #C9C2E3;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  transition: color 0.18s ease, transform 0.15s ease;
+  color: #B6B3AC;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  transition: color 0.15s var(--ws-ease), transform 0.12s var(--ws-ease);
 }
 .mobile-nav-btn.active {
-  color: #ffffff;
+  color: #FFFFFF;
+  font-weight: 600;
 }
 .mobile-nav-btn.active .mob-pill {
-  background: #5A3B8C;
-  color: #ffffff;
+  background: #AC001E;
+  color: #FFFFFF;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-html.dark #appShell .bg-white:not(.kdmp-card-front):not(.keep-light),
-html.dark #appShell .surface-card {
-  background-color: #17132B !important;
-  border-color: #3A3A52 !important;
-}
-html.dark #appShell .bg-slate-50:not(.keep-light),
 html.dark #appShell .bg-slate-100:not(.keep-light) {
-  background-color: #211B3D !important;
-  border-color: #3A3A52 !important;
+  background-color: #26292E !important;
+  border-color: var(--ws-border) !important;
+  color: var(--ws-ink) !important;
+}
+html.dark #appShell .text-navy-midnight:not(.keep-dark-ink) {
+  color: var(--ws-ink) !important;
+}
+html.dark #appShell .text-slate-600,
+html.dark #appShell .text-slate-500,
+html.dark #appShell .text-slate-400 {
+  color: var(--ws-ink-muted) !important;
+}
+html.dark #appShell .text-primary {
+  color: var(--ws-accent-ink) !important;
+}
+html.dark #appShell .text-emerald-700,
+html.dark #appShell .text-debit-flow {
+  color: var(--ws-debit) !important;
+}
+html.dark #appShell .text-kredit-flow {
+  color: var(--ws-kredit) !important;
 }
 
 /* =========================================================

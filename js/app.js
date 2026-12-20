@@ -598,7 +598,7 @@
     if (el('wsHeroGreetingRow')) el('wsHeroGreetingRow').classList.toggle('hidden', !isDashView);
     if (el('wsHeroKpiRow')) el('wsHeroKpiRow').classList.toggle('hidden', !isDashView);
     if (el('wsHeroBand')) {
-      el('wsHeroBand').className = 'ws-hero-band px-3.5 sm:px-6 lg:px-8 pt-3.5 sm:pt-4 text-white ' + (isDashView ? 'pb-5 sm:pb-6' : 'pb-3.5 sm:pb-4');
+      el('wsHeroBand').className = 'ws-hero-band px-3.5 sm:px-6 lg:px-8 pt-3.5 sm:pt-4 ' + (isDashView ? 'pb-5 sm:pb-6' : 'pb-3.5 sm:pb-4');
     }
 
     // REVISI POIN 5: Sembunyikan Studio Kartu & Landing Page secara mutlak dari Pengawas & Anggota
@@ -624,7 +624,7 @@
     if (el('sidebarUserName')) el('sidebarUserName').innerText = user.nama_lengkap;
     if (el('sidebarUserRole')) el('sidebarUserRole').innerText = jabLabel;
     if (el('roleBadgeHeader')) el('roleBadgeHeader').innerText = jabLabel;
-    if (el('greetingHeadline')) el('greetingHeadline').innerText = 'Halo, ' + user.nama_lengkap + '!';
+    if (el('greetingHeadline')) el('greetingHeadline').innerText = 'Ringkasan koperasi';
     if (el('portalWelcomeTitle')) el('portalWelcomeTitle').innerText = 'Portal ' + user.nama_lengkap;
     if (el('lblLandingLogin')) el('lblLandingLogin').innerText = 'Portal';
 
@@ -643,11 +643,11 @@
     var banner = el('roleBannerNotice');
     if (banner) {
       if (isPengawas) {
-        banner.className = 'mb-5 p-3.5 rounded-2xl border bg-purple-50 border-purple-200 text-purple-950 text-xs font-jakarta font-bold flex items-center justify-between';
-        banner.innerHTML = '<span>Mode Pengawas (Read-Only): Anda dapat memantau seluruh mutasi jurnal dan neraca tanpa akses mengubah data atau mengedit kartu.</span><span class="px-2.5 py-0.5 rounded-full bg-purple-200 text-purple-900 text-[10px]">PENGAWAS</span>';
+        banner.className = 'mb-5 p-3.5 rounded-xl ws-role-banner text-xs font-jakarta font-semibold flex flex-wrap items-center justify-between gap-2';
+        banner.innerHTML = '<span>Mode Pengawas (hanya baca): Anda dapat memantau seluruh mutasi jurnal dan neraca tanpa akses mengubah data atau mengedit kartu.</span><span class="ws-meta-pill">Pengawas</span>';
       } else if (isAnggota && user.jabatan_struktural) {
-        banner.className = 'mb-5 p-3.5 rounded-2xl border bg-amber-50 border-amber-200 text-amber-950 text-xs font-jakarta font-bold flex items-center justify-between';
-        banner.innerHTML = '<span>Akun Anggota &amp; Pengurus Struktural (' + esc(user.jabatan_struktural) + '): Dilengkapi fasilitas ID Card Pengurus dan Kartu Anggota Resmi.</span><span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px]">' + esc(user.jabatan_struktural) + '</span>';
+        banner.className = 'mb-5 p-3.5 rounded-xl ws-role-banner text-xs font-jakarta font-semibold flex flex-wrap items-center justify-between gap-2';
+        banner.innerHTML = '<span>Akun Anggota dan Pengurus Struktural (' + esc(user.jabatan_struktural) + '): dilengkapi fasilitas ID Card Pengurus dan Kartu Anggota resmi.</span><span class="ws-meta-pill">' + esc(user.jabatan_struktural) + '</span>';
       } else {
         banner.className = 'hidden';
       }
@@ -773,19 +773,19 @@
 
     // Cashflow Bars
     var maxVal = Math.max(1, k.total_pokok, k.total_wajib, k.total_sukarela, k.total_beban);
-    var barRow = function (lbl, val, colorCls) {
+    var barRow = function (lbl, val, fillCls) {
       var pct = Math.min(100, Math.round((val / maxVal) * 100));
-      return '<div class="space-y-1">'
-        + '<div class="flex justify-between text-xs font-jakarta font-bold"><span>' + esc(lbl) + '</span><span class="tabular-nums">' + rp(val) + '</span></div>'
-        + '<div class="h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full ' + colorCls + '" style="width:' + pct + '%"></div></div>'
+      return '<div class="space-y-1.5">'
+        + '<div class="flex justify-between text-xs font-jakarta font-semibold"><span>' + esc(lbl) + '</span><span class="tabular-nums">' + rp(val) + '</span></div>'
+        + '<div class="ws-bar-track"><div class="ws-bar-fill ' + fillCls + '" style="width:' + pct + '%"></div></div>'
         + '</div>';
     };
     if (el('cashflowBarsContainer')) {
       el('cashflowBarsContainer').innerHTML =
-        barRow('Akumulasi Simpanan Pokok', k.total_pokok, 'bg-[#5A3B8C]') +
-        barRow('Akumulasi Simpanan Wajib', k.total_wajib, 'bg-[#8B7CC7]') +
-        barRow('Simpanan Sukarela Anggota', k.total_sukarela, 'bg-emerald-500') +
-        barRow('Total Pengeluaran & Beban Operasional', k.total_beban, 'bg-red-600');
+        barRow('Akumulasi Simpanan Pokok', k.total_pokok, 'ws-bar-primary') +
+        barRow('Akumulasi Simpanan Wajib', k.total_wajib, 'ws-bar-slate') +
+        barRow('Simpanan Sukarela Anggota', k.total_sukarela, 'ws-bar-debit') +
+        barRow('Total Pengeluaran & Beban Operasional', k.total_beban, 'ws-bar-kredit');
     }
 
     // REVISI POIN 1: Render Kartu Live di Dashboard berdasarkan pengguna yang sedang login & desain template aktif!
@@ -1159,21 +1159,21 @@
         return '<option value="' + esc(k) + '" ' + (curCat === k ? 'selected' : '') + '>' + esc(k) + '</option>';
       }).join('');
 
-      return '<div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3.5">'
-        + '<div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">'
+      return '<div class="ws-panel p-5 rounded-xl space-y-3.5">'
+        + '<div class="flex items-center justify-between gap-2 border-b border-black/10 pb-2.5">'
         + '  <div class="flex items-center gap-2">'
-        + '    <span class="px-2.5 py-1 rounded-lg bg-[#EFECFF] text-[#5A3B8C] font-jakarta text-xs font-extrabold">Pilar ' + (idx + 1) + '</span>'
-        + '    <strong class="font-jakarta text-sm font-extrabold text-navy-midnight truncate">' + esc(p.judul || ('Pilar Desa ' + (idx + 1))) + '</strong>'
+        + '    <span class="ws-meta-pill">Pilar ' + (idx + 1) + '</span>'
+        + '    <strong class="font-jakarta text-sm font-semibold text-navy-midnight truncate">' + esc(p.judul || ('Pilar Desa ' + (idx + 1))) + '</strong>'
         + '  </div>'
-        + (STATE.potensi.length > 1 ? '<button type="button" onclick="App.removePilarDesaItem(' + idx + ')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-jakarta text-[11px] font-bold">Hapus</button>' : '')
+        + (STATE.potensi.length > 1 ? '<button type="button" onclick="App.removePilarDesaItem(' + idx + ')" class="ws-btn-secondary px-2.5 min-h-[30px] text-[11px] text-red-700">Hapus</button>' : '')
         + '</div>'
         + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'
-        + '  <div><label class="block font-jakarta text-xs font-bold mb-1">Judul Pilar</label><input type="text" value="' + esc(p.judul || '') + '" oninput="App.updatePilarField(' + idx + ', \'judul\', this.value)" class="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"/></div>'
-        + '  <div><label class="block font-jakarta text-xs font-bold mb-1">Kategori Potensi (Terpisah)</label><select onchange="App.updatePilarField(' + idx + ', \'kategori\', this.value)" class="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">' + optionsHtml + '</select></div>'
+        + '  <div><label class="block font-jakarta text-xs font-medium mb-1">Judul pilar</label><input type="text" value="' + esc(p.judul || '') + '" oninput="App.updatePilarField(' + idx + ', \'judul\', this.value)" class="w-full min-h-[40px] px-3 rounded-lg ws-well text-xs font-medium"/></div>'
+        + '  <div><label class="block font-jakarta text-xs font-medium mb-1">Kategori potensi (terpisah)</label><select onchange="App.updatePilarField(' + idx + ', \'kategori\', this.value)" class="w-full min-h-[40px] px-3 rounded-lg ws-well text-xs font-medium">' + optionsHtml + '</select></div>'
         + '</div>'
-        + '<div><label class="block font-jakarta text-xs font-bold mb-1">Deskripsi Singkat (Tampil di Kartu Depan)</label><textarea rows="2" oninput="App.updatePilarField(' + idx + ', \'deskripsi_singkat\', this.value)" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">' + esc(p.deskripsi_singkat || '') + '</textarea></div>'
-        + '<div><label class="block font-jakarta text-xs font-bold mb-1">Cerita Lengkap (Tampil Saat Pilar Diklik)</label><textarea rows="3" oninput="App.updatePilarField(' + idx + ', \'deskripsi_lengkap\', this.value)" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">' + esc(p.deskripsi_lengkap || '') + '</textarea></div>'
-        + '<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">'
+        + '<div><label class="block font-jakarta text-xs font-medium mb-1">Deskripsi singkat (tampil di kartu depan)</label><textarea rows="2" oninput="App.updatePilarField(' + idx + ', \'deskripsi_singkat\', this.value)" class="w-full p-3 rounded-lg ws-well text-xs">' + esc(p.deskripsi_singkat || '') + '</textarea></div>'
+        + '<div><label class="block font-jakarta text-xs font-medium mb-1">Cerita lengkap (tampil saat pilar diklik)</label><textarea rows="3" oninput="App.updatePilarField(' + idx + ', \'deskripsi_lengkap\', this.value)" class="w-full p-3 rounded-lg ws-well text-xs">' + esc(p.deskripsi_lengkap || '') + '</textarea></div>'
+        + '<div class="p-3 rounded-lg ws-well flex items-center gap-3">'
         + '  <div class="w-24 h-16 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">'
         + '    <img id="pilarImgPreview_' + idx + '" src="' + esc(p.gambar || './assets/logos/logo-2.jpg') + '" alt="Foto Pilar" width="96" height="64" class="w-full h-full object-contain"/>'
         + '  </div>'
@@ -1469,19 +1469,19 @@
       var isBendahara = STATE.user.role === 'bendahara';
       var box = el('mobileDrawerLinks');
       var bendaharaShortcuts = isBendahara
-        ? '<button type="button" onclick="App.closeAllModals(); App.openSimpananModal();" class="min-h-[48px] p-3 rounded-2xl bg-[#EFEAFF] border border-[#C9C2E3] flex items-center gap-2.5 font-jakarta text-xs font-extrabold text-[#2A1E4D] keep-light"><span class="material-symbols-outlined text-[20px]">add_circle</span><span>Setor Simpanan</span></button>'
-          + '<button type="button" onclick="App.closeAllModals(); App.openCardStudio(true);" class="min-h-[48px] p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2.5 font-jakarta text-xs font-bold text-navy-midnight"><span class="material-symbols-outlined text-primary text-[20px]">badge</span><span>Studio Kartu</span></button>'
-          + '<button type="button" onclick="App.closeAllModals(); App.navigate(\'landing\');" class="min-h-[48px] p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2.5 font-jakarta text-xs font-bold text-navy-midnight"><span class="material-symbols-outlined text-primary text-[20px]">public</span><span>Landing Page</span></button>'
+        ? '<button type="button" onclick="App.closeAllModals(); App.openSimpananModal();" class="ws-btn-primary min-h-[48px] p-3 rounded-xl flex items-center gap-2.5 font-jakarta text-xs font-semibold"><span class="material-symbols-outlined text-[20px]">add_circle</span><span>Setor Simpanan</span></button>'
+          + '<button type="button" onclick="App.closeAllModals(); App.openCardStudio(true);" class="ws-btn-secondary min-h-[48px] p-3 rounded-xl flex items-center gap-2.5 font-jakarta text-xs font-semibold"><span class="material-symbols-outlined text-primary text-[20px]">badge</span><span>Studio Kartu</span></button>'
+          + '<button type="button" onclick="App.closeAllModals(); App.navigate(\'landing\');" class="ws-btn-secondary min-h-[48px] p-3 rounded-xl flex items-center gap-2.5 font-jakarta text-xs font-semibold"><span class="material-symbols-outlined text-primary text-[20px]">public</span><span>Landing Page</span></button>'
         : '';
       box.innerHTML = menus.map(function (m) {
-        return '<button type="button" onclick="App.closeAllModals(); App.navigate(\'' + m.id + '\');" class="min-h-[48px] p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2.5 font-jakarta text-xs font-bold text-navy-midnight">'
+        return '<button type="button" onclick="App.closeAllModals(); App.navigate(\'' + m.id + '\');" class="ws-btn-secondary min-h-[48px] p-3 rounded-xl flex items-center gap-2.5 font-jakarta text-xs font-semibold">'
           + '<span class="material-symbols-outlined text-primary text-[20px]">' + m.icon + '</span><span>' + esc(m.label) + '</span></button>';
       }).join('')
         + bendaharaShortcuts
-        + '<button type="button" onclick="App.closeAllModals(); App.openProfileModal();" class="min-h-[48px] p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2.5 font-jakarta text-xs font-bold text-navy-midnight"><span class="material-symbols-outlined text-primary text-[20px]">manage_accounts</span><span>Profil &amp; Sandi</span></button>'
-        + '<button type="button" onclick="App.toggleDarkMode()" class="min-h-[48px] p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2.5 font-jakarta text-xs font-bold text-navy-midnight"><span class="material-symbols-outlined theme-icon text-primary text-[20px]">dark_mode</span><span>Mode Tema</span></button>'
-        + '<button type="button" onclick="App.closeAllModals(); App.triggerInstallPWA();" class="min-h-[48px] p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 font-jakarta text-xs font-bold text-emerald-900"><span class="material-symbols-outlined text-[20px]">install_mobile</span><span>Pasang App</span></button>'
-        + '<button type="button" onclick="App.handleLogout()" class="col-span-2 min-h-[46px] p-3 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center gap-2 font-jakarta text-xs font-bold text-red-700"><span class="material-symbols-outlined text-[19px]">logout</span><span>Keluar dari Akun</span></button>';
+        + '<button type="button" onclick="App.closeAllModals(); App.openProfileModal();" class="ws-btn-secondary min-h-[48px] p-3 rounded-xl flex items-center gap-2.5 font-jakarta text-xs font-semibold"><span class="material-symbols-outlined text-primary text-[20px]">manage_accounts</span><span>Profil &amp; Sandi</span></button>'
+        + '<button type="button" onclick="App.toggleDarkMode()" class="ws-btn-secondary min-h-[48px] p-3 rounded-xl flex items-center gap-2.5 font-jakarta text-xs font-semibold"><span class="material-symbols-outlined theme-icon text-primary text-[20px]">dark_mode</span><span>Mode Tema</span></button>'
+        + '<button type="button" onclick="App.closeAllModals(); App.triggerInstallPWA();" class="ws-btn-secondary min-h-[48px] p-3 rounded-xl flex items-center gap-2.5 font-jakarta text-xs font-semibold"><span class="material-symbols-outlined text-emerald-700 text-[20px]">install_mobile</span><span>Pasang App</span></button>'
+        + '<button type="button" onclick="App.handleLogout()" class="ws-btn-secondary col-span-2 min-h-[46px] p-3 rounded-xl flex items-center justify-center gap-2 font-jakarta text-xs font-semibold text-red-700"><span class="material-symbols-outlined text-[19px]">logout</span><span>Keluar dari Akun</span></button>';
       var dr = el('mobileAppDrawer');
       dr.classList.remove('hidden');
       dr.classList.add('flex');
