@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SIPOKO-MP | Koperasi Desa Merah Putih</title>
   <meta name="description" content="Sistem Informasi Pengelolaan Koperasi Desa Merah Putih: Akuntansi Terbuka, Simpanan Anggota, Kartu Identitas Digital, Dokumen QR, dan Etalase UMKM." />
-  <meta name="theme-color" content="#AC001E" />
+  <meta name="theme-color" content="#0e1e37" />
 
   <!-- Dynamic Icon Bar (Favicon) & PWA Manifest (Revisi Poin 8) -->
   <link id="dynamicFavicon" rel="icon" type="image/png" href="./assets/favicon.png" />
   <link id="dynamicAppleIcon" rel="apple-touch-icon" href="./assets/icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
 
-  <!-- Typography: Plus Jakarta Sans & Inter -->
+  <!-- Typography: Source Serif 4 (Serif Utama) & Inter (Angka/UI Pendamping) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet" />
 
   <!-- Tailwind CSS Utility Engine -->
@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/style.css?v=2.9.0" />
+  <link rel="stylesheet" href="./css/style.css?v=2.9.1" />
 
   <!-- Export Libraries (Deferred for Non-Blocking Render) -->
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -297,31 +297,31 @@
   <!-- =================================================================== -->
   <div id="appShell" class="hidden min-h-[100dvh] w-full">
 
-    <!-- DESKTOP BRUSHED GRAPHITE SIDEBAR (248px) -->
-    <aside aria-label="Menu Samping Aplikasi" class="ws-sidebar hidden lg:flex fixed left-0 top-0 bottom-0 w-[248px] z-50 flex-col py-4 px-3.5">
-      <button type="button" onclick="App.goHomeInApp()" aria-label="Beranda Aplikasi" class="ws-brand-plate flex items-center gap-3 px-2.5 py-2 mb-5 text-left">
+    <!-- DESKTOP AUTO-HIDING HOVER SIDEBAR (68px icon rail -> 248px on hover) -->
+    <aside id="desktopSidebar" aria-label="Menu Samping Aplikasi" class="ws-sidebar hidden lg:flex fixed left-0 top-0 bottom-0 z-50 flex-col py-4 px-2.5">
+      <button type="button" onclick="App.goHomeInApp()" aria-label="Beranda Aplikasi" class="ws-brand-plate flex items-center gap-2.5 py-2 mb-5 text-left">
         <div class="w-9 h-9 rounded-lg bg-white p-0.5 shadow-sm shrink-0">
           <img id="sidebarLogoImg" src="./assets/logos/logo-2.jpg" alt="Logo Aplikasi" width="32" height="32" class="w-full h-full object-contain rounded-md" />
         </div>
-        <div class="min-w-0">
+        <div class="ws-nav-label min-w-0">
           <strong class="font-jakarta text-sm font-semibold text-white block truncate">SIPOKO-MP</strong>
-          <span class="text-[11px] text-[#B6B3AC] block truncate">Koperasi Merah Putih</span>
+          <span class="text-[11px] text-[#fdd48e] block truncate">Koperasi Merah Putih</span>
         </div>
       </button>
 
-      <nav id="desktopSidebarNav" class="flex-1 flex flex-col gap-1 w-full overflow-y-auto pr-0.5"></nav>
+      <nav id="desktopSidebarNav" class="flex-1 flex flex-col gap-1 w-full overflow-y-auto overflow-x-hidden pr-0.5"></nav>
 
       <div class="pt-3 mt-3 border-t border-white/10 space-y-2">
-        <button type="button" onclick="App.openProfileModal()" class="ws-profile-plate w-full p-2.5 flex items-center gap-2.5 text-left">
-          <div id="sidebarUserAvatar" class="w-8 h-8 rounded-lg bg-[#AC001E] text-white font-jakarta font-semibold text-xs flex items-center justify-center overflow-hidden shrink-0">U</div>
-          <div class="min-w-0 flex-1">
-            <div id="sidebarUserName" class="font-inter text-xs font-semibold text-white truncate">Pengguna</div>
-            <div id="sidebarUserRole" class="text-[11px] text-[#B6B3AC] truncate">Peran</div>
+        <button type="button" onclick="App.openProfileModal()" class="ws-profile-plate w-full p-2 flex items-center gap-2.5 text-left">
+          <div id="sidebarUserAvatar" class="w-8 h-8 rounded-lg bg-[#2f7077] border border-[#fdd48e]/40 text-[#fdd48e] font-jakarta font-semibold text-xs flex items-center justify-center overflow-hidden shrink-0">U</div>
+          <div class="ws-nav-label min-w-0 flex-1">
+            <div id="sidebarUserName" class="text-xs font-semibold text-white truncate">Pengguna</div>
+            <div id="sidebarUserRole" class="text-[11px] text-[#9DB1C4] truncate">Peran</div>
           </div>
         </button>
-        <button type="button" onclick="App.handleLogout()" aria-label="Keluar dari Akun" class="w-full min-h-[38px] px-3 rounded-lg text-[#C9C6BE] hover:bg-white/5 hover:text-white flex items-center gap-2.5 font-inter text-xs font-medium transition-colors">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
-          <span>Keluar</span>
+        <button type="button" onclick="App.handleLogout()" aria-label="Keluar dari Akun" class="w-full min-h-[38px] px-2.5 rounded-lg text-[#9DB1C4] hover:bg-white/5 hover:text-[#fdd48e] flex items-center gap-2.5 text-xs font-medium transition-colors whitespace-nowrap">
+          <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">logout</span>
+          <span class="ws-nav-label">Keluar</span>
         </button>
       </div>
     </aside>
@@ -331,66 +331,56 @@
 
     <!-- MAIN WORKSPACE AREA -->
     <div class="app-main-area flex flex-col min-h-[100dvh]">
-      <!-- TOP TACTILE HEADER BAR -->
-      <div id="wsHeroBand" class="ws-hero-band px-4 sm:px-6 lg:px-8 pt-3.5 sm:pt-4 pb-5 sm:pb-6">
-        <div class="max-w-[1360px] mx-auto space-y-4">
-          <!-- Top App Bar -->
-          <header class="flex items-center justify-between gap-2.5 flex-nowrap">
+      <!-- MINIMALIST TOP HEADER BAR -->
+      <div id="wsHeroBand" class="ws-hero-band px-4 sm:px-6 lg:px-8 pt-3 sm:pt-3.5 pb-4 sm:pb-5">
+        <div class="max-w-[1360px] mx-auto space-y-3.5">
+          <!-- Clean Single-Row Top Bar (Minimalist!) -->
+          <header class="flex items-center justify-between gap-3 flex-nowrap">
             <div class="flex items-center gap-2.5 flex-1 min-w-0">
               <button type="button" onclick="App.goHomeInApp()" class="lg:hidden w-9 h-9 rounded-lg bg-white p-0.5 border border-black/15 shadow-sm shrink-0" aria-label="Beranda Aplikasi">
                 <img id="mobileHeaderLogo" src="./assets/logos/logo-2.jpg" alt="" width="32" height="32" class="w-full h-full object-contain rounded-md" />
               </button>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
-                  <strong id="appHeaderTitle" class="font-jakarta text-sm sm:text-base font-semibold text-navy-midnight truncate">SIPOKO-MP</strong>
-                  <span id="roleBadgeHeader" class="hidden sm:inline-flex ws-meta-pill">Bendahara</span>
+                  <strong id="appHeaderTitle" class="font-jakarta text-base sm:text-lg font-semibold text-navy-midnight truncate tracking-tight">SIPOKO-MP</strong>
+                  <span id="roleBadgeHeader" class="hidden sm:inline-flex ws-meta-pill text-[11px]">Bendahara</span>
                 </div>
-                <span id="appHeaderSub" class="text-[11px] text-slate-500 block truncate">Koperasi Desa Merah Putih</span>
+                <span id="appHeaderSub" class="text-[11.5px] text-slate-500 block truncate">Koperasi Desa Merah Putih</span>
               </div>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
-              <span class="hidden md:inline-flex ws-meta-pill">
-                <span>Tahun buku <span id="badgeActiveYear" class="font-mono font-semibold tabular-nums">2026</span></span>
-              </span>
-
-              <button type="button" id="btnTopStudioKartu" onclick="App.openCardStudio(true)" class="hidden md:inline-flex ws-btn-secondary">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">badge</span>
-                <span>Studio kartu</span>
-              </button>
-
-              <button type="button" id="btnTopSetorSimpanan" onclick="App.openSimpananModal()" class="hidden sm:inline-flex ws-btn-primary">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_circle</span>
-                <span>Setor simpanan</span>
-              </button>
-
               <button type="button" onclick="App.toggleDarkMode()" aria-label="Ubah Mode Gelap atau Terang" class="ws-icon-btn">
                 <span class="material-symbols-outlined theme-icon text-[18px]" aria-hidden="true">dark_mode</span>
               </button>
 
-              <button type="button" onclick="App.openProfileModal()" class="ws-btn-secondary pl-2.5 pr-1.5" title="Pengaturan Profil dan Ganti Kata Sandi">
+              <button type="button" onclick="App.openProfileModal()" class="ws-btn-secondary pl-2.5 pr-1.5 min-h-[40px]" title="Pengaturan Profil dan Ganti Kata Sandi">
                 <div class="text-right hidden sm:block max-w-[130px] leading-tight">
-                  <div id="topUserName" class="font-inter text-xs font-semibold truncate">Pengguna</div>
-                  <div id="topUserRoleDesc" class="font-inter text-[11px] text-slate-500 truncate">Peran</div>
+                  <div id="topUserName" class="text-xs font-semibold truncate">Pengguna</div>
+                  <div id="topUserRoleDesc" class="text-[10.5px] text-slate-500 truncate">Peran</div>
                 </div>
-                <div id="topUserAvatar" class="w-7 h-7 rounded-md bg-[#AC001E] text-white font-jakarta font-semibold text-xs flex items-center justify-center overflow-hidden shrink-0">U</div>
+                <div id="topUserAvatar" class="w-7 h-7 rounded-md bg-[#2f7077] text-[#fdd48e] font-semibold text-xs flex items-center justify-center overflow-hidden shrink-0">U</div>
               </button>
             </div>
           </header>
 
-          <!-- Context Title Row (Visible on Dashboard) -->
-          <div id="wsHeroGreetingRow" class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2 border-t border-black/5">
-            <div>
-              <h1 id="greetingHeadline" class="font-jakarta text-xl sm:text-2xl font-semibold text-navy-midnight tracking-tight">Ringkasan koperasi</h1>
+          <!-- Context Title & Relocated Quick Actions (Visible on Dashboard) -->
+          <div id="wsHeroGreetingRow" class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pt-2.5 border-t border-black/5">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 id="greetingHeadline" class="font-jakarta text-xl sm:text-2xl font-semibold text-navy-midnight tracking-tight">Ringkasan koperasi</h1>
+                <span class="ws-meta-pill text-[11px]">Tahun buku <span id="badgeActiveYear" class="font-mono font-semibold tabular-nums">2026</span></span>
+              </div>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Buku kas berimbang, rasio keuangan, dan kartu identitas aktif Anda</p>
             </div>
+
             <!-- Mobile Bendahara Quick Actions (< 640px) -->
             <div id="mobileBendaharaQuickBar" class="hidden sm:hidden grid-cols-3 gap-2 pt-1">
               <button type="button" onclick="App.openSimpananModal()" class="ws-btn-primary text-[11px] px-2 min-h-[40px]">
                 <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_circle</span>
                 <span>Simpanan</span>
               </button>
-              <button type="button" onclick="App.openCardStudio(true)" class="ws-btn-secondary text-[11px] px-2 min-h-[40px]">
+              <button type="button" onclick="App.openCardStudio(true)" class="ws-btn-apricot text-[11px] px-2 min-h-[40px]">
                 <span class="material-symbols-outlined text-[15px]" aria-hidden="true">badge</span>
                 <span>Kartu</span>
               </button>
@@ -399,12 +389,22 @@
                 <span>Landing</span>
               </button>
             </div>
+
+            <!-- Desktop / Tablet Relocated Quick Action Strip -->
             <div class="hidden sm:flex flex-wrap items-center gap-2">
-              <button type="button" id="btnDashUmkmSubmit" onclick="App.openUmkmModal()" class="hidden ws-btn-secondary">
+              <button type="button" id="btnTopSetorSimpanan" onclick="App.openSimpananModal()" class="ws-btn-primary min-h-[38px] text-xs px-3.5">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_circle</span>
+                <span>Setor simpanan</span>
+              </button>
+              <button type="button" id="btnTopStudioKartu" onclick="App.openCardStudio(true)" class="ws-btn-apricot min-h-[38px] text-xs px-3.5">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">badge</span>
+                <span>Studio kartu</span>
+              </button>
+              <button type="button" id="btnDashUmkmSubmit" onclick="App.openUmkmModal()" class="hidden ws-btn-secondary min-h-[38px] text-xs px-3.5">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_business</span>
                 <span>Ajukan produk UMKM</span>
               </button>
-              <button type="button" id="btnDashLanding" onclick="App.navigate('landing')" class="hidden ws-btn-secondary">
+              <button type="button" id="btnDashLanding" onclick="App.navigate('landing')" class="hidden ws-btn-secondary min-h-[38px] text-xs px-3.5">
                 <span class="material-symbols-outlined text-[15px]" aria-hidden="true">public</span>
                 <span>Lihat landing page</span>
               </button>
@@ -662,6 +662,10 @@
             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Daftar keanggotaan resmi beserta hak akses privasi berbasis peran.</p>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnImportMembers" onclick="App.openImportMembersModal()" class="ws-btn-apricot min-h-[40px] px-3.5 text-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+              <span>Impor CSV / Excel</span>
+            </button>
             <button type="button" onclick="App.exportMembersExcel()" class="ws-btn-secondary min-h-[40px] px-3.5 text-xs">Ekspor Excel</button>
             <button type="button" onclick="App.exportMembersPDF()" class="ws-btn-secondary min-h-[40px] px-3.5 text-xs">Ekspor PDF</button>
             <button type="button" id="btnAddMember" onclick="App.openRegisterMemberModal()" class="ws-btn-primary min-h-[40px] px-4 text-xs">+ Tambah anggota</button>
@@ -1712,6 +1716,66 @@
     <div id="genericDialogBox" class="print-modal-card bg-white rounded-3xl shadow-2xl w-full max-w-xl overflow-hidden border border-slate-100 my-auto"></div>
   </div>
 
+  <!-- MODAL 12: IMPOR MANUAL DATA ANGGOTA (AUTO-DETECT CSV / TSV / EXCEL) -->
+  <div id="importMembersModal" role="dialog" aria-modal="true" aria-labelledby="importMembersTitle" class="modal-backdrop fixed inset-0 z-[106] bg-navy-midnight/75 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="ws-panel bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden my-auto">
+      <div class="px-6 py-4 flex items-center justify-between" style="background:linear-gradient(135deg,#0e1e37 0%,#2f7077 100%);color:#FFFFFF">
+        <div>
+          <h2 id="importMembersTitle" class="font-jakarta text-base sm:text-lg font-semibold text-white">Impor data anggota (deteksi otomatis)</h2>
+          <p class="text-xs text-[#fdd48e] mt-0.5">Unggah file CSV / Excel (.xlsx) atau tempel langsung dari Excel/Google Sheets.</p>
+        </div>
+        <button type="button" onclick="App.closeAllModals()" aria-label="Tutup Impor Anggota" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="p-4 rounded-xl ws-well border-2 border-dashed border-[#2f7077]/40 hover:border-[#2f7077] cursor-pointer flex flex-col items-center justify-center text-center gap-1.5 min-h-[112px]">
+            <span class="material-symbols-outlined text-[28px] text-[#2f7077]" aria-hidden="true">upload_file</span>
+            <strong class="text-xs font-semibold text-navy-midnight">Pilih file CSV, TSV, atau Excel (.xlsx)</strong>
+            <span class="text-[11px] text-slate-500">Kolom seperti Nama, NIK, WA, Alamat, Jabatan otomatis terdeteksi</span>
+            <input type="file" id="importMembersFileInput" accept=".csv,.tsv,.txt,.xlsx,.xls" onchange="App.handleImportMembersFile(this)" class="hidden" />
+          </label>
+          <div class="space-y-1.5">
+            <label for="importMembersPaste" class="block text-xs font-semibold text-navy-midnight">Atau tempel (Ctrl+V) baris dari Excel / Sheets</label>
+            <textarea id="importMembersPaste" rows="4" oninput="App.handleImportMembersPaste(this.value)" placeholder="Nama Lengkap	NIK	No WA	Alamat&#10;Budi Santoso	3201012345670001	081234567890	RT 01 RW 02" class="w-full p-2.5 rounded-lg ws-well text-[11px] font-mono"></textarea>
+          </div>
+        </div>
+
+        <div id="importDetectedSummary" class="hidden p-3 rounded-lg ws-well text-xs space-y-1.5"></div>
+
+        <div id="importPreviewWrap" class="hidden border border-black/10 rounded-xl overflow-hidden">
+          <div class="overflow-x-auto max-h-60">
+            <table class="w-full text-left text-[11.5px]">
+              <thead class="ws-well text-slate-600 font-semibold border-b border-black/10">
+                <tr>
+                  <th class="py-2 px-3">#</th>
+                  <th class="py-2 px-3">Nama lengkap</th>
+                  <th class="py-2 px-3">NIK (16 digit)</th>
+                  <th class="py-2 px-3">WhatsApp</th>
+                  <th class="py-2 px-3">Alamat</th>
+                  <th class="py-2 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="importPreviewBody" class="divide-y divide-black/5"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10">
+          <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+            <input type="checkbox" id="importAutoPokok" class="w-4 h-4 accent-[#2f7077]" />
+            <span>Tandai langsung setor simpanan pokok</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="App.closeAllModals()" class="ws-btn-secondary min-h-[40px] px-4 text-xs">Batal</button>
+            <button type="button" id="btnConfirmImportMembers" onclick="App.confirmImportMembers()" disabled class="ws-btn-primary min-h-[40px] px-5 text-xs">Impor semua data valid</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Application Scripts -->
   <script>
     document.addEventListener('click', function (ev) {
@@ -1767,9 +1831,9 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/config.js?v=2.9.0"></script>
-  <script src="./js/demo-adapter.js?v=2.9.0"></script>
-  <script src="./js/turbo-client.js?v=2.9.0"></script>
-  <script src="./js/app.js?v=2.9.0"></script>
+  <script src="./js/config.js?v=2.9.1"></script>
+  <script src="./js/demo-adapter.js?v=2.9.1"></script>
+  <script src="./js/turbo-client.js?v=2.9.1"></script>
+  <script src="./js/app.js?v=2.9.1"></script>
 </body>
 </html>

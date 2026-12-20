@@ -129,7 +129,7 @@
         x += w + 1.1;
       }
     }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + Math.ceil(x) + ' 22" class="w-32 h-5" fill="#FFFFFF" preserveAspectRatio="none">' + bars + '</svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + Math.ceil(x) + ' 22" class="barcode-svg w-32 h-5" fill="#FFFFFF" preserveAspectRatio="none">' + bars + '</svg>';
   }
 
   function avatarUrl(m) {
@@ -171,7 +171,7 @@
 
       // Header Kartu: Logo Kopdes + Nama Koperasi Utuh Tanpa Terpotong
       + '<div class="relative z-10 flex items-start gap-2.5 pr-5">'
-      + '  <img src="' + esc(logo) + '" alt="Logo" width="38" height="38" class="w-9 h-9 rounded-lg object-contain bg-white border border-slate-100 p-0.5 shrink-0"/>'
+      + '  <img src="' + esc(logo) + '" alt="Logo" width="38" height="38" class="logo-box keep-light w-9 h-9 rounded-lg object-contain bg-white border border-slate-100 p-0.5 shrink-0" style="background:#FFFFFF"/>'
       + '  <div class="min-w-0 flex-1 leading-tight">'
       + '    <div class="font-jakarta ' + kopSizeCls + ' font-extrabold uppercase tracking-tight leading-[1.14] break-words whitespace-normal" style="color:' + esc(accent) + '">' + esc(namaKop) + '</div>'
       + '    <div class="font-jakarta text-[8.5px] sm:text-[9px] font-extrabold uppercase text-slate-900 keep-dark-ink leading-[1.15] break-words whitespace-normal mt-0.5">' + esc(desa) + '</div>'
@@ -193,8 +193,8 @@
       + '      <div class="font-jakarta text-[8.5px] font-bold text-slate-800 keep-dark-ink">' + esc(tglGabung) + '</div>'
       + '    </div>'
       + '  </div>'
-      + '  <div class="bg-white p-1 rounded border border-slate-200 shrink-0">'
-      +      buildSvgQr(member.id_anggota + '|' + namaKop, mini ? 40 : 48, '#0E1027')
+      + '  <div class="qr-box keep-light p-1 rounded border border-slate-200 shrink-0" style="background:#FFFFFF;border-color:#CBD5E1">'
+      +      buildSvgQr(member.id_anggota + '|' + namaKop, mini ? 40 : 48, '#0e1e37')
       + '  </div>'
       + '</div>'
       + '</div>';
@@ -612,6 +612,7 @@
     }
     if (el('btnAddJournal')) el('btnAddJournal').style.display = isBendahara ? '' : 'none';
     if (el('btnAddMember')) el('btnAddMember').style.display = isBendahara ? '' : 'none';
+    if (el('btnImportMembers')) el('btnImportMembers').style.display = isBendahara ? '' : 'none';
     if (el('mobileBendaharaQuickBar')) {
       el('mobileBendaharaQuickBar').classList.toggle('hidden', !isBendahara);
       el('mobileBendaharaQuickBar').classList.toggle('grid', isBendahara);
@@ -1908,6 +1909,216 @@
       el('regAdminExtraFields').classList.remove('hidden');
       this.onRegCategoryChange();
       showModal('registerModal');
+    },
+
+    openImportMembersModal: function () {
+      if (!STATE.user || STATE.user.role !== 'bendahara') return;
+      STATE.importMembersQueue = [];
+      if (el('importMembersFileInput')) el('importMembersFileInput').value = '';
+      if (el('importMembersPaste')) el('importMembersPaste').value = '';
+      if (el('importDetectedSummary')) { el('importDetectedSummary').classList.add('hidden'); el('importDetectedSummary').innerHTML = ''; }
+      if (el('importPreviewWrap')) el('importPreviewWrap').classList.add('hidden');
+      if (el('importPreviewBody')) el('importPreviewBody').innerHTML = '';
+      if (el('btnConfirmImportMembers')) {
+        el('btnConfirmImportMembers').disabled = true;
+        el('btnConfirmImportMembers').innerText = 'Impor semua data valid';
+      }
+      showModal('importMembersModal');
+    },
+
+    _parseImportRowsMatrix: function (rows) {
+      if (!rows || !rows.length) {
+        toast('Tidak ada baris data yang terbaca.', 'error');
+        return;
+      }
+      var clean = rows.map(function (r) { return (r || []).map(function (c) { return String(c == null ? '' : c).trim(); }); })
+        .filter(function (r) { return r.some(function (c) { return c !== ''; }); });
+      if (!clean.length) return;
+
+      var norm = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+      var head = clean[0].map(norm);
+      var findCol = function (aliases) {
+        for (var i = 0; i < head.length; i++) {
+          for (var j = 0; j < aliases.length; j++) {
+            if (head[i] && head[i].indexOf(aliases[j]) !== -1) return i;
+          }
+        }
+        return -1;
+      };
+
+      var colNama = findCol(['namalengkap', 'nama', 'name']);
+      var colNik = findCol(['nik', 'noktp', 'ktp']);
+      var colWa = findCol(['nowa', 'whatsapp', 'wa', 'nohp', 'hp', 'telepon', 'telp', 'phone']);
+      var colAlamat = findCol(['alamat', 'address', 'domisili', 'rt']);
+      var colRole = findCol(['role', 'peran', 'kategori']);
+      var colJabatan = findCol(['jabatan', 'divisi', 'posisi']);
+
+      var hasHeader = (colNama !== -1 || colNik !== -1 || colWa !== -1);
+      var startIdx = hasHeader ? 1 : 0;
+      if (!hasHeader) {
+        colNama = 0; colNik = 1; colWa = 2; colAlamat = 3;
+      } else {
+        if (colNama === -1) colNama = 0;
+      }
+
+      var existingNiks = {};
+      (STATE.members || []).forEach(function (m) {
+        var nk = String(m.nik || '').replace(/\D/g, '');
+        if (nk) existingNiks[nk] = true;
+      });
+      var batchNiks = {};
+
+      var parsed = [];
+      for (var r = startIdx; r < clean.length; r++) {
+        var row = clean[r];
+        var nama = String(row[colNama] || '').trim();
+        var nik = colNik !== -1 ? String(row[colNik] || '').replace(/\D/g, '') : '';
+        var waRaw = colWa !== -1 ? String(row[colWa] || '').replace(/\D/g, '') : '';
+        if (waRaw && waRaw.indexOf('8') === 0) waRaw = '0' + waRaw;
+        var alamat = colAlamat !== -1 ? String(row[colAlamat] || '').trim() : '';
+        var roleTxt = colRole !== -1 ? String(row[colRole] || '').toLowerCase() : '';
+        var roleVal = roleTxt.indexOf('pengawas') !== -1 ? 'pengawas' : 'anggota';
+        var jabVal = colJabatan !== -1 ? String(row[colJabatan] || '').trim() : '';
+
+        var status = 'Siap impor';
+        var valid = true;
+        if (!nama) { status = 'Nama kosong'; valid = false; }
+        else if (!/^\d{16}$/.test(nik)) { status = 'NIK wajib 16 digit'; valid = false; }
+        else if (existingNiks[nik]) { status = 'NIK sudah terdaftar'; valid = false; }
+        else if (batchNiks[nik]) { status = 'NIK ganda di file'; valid = false; }
+        else if (!/^(08|628)\d{8,12}$/.test(waRaw)) { status = 'No. WA tidak valid'; valid = false; }
+        else { batchNiks[nik] = true; }
+
+        parsed.push({ nama_lengkap: nama, nik: nik, no_wa: waRaw, alamat: alamat, role: roleVal, jabatan_struktural: jabVal, valid: valid, status: status });
+      }
+
+      STATE.importMembersQueue = parsed;
+      var validCount = parsed.filter(function (x) { return x.valid; }).length;
+      var summary = el('importDetectedSummary');
+      if (summary) {
+        summary.classList.remove('hidden');
+        summary.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2">'
+          + '<span><strong>' + parsed.length + ' baris</strong> terdeteksi (' + (hasHeader ? 'header otomatis dikenali' : 'tanpa header, mode kolom berurutan') + ')</span>'
+          + '<span class="ws-meta-pill"><strong class="text-emerald-700">' + validCount + ' siap impor</strong></span>'
+          + '</div>'
+          + '<div class="text-[11px] text-slate-500">Pemetaan: Nama (kol. ' + (colNama + 1) + ')'
+          + (colNik !== -1 ? ', NIK (kol. ' + (colNik + 1) + ')' : '')
+          + (colWa !== -1 ? ', WA (kol. ' + (colWa + 1) + ')' : '')
+          + (colAlamat !== -1 ? ', Alamat (kol. ' + (colAlamat + 1) + ')' : '')
+          + (colJabatan !== -1 ? ', Jabatan (kol. ' + (colJabatan + 1) + ')' : '')
+          + '</div>';
+      }
+      var body = el('importPreviewBody');
+      if (body) {
+        body.innerHTML = parsed.map(function (p, i) {
+          var badge = p.valid
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">' + esc(p.status) + '</span>'
+            : '<span class="px-2 py-0.5 rounded bg-red-50 text-red-700 font-semibold">' + esc(p.status) + '</span>';
+          return '<tr>'
+            + '<td class="py-2 px-3 tabular-nums">' + (i + 1) + '</td>'
+            + '<td class="py-2 px-3 font-medium">' + esc(p.nama_lengkap || '-') + '</td>'
+            + '<td class="py-2 px-3 font-mono">' + esc(p.nik || '-') + '</td>'
+            + '<td class="py-2 px-3 font-mono">' + esc(p.no_wa || '-') + '</td>'
+            + '<td class="py-2 px-3 truncate max-w-[160px]">' + esc(p.alamat || '-') + '</td>'
+            + '<td class="py-2 px-3">' + badge + '</td>'
+            + '</tr>';
+        }).join('');
+      }
+      if (el('importPreviewWrap')) el('importPreviewWrap').classList.remove('hidden');
+      if (el('btnConfirmImportMembers')) {
+        el('btnConfirmImportMembers').disabled = validCount === 0;
+        el('btnConfirmImportMembers').innerText = validCount > 0 ? ('Impor ' + validCount + ' anggota valid') : 'Impor semua data valid';
+      }
+    },
+
+    _parseDelimitedText: function (text) {
+      var lines = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(function (l) { return l.trim() !== ''; });
+      if (!lines.length) return [];
+      var first = lines[0];
+      var delim = first.indexOf('\t') !== -1 ? '\t' : (first.indexOf(';') !== -1 ? ';' : ',');
+      return lines.map(function (line) {
+        var out = [], cur = '', inQ = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          if (ch === '"') { inQ = !inQ; continue; }
+          if (ch === delim && !inQ) { out.push(cur.trim()); cur = ''; continue; }
+          cur += ch;
+        }
+        out.push(cur.trim());
+        return out;
+      });
+    },
+
+    handleImportMembersPaste: function (val) {
+      if (!String(val || '').trim()) return;
+      this._parseImportRowsMatrix(this._parseDelimitedText(val));
+    },
+
+    handleImportMembersFile: function (input) {
+      var self = this;
+      var file = input && input.files && input.files[0];
+      if (!file) return;
+      var name = String(file.name || '').toLowerCase();
+      if ((name.endsWith('.xlsx') || name.endsWith('.xls')) && typeof window.XLSX !== 'undefined') {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var wb = window.XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+            var ws = wb.Sheets[wb.SheetNames[0]];
+            var rows = window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' });
+            self._parseImportRowsMatrix(rows);
+          } catch (err) {
+            toast('Gagal membaca file Excel: ' + err.message, 'error');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        var tr = new FileReader();
+        tr.onload = function (ev) {
+          self._parseImportRowsMatrix(self._parseDelimitedText(ev.target.result));
+        };
+        tr.readAsText(file);
+      }
+    },
+
+    confirmImportMembers: function () {
+      var queue = (STATE.importMembersQueue || []).filter(function (x) { return x.valid; });
+      if (!queue.length) return;
+      var autoPokok = !!(el('importAutoPokok') && el('importAutoPokok').checked);
+      var btn = el('btnConfirmImportMembers');
+      if (btn) { btn.disabled = true; btn.innerText = 'Mengimpor...'; }
+
+      var okCount = 0;
+      var failCount = 0;
+      var idx = 0;
+      var step = function () {
+        if (idx >= queue.length) {
+          closeAllModals();
+          toast('Impor selesai: ' + okCount + ' berhasil' + (failCount ? (', ' + failCount + ' gagal') : '') + '.', okCount > 0 ? 'success' : 'error');
+          T('members.list', {}, { sesudah: [['dash.summary', {}]] }).then(function (list) {
+            STATE.members = Array.isArray(list) ? list : (list && list.members) || STATE.members;
+            if (App.renderMembersTable) App.renderMembersTable();
+          }).catch(function () {});
+          return;
+        }
+        var item = queue[idx++];
+        T('members.register', {
+          nama_lengkap: item.nama_lengkap,
+          nik: item.nik,
+          no_wa: item.no_wa,
+          alamat: item.alamat,
+          role: item.role || 'anggota',
+          jabatan_struktural: item.jabatan_struktural || '',
+          setor_simpanan_pokok: autoPokok
+        }).then(function () {
+          okCount++;
+          step();
+        }).catch(function () {
+          failCount++;
+          step();
+        });
+      };
+      step();
     },
 
     handleRegPhotoSelect: function (input) {
