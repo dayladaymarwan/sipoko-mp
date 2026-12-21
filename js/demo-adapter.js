@@ -490,12 +490,24 @@
 
       if (action === 'auth.selfRegister' || action === 'members.register') {
         if (action === 'members.register') requireRoles(['bendahara']);
+        var allowPartial = action === 'members.register' && !!p.allow_partial;
         var nm = String(p.nama_lengkap || '').trim();
-        var nk = String(p.nik || '').trim();
-        if (nm.length < 2 || !/^\d{16}$/.test(nk)) throw { code: 'VALIDATION', message: 'Nama lengkap (min. 2 huruf) dan NIK KTP tepat 16 digit angka wajib diisi.' };
-        var waParsed = validateDemoWa(p.no_wa || '');
+        var nk = String(p.nik || '').replace(/\D/g, '');
+        if (nm.length < 2) throw { code: 'VALIDATION', message: 'Nama lengkap minimal 2 karakter.' };
+        if (!allowPartial && !/^\d{16}$/.test(nk)) throw { code: 'VALIDATION', message: 'Nama lengkap (min. 2 huruf) dan NIK KTP tepat 16 digit angka wajib diisi.' };
+        if (allowPartial && nk && !/^\d{16}$/.test(nk)) nk = '';
+        var waParsed = { hp08: '', hp62: '' };
+        if (allowPartial && !String(p.no_wa || '').trim()) {
+          waParsed = { hp08: '', hp62: '' };
+        } else {
+          try {
+            waParsed = validateDemoWa(p.no_wa || '');
+          } catch (waErr) {
+            if (!allowPartial) throw waErr;
+          }
+        }
         var wa = waParsed.hp62;
-        if (DB_STATE.members.some(function (x) { return x.nik === nk; })) throw { code: 'DUPLICATE_NIK', message: 'NIK tersebut sudah terdaftar dalam sistem.' };
+        if (nk && DB_STATE.members.some(function (x) { return x.nik === nk; })) throw { code: 'DUPLICATE_NIK', message: 'NIK tersebut sudah terdaftar dalam sistem.' };
 
         var yr2 = DB_STATE.settings.tahun_aktif || String(new Date().getFullYear());
         var roleNew = (action === 'members.register' && (p.role === 'pengawas' || p.role === 'bendahara')) ? p.role : 'anggota';

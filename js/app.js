@@ -381,24 +381,34 @@
     var grid = el('potensiGrid');
     if (!grid) return;
     if (!STATE.potensi || STATE.potensi.length === 0) {
-      grid.innerHTML = '<div class="col-span-full p-8 rounded-2xl bg-white border text-center text-xs text-slate-500">Data potensi desa belum ditambahkan.</div>';
+      grid.innerHTML = '<div class="w-full p-8 rounded-xl lp-hairline-card text-center text-xs text-[#E2FBCE]/70">Data potensi desa belum ditambahkan.</div>';
       return;
     }
+    if (typeof STATE.activePotensiIdx !== 'number' || STATE.activePotensiIdx >= STATE.potensi.length) {
+      STATE.activePotensiIdx = 0;
+    }
     grid.innerHTML = STATE.potensi.map(function (p, idx) {
+      var num = ('0' + (idx + 1)).slice(-2);
+      var expanded = idx === STATE.activePotensiIdx;
       return ''
-        + '<article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-shadow flex flex-col">'
-        + '  <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden flex items-center justify-center">'
-        + '    <img src="' + esc(p.gambar) + '" alt="' + esc(p.judul) + '" width="600" height="375" loading="lazy" class="w-full h-full object-contain"/>'
-        + '    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-midnight/85 text-white font-jakarta text-[11px] font-bold">' + esc(p.kategori) + '</span>'
+        + '<article onclick="App.expandPotensiPanel(' + idx + ')" class="lp-acc-panel ' + (expanded ? 'is-expanded' : '') + '" data-acc-idx="' + idx + '">'
+        + '  <img src="' + esc(p.gambar) + '" alt="' + esc(p.judul) + '" width="900" height="600" loading="lazy"/>'
+        + '  <div class="absolute inset-0 bg-gradient-to-t from-[#06231D] via-[#06231D]/55 to-[#06231D]/25 pointer-events-none"></div>'
+        // Collapsed Vertical Index Label
+        + '  <div class="lp-acc-collapsed-label absolute inset-0 flex md:flex-col items-center justify-between md:justify-end gap-3 p-4 sm:p-5 z-10">'
+        + '    <span class="lp-mono text-xs text-[#E3EF26]">' + num + '</span>'
+        + '    <span class="lp-acc-index-vertical text-sm font-semibold text-[#FFFDEE] truncate">' + esc(p.judul) + '</span>'
         + '  </div>'
-        + '  <div class="p-5 flex-1 flex flex-col justify-between gap-4">'
-        + '    <div>'
-        + '      <h3 class="font-jakarta text-lg font-extrabold text-navy-midnight">' + esc(p.judul) + '</h3>'
-        + '      <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">' + esc(p.deskripsi_singkat) + '</p>'
+        // Expanded Detail Body
+        + '  <div class="lp-acc-expanded-body absolute inset-x-0 bottom-0 p-5 sm:p-7 z-20 flex flex-col gap-3">'
+        + '    <div class="flex items-center justify-between gap-2">'
+        + '      <span class="lp-mono text-[11px] tracking-[0.16em] uppercase text-[#E3EF26]">[ ' + num + ' — ' + esc(p.kategori) + ' ]</span>'
         + '    </div>'
-        + '    <button type="button" onclick="App.openPotensiDetail(' + idx + ')" class="min-h-[42px] px-4 rounded-xl bg-slate-100 hover:bg-primary hover:text-white text-navy-midnight font-jakarta text-xs font-bold transition-colors w-full text-left flex items-center justify-between">'
+        + '    <h3 class="lp-serif text-2xl sm:text-4xl text-[#FFFDEE] leading-[1.08]">' + esc(p.judul) + '</h3>'
+        + '    <p class="text-xs sm:text-sm text-[#E2FBCE]/85 leading-relaxed max-w-lg line-clamp-3">' + esc(p.deskripsi_singkat) + '</p>'
+        + '    <button type="button" onclick="event.stopPropagation(); App.openPotensiDetail(' + idx + ')" class="min-h-[40px] px-4 rounded-lg lp-cta-lime text-xs w-fit flex items-center gap-2 mt-1">'
         + '      <span>Baca Rincian Program</span>'
-        + '      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>'
+        + '      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>'
         + '    </button>'
         + '  </div>'
         + '</article>';
@@ -413,7 +423,7 @@
 
     document.querySelectorAll('.team-tab-btn').forEach(function (b) {
       var active = b.getAttribute('data-team-role') === STATE.activeTeamFilter;
-      b.className = 'team-tab-btn shrink-0 min-h-[40px] sm:min-h-[44px] px-4 rounded-full font-jakarta text-xs font-bold ' + (active ? 'bg-primary-bright text-white' : 'bg-white/10 hover:bg-white/20 text-white');
+      b.className = 'team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg text-xs ' + (active ? 'lp-cta-lime' : 'lp-cta-outline');
     });
 
     var sorted = (STATE.pengurus || []).slice().sort(function (a, b) { return (Number(a.urutan) || 99) - (Number(b.urutan) || 99); });
@@ -458,7 +468,7 @@
 
     document.querySelectorAll('.prod-cat-btn').forEach(function (b) {
       var active = b.getAttribute('data-prod-cat') === STATE.activeProdCat;
-      b.className = 'prod-cat-btn shrink-0 min-h-[40px] sm:min-h-[44px] px-4 rounded-full font-jakarta text-xs font-bold ' + (active ? 'bg-primary text-white' : 'bg-white border border-slate-200 text-navy-midnight');
+      b.className = 'prod-cat-btn shrink-0 min-h-[40px] px-4 rounded-lg text-xs ' + (active ? 'lp-cta-lime' : 'lp-cta-outline');
     });
 
     var approved = (STATE.products || []).filter(function (p) { return (p.status || 'approved') === 'approved'; });
@@ -1464,6 +1474,26 @@
     filterTeam: renderTeamPoster,
     filterProducts: renderLandingProducts,
 
+    expandPotensiPanel: function (idx) {
+      STATE.activePotensiIdx = idx;
+      document.querySelectorAll('#potensiGrid .lp-acc-panel').forEach(function (p, i) {
+        p.classList.toggle('is-expanded', i === idx);
+      });
+    },
+
+    setHeroSlide: function (idx) {
+      var slides = document.querySelectorAll('#heroParallaxWrap .lp-hero-slide');
+      var dots = document.querySelectorAll('.hero-slide-dot');
+      if (!slides.length) return;
+      STATE.heroSlideIdx = ((idx % slides.length) + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === STATE.heroSlideIdx); });
+      dots.forEach(function (d, i) {
+        var on = i === STATE.heroSlideIdx;
+        d.className = 'hero-slide-dot h-1 rounded-full transition-all ' + (on ? 'w-8 bg-[#E3EF26]' : 'w-4 bg-[#E2FBCE]/30 hover:bg-[#E2FBCE]/60');
+      });
+      if (el('heroSlideCounter')) el('heroSlideCounter').innerText = ('0' + (STATE.heroSlideIdx + 1)).slice(-2) + ' / ' + ('0' + slides.length).slice(-2);
+    },
+
     openMobileMoreDrawer: function () {
       if (!STATE.user) return;
       var menus = getRoleMenus(STATE.user);
@@ -1914,6 +1944,7 @@
     openImportMembersModal: function () {
       if (!STATE.user || STATE.user.role !== 'bendahara') return;
       STATE.importMembersQueue = [];
+      STATE.importRawMatrix = [];
       if (el('importMembersFileInput')) el('importMembersFileInput').value = '';
       if (el('importMembersPaste')) el('importMembersPaste').value = '';
       if (el('importDetectedSummary')) { el('importDetectedSummary').classList.add('hidden'); el('importDetectedSummary').innerHTML = ''; }
@@ -1926,14 +1957,26 @@
       showModal('importMembersModal');
     },
 
+    reparseImportMembers: function () {
+      if (STATE.importRawMatrix && STATE.importRawMatrix.length) {
+        this._parseImportRowsMatrix(STATE.importRawMatrix);
+      }
+    },
+
     _parseImportRowsMatrix: function (rows) {
       if (!rows || !rows.length) {
         toast('Tidak ada baris data yang terbaca.', 'error');
         return;
       }
+      STATE.importRawMatrix = rows;
       var clean = rows.map(function (r) { return (r || []).map(function (c) { return String(c == null ? '' : c).trim(); }); })
         .filter(function (r) { return r.some(function (c) { return c !== ''; }); });
       if (!clean.length) return;
+
+      var useNik = !el('impFieldNik') || el('impFieldNik').checked;
+      var useWa = !el('impFieldWa') || el('impFieldWa').checked;
+      var useAlamat = !el('impFieldAlamat') || el('impFieldAlamat').checked;
+      var useJabatan = !el('impFieldJabatan') || el('impFieldJabatan').checked;
 
       var norm = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
       var head = clean[0].map(norm);
@@ -1953,12 +1996,15 @@
       var colRole = findCol(['role', 'peran', 'kategori']);
       var colJabatan = findCol(['jabatan', 'divisi', 'posisi']);
 
-      var hasHeader = (colNama !== -1 || colNik !== -1 || colWa !== -1);
+      var hasHeader = (colNama !== -1 || colNik !== -1 || colWa !== -1 || colAlamat !== -1);
       var startIdx = hasHeader ? 1 : 0;
       if (!hasHeader) {
-        colNama = 0; colNik = 1; colWa = 2; colAlamat = 3;
-      } else {
-        if (colNama === -1) colNama = 0;
+        colNama = 0;
+        colNik = clean[0].length > 1 ? 1 : -1;
+        colWa = clean[0].length > 2 ? 2 : -1;
+        colAlamat = clean[0].length > 3 ? 3 : -1;
+      } else if (colNama === -1) {
+        colNama = 0;
       }
 
       var existingNiks = {};
@@ -1972,22 +2018,22 @@
       for (var r = startIdx; r < clean.length; r++) {
         var row = clean[r];
         var nama = String(row[colNama] || '').trim();
-        var nik = colNik !== -1 ? String(row[colNik] || '').replace(/\D/g, '') : '';
-        var waRaw = colWa !== -1 ? String(row[colWa] || '').replace(/\D/g, '') : '';
+        var nik = (useNik && colNik !== -1) ? String(row[colNik] || '').replace(/\D/g, '') : '';
+        var waRaw = (useWa && colWa !== -1) ? String(row[colWa] || '').replace(/\D/g, '') : '';
         if (waRaw && waRaw.indexOf('8') === 0) waRaw = '0' + waRaw;
-        var alamat = colAlamat !== -1 ? String(row[colAlamat] || '').trim() : '';
-        var roleTxt = colRole !== -1 ? String(row[colRole] || '').toLowerCase() : '';
+        var alamat = (useAlamat && colAlamat !== -1) ? String(row[colAlamat] || '').trim() : '';
+        var roleTxt = (useJabatan && colRole !== -1) ? String(row[colRole] || '').toLowerCase() : '';
         var roleVal = roleTxt.indexOf('pengawas') !== -1 ? 'pengawas' : 'anggota';
-        var jabVal = colJabatan !== -1 ? String(row[colJabatan] || '').trim() : '';
+        var jabVal = (useJabatan && colJabatan !== -1) ? String(row[colJabatan] || '').trim() : '';
 
         var status = 'Siap impor';
         var valid = true;
-        if (!nama) { status = 'Nama kosong'; valid = false; }
-        else if (!/^\d{16}$/.test(nik)) { status = 'NIK wajib 16 digit'; valid = false; }
-        else if (existingNiks[nik]) { status = 'NIK sudah terdaftar'; valid = false; }
-        else if (batchNiks[nik]) { status = 'NIK ganda di file'; valid = false; }
-        else if (!/^(08|628)\d{8,12}$/.test(waRaw)) { status = 'No. WA tidak valid'; valid = false; }
-        else { batchNiks[nik] = true; }
+        if (nama.length < 2) { status = 'Nama kosong / terlalu pendek'; valid = false; }
+        else if (nik && !/^\d{16}$/.test(nik)) { status = 'NIK diabaikan (bukan 16 digit)'; nik = ''; }
+        else if (nik && existingNiks[nik]) { status = 'NIK sudah terdaftar'; valid = false; }
+        else if (nik && batchNiks[nik]) { status = 'NIK ganda di file'; valid = false; }
+        if (valid && nik) batchNiks[nik] = true;
+        if (waRaw && !/^(08|628)\d{8,12}$/.test(waRaw)) { waRaw = ''; }
 
         parsed.push({ nama_lengkap: nama, nik: nik, no_wa: waRaw, alamat: alamat, role: roleVal, jabatan_struktural: jabVal, valid: valid, status: status });
       }
@@ -1998,15 +2044,15 @@
       if (summary) {
         summary.classList.remove('hidden');
         summary.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2">'
-          + '<span><strong>' + parsed.length + ' baris</strong> terdeteksi (' + (hasHeader ? 'header otomatis dikenali' : 'tanpa header, mode kolom berurutan') + ')</span>'
+          + '<span><strong>' + parsed.length + ' baris</strong> terdeteksi (' + (hasHeader ? 'header otomatis dikenali' : 'tanpa header, kolom berurutan') + ')</span>'
           + '<span class="ws-meta-pill"><strong class="text-emerald-700">' + validCount + ' siap impor</strong></span>'
           + '</div>'
-          + '<div class="text-[11px] text-slate-500">Pemetaan: Nama (kol. ' + (colNama + 1) + ')'
-          + (colNik !== -1 ? ', NIK (kol. ' + (colNik + 1) + ')' : '')
-          + (colWa !== -1 ? ', WA (kol. ' + (colWa + 1) + ')' : '')
-          + (colAlamat !== -1 ? ', Alamat (kol. ' + (colAlamat + 1) + ')' : '')
-          + (colJabatan !== -1 ? ', Jabatan (kol. ' + (colJabatan + 1) + ')' : '')
-          + '</div>';
+          + '<div class="text-[11px] text-slate-500">Pemetaan aktif: Nama (kol. ' + (colNama + 1) + ')'
+          + (useNik && colNik !== -1 ? ', NIK (kol. ' + (colNik + 1) + ')' : '')
+          + (useWa && colWa !== -1 ? ', WA (kol. ' + (colWa + 1) + ')' : '')
+          + (useAlamat && colAlamat !== -1 ? ', Alamat (kol. ' + (colAlamat + 1) + ')' : '')
+          + (useJabatan && colJabatan !== -1 ? ', Jabatan (kol. ' + (colJabatan + 1) + ')' : '')
+          + ' — kolom kosong otomatis dilewati.</div>';
       }
       var body = el('importPreviewBody');
       if (body) {
@@ -2104,12 +2150,13 @@
         var item = queue[idx++];
         T('members.register', {
           nama_lengkap: item.nama_lengkap,
-          nik: item.nik,
-          no_wa: item.no_wa,
-          alamat: item.alamat,
+          nik: item.nik || '',
+          no_wa: item.no_wa || '',
+          alamat: item.alamat || '',
           role: item.role || 'anggota',
           jabatan_struktural: item.jabatan_struktural || '',
-          setor_simpanan_pokok: autoPokok
+          setor_simpanan_pokok: autoPokok,
+          allow_partial: true
         }).then(function () {
           okCount++;
           step();
@@ -3021,6 +3068,138 @@
     }
   };
 
+  function initScrollytellingEngine() {
+    var landing = el('view-landing');
+    if (!landing) return;
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Hero Slideshow Auto-Cycle (6s)
+    if (!prefersReduced && !STATE._heroTimer) {
+      STATE.heroSlideIdx = 0;
+      STATE._heroTimer = setInterval(function () {
+        if (landing.classList.contains('hidden')) return;
+        App.setHeroSlide((STATE.heroSlideIdx || 0) + 1);
+      }, 6000);
+    }
+
+    // 2. Fallback Top Progress Bar + SVG Trajectory Scrub (works even if CDN is slow)
+    var bar = el('landingScrollProgress');
+    var svgPath = el('lpTrajectoryLine');
+    var pathLen = 0;
+    if (svgPath && typeof svgPath.getTotalLength === 'function') {
+      try {
+        pathLen = svgPath.getTotalLength();
+        svgPath.style.strokeDasharray = String(pathLen);
+        svgPath.style.strokeDashoffset = String(pathLen);
+      } catch (e) {}
+    }
+    var steps = document.querySelectorAll('#alur-daftar .lp-step-item');
+    var updateNativeScroll = function () {
+      var doc = document.documentElement;
+      var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      var prog = Math.min(1, Math.max(0, window.scrollY / max));
+      if (bar) bar.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', updateNativeScroll, { passive: true });
+    updateNativeScroll();
+
+    if (prefersReduced) {
+      if (svgPath) svgPath.style.strokeDashoffset = '0';
+      steps.forEach(function (s) { s.classList.add('is-lit'); });
+      return;
+    }
+
+    // 3. Lenis Smooth Scroll + GSAP ScrollTrigger Sync (Iframe-Safe)
+    try {
+      if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+        var gsap = window.gsap;
+        var ScrollTrigger = window.ScrollTrigger;
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (typeof window.Lenis !== 'undefined') {
+          var lenis = new window.Lenis({
+            duration: 1.05,
+            easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+            smoothWheel: true,
+            touchMultiplier: 1.4
+          });
+          lenis.on('scroll', function () {
+            ScrollTrigger.update();
+            updateNativeScroll();
+          });
+          gsap.ticker.add(function (time) {
+            if (!landing.classList.contains('hidden')) lenis.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+          STATE._lenis = lenis;
+        }
+
+        // Hero entrance stagger
+        gsap.from('.lp-hero-enter > *', {
+          y: 26,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+
+        // Hero subtle scroll parallax
+        if (el('heroParallaxWrap')) {
+          gsap.to('#heroParallaxWrap', {
+            yPercent: 14,
+            ease: 'none',
+            scrollTrigger: { trigger: '#beranda', start: 'top top', end: 'bottom top', scrub: true }
+          });
+        }
+
+        // Scroll-Linked SVG Trajectory Drawing + Waypoint Illumination
+        if (svgPath && pathLen > 0) {
+          gsap.to(svgPath, {
+            strokeDashoffset: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#lpTrajectoryWrap',
+              start: 'top 72%',
+              end: 'bottom 68%',
+              scrub: 0.8,
+              onUpdate: function (self) {
+                var p = self.progress;
+                steps.forEach(function (st, i) {
+                  var threshold = i / Math.max(1, steps.length - 0.6);
+                  st.classList.toggle('is-lit', p >= threshold - 0.04 || i === 0);
+                });
+              }
+            }
+          });
+        }
+
+        // Staggered Scroll Reveal for Struktur & UMKM cards
+        ['#teamPosterGrid', '#productsGrid'].forEach(function (sel) {
+          var box = document.querySelector(sel);
+          if (!box) return;
+          ScrollTrigger.create({
+            trigger: box,
+            start: 'top 82%',
+            once: true,
+            onEnter: function () {
+              var items = box.querySelectorAll('article');
+              if (items.length) {
+                gsap.fromTo(items, { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' });
+              }
+            }
+          });
+        });
+      }
+    } catch (err) {
+      if (svgPath) svgPath.style.strokeDashoffset = '0';
+      steps.forEach(function (s) { s.classList.add('is-lit'); });
+    }
+  }
+
   window.App = App;
-  document.addEventListener('DOMContentLoaded', function () { App.init(); });
+  document.addEventListener('DOMContentLoaded', function () {
+    App.init();
+    setTimeout(initScrollytellingEngine, 220);
+  });
 })(window);
