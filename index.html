@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SIPOKO-MP | Koperasi Desa Merah Putih</title>
   <meta name="description" content="Sistem Informasi Pengelolaan Koperasi Desa Merah Putih: Akuntansi Terbuka, Simpanan Anggota, Kartu Identitas Digital, Dokumen QR, dan Etalase UMKM." />
-  <meta name="theme-color" content="#06231D" />
+  <meta name="theme-color" content="#4D6080" />
 
   <!-- Dynamic Icon Bar (Favicon) & PWA Manifest (Revisi Poin 8) -->
   <link id="dynamicFavicon" rel="icon" type="image/png" href="./assets/favicon.png" />
@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/style.css?v=3.0.0" />
+  <link rel="stylesheet" href="./css/style.css?v=3.0.1" />
 
   <!-- Scrollytelling Engine: GSAP Core + ScrollTrigger + Lenis Smooth Scroll (CDN, iframe-safe) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -77,7 +77,7 @@
   <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-[9998] flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
 
   <!-- =================================================================== -->
-  <!-- 1. PUBLIC LANDING PAGE (Scrollytelling Forest Emerald & Acid Lime)  -->
+  <!-- 1. PUBLIC LANDING PAGE (Cream #E9D9CA / Blue #4D6080 / Orange)      -->
   <!-- =================================================================== -->
   <div id="view-landing" class="w-full flex-1 flex flex-col">
     <div class="lp-grain" aria-hidden="true"></div>
@@ -87,32 +87,34 @@
     <header class="landing-header sticky top-0 z-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
         <a href="#beranda" class="flex items-center gap-3 flex-1 min-w-0">
-          <img id="landingLogoImg" src="./assets/logos/logo-2.jpg" alt="Logo Koperasi Desa Merah Putih" width="40" height="40" class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg object-contain bg-[#FFFDEE] p-0.5 shrink-0" />
+          <img id="landingLogoImg" src="./assets/logos/logo-2.jpg" alt="Logo Koperasi Desa Merah Putih" width="40" height="40" class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg object-contain bg-white p-0.5 border border-[#4D6080]/20 shrink-0" />
           <div class="min-w-0 flex-1">
-            <span id="landingCoopName" class="text-[12px] sm:text-[13.5px] font-bold tracking-tight text-[#FFFDEE] block truncate leading-tight">KOPERASI DESA MERAH PUTIH</span>
-            <span id="landingDesaName" class="lp-mono text-[10px] tracking-widest text-[#E3EF26] block truncate leading-tight mt-0.5 uppercase">KELURAHAN SUKAMAJU</span>
+            <span id="landingCoopName" class="text-[12.5px] sm:text-[14px] font-bold tracking-tight lp-text-ink block truncate leading-tight">KOPERASI DESA MERAH PUTIH</span>
+            <span id="landingDesaName" class="text-[10.5px] font-semibold text-[#F4721E] block truncate leading-tight mt-0.5">KELURAHAN SUKAMAJU</span>
           </div>
         </a>
 
-        <!-- Desktop Editorial Nav -->
-        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-7 lp-mono text-[11px] tracking-wider uppercase shrink-0">
-          <a href="#beranda" class="py-2">00. Beranda</a>
-          <a href="#alur-daftar" class="py-2">01. Alur Daftar</a>
-          <a href="#potensi" class="py-2">02. Pilar Desa</a>
-          <a href="#pengurus" class="py-2">03. Pengurus</a>
-          <a href="#umkm" class="py-2">04. UMKM</a>
+        <!-- Desktop Editorial Nav (Tanpa Nomor Indeks) -->
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-7 text-[13px] font-medium shrink-0">
+          <a href="#beranda" class="py-2">Beranda</a>
+          <a href="#alur-daftar" class="py-2">Alur Daftar</a>
+          <a href="#potensi" class="py-2">Pilar Desa</a>
+          <a href="#pengurus" class="py-2">Pengurus</a>
+          <a href="#umkm" class="py-2">UMKM</a>
         </nav>
 
-        <!-- Right Controls -->
+        <!-- Right Controls: Install App + Dark Mode + Masuk -->
         <div class="flex items-center gap-2 shrink-0">
-          <span class="hidden md:inline-flex">
-            <button type="button" id="btnInstallLanding" onclick="App.triggerInstallPWA()" class="hidden items-center gap-1.5 min-h-[38px] px-3 rounded-lg lp-cta-outline lp-mono text-[11px]" title="Pasang Aplikasi ke HP atau Laptop">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-              <span>Pasang</span>
-            </button>
-          </span>
+          <button type="button" id="btnInstallLanding" onclick="App.triggerInstallPWA()" class="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-lg lp-cta-outline text-xs font-semibold" title="Pasang Aplikasi ke HP atau Laptop">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">install_mobile</span>
+            <span class="hidden md:inline">Pasang App</span>
+          </button>
 
-          <button type="button" id="btnLandingLogin" onclick="App.handlePrimaryPortalButton()" class="min-h-[40px] px-4 sm:px-5 rounded-lg lp-cta-lime text-xs flex items-center gap-2">
+          <button type="button" onclick="App.toggleDarkMode()" aria-label="Ubah Mode Gelap atau Terang" class="w-10 h-10 rounded-lg lp-cta-outline flex items-center justify-center" title="Mode Gelap / Terang">
+            <span class="material-symbols-outlined theme-icon text-[19px]" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button type="button" id="btnLandingLogin" onclick="App.handlePrimaryPortalButton()" class="min-h-[40px] px-4 sm:px-5 rounded-lg lp-cta-orange text-xs flex items-center gap-2">
             <span id="lblLandingLogin">Masuk</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </button>
@@ -124,50 +126,51 @@
       </div>
 
       <!-- Mobile Collapsible Navigation Menu -->
-      <div id="landingMobileMenu" class="hidden lg:hidden bg-[#0C342C] border-t border-[#E2FBCE]/15 px-4 py-3 space-y-1">
-        <a href="#beranda" onclick="App.toggleLandingMobileMenu(false)" class="block py-2.5 px-3 rounded-lg lp-mono text-xs text-[#FFFDEE] hover:bg-white/5">00 — Beranda</a>
-        <a href="#alur-daftar" onclick="App.toggleLandingMobileMenu(false)" class="block py-2.5 px-3 rounded-lg lp-mono text-xs text-[#FFFDEE] hover:bg-white/5">01 — Cara Pendaftaran</a>
-        <a href="#potensi" onclick="App.toggleLandingMobileMenu(false)" class="block py-2.5 px-3 rounded-lg lp-mono text-xs text-[#FFFDEE] hover:bg-white/5">02 — Pilar Potensi Desa</a>
-        <a href="#pengurus" onclick="App.toggleLandingMobileMenu(false)" class="block py-2.5 px-3 rounded-lg lp-mono text-xs text-[#FFFDEE] hover:bg-white/5">03 — Struktur Pengurus</a>
-        <a href="#umkm" onclick="App.toggleLandingMobileMenu(false)" class="block py-2.5 px-3 rounded-lg lp-mono text-xs text-[#FFFDEE] hover:bg-white/5">04 — Etalase UMKM</a>
-        <div class="pt-2 border-t border-[#E2FBCE]/15">
-          <button type="button" onclick="App.triggerInstallPWA()" class="w-full min-h-[42px] px-3 rounded-lg lp-cta-outline lp-mono text-xs flex items-center justify-center gap-2">
-            <span>Pasang Aplikasi</span>
+      <div id="landingMobileMenu" class="hidden lg:hidden px-4 py-3 space-y-1 shadow-lg">
+        <a href="#beranda" onclick="App.toggleLandingMobileMenu(false)" class="block py-2.5 px-3 rounded-lg text-sm font-medium lp-text-ink hover:bg-black/5">Beranda</a>
+        <a href="#alur-daftar" onclick="App.toggleLandingMobileMenu(false)" class="block py-2.5 px-3 rounded-lg text-sm font-medium lp-text-ink hover:bg-black/5">Cara Pendaftaran</a>
+        <a href="#potensi" onclick="App.toggleLandingMobileMenu(false)" class="block py-2.5 px-3 rounded-lg text-sm font-medium lp-text-ink hover:bg-black/5">Pilar Potensi Desa</a>
+        <a href="#pengurus" onclick="App.toggleLandingMobileMenu(false)" class="block py-2.5 px-3 rounded-lg text-sm font-medium lp-text-ink hover:bg-black/5">Struktur Pengurus</a>
+        <a href="#umkm" onclick="App.toggleLandingMobileMenu(false)" class="block py-2.5 px-3 rounded-lg text-sm font-medium lp-text-ink hover:bg-black/5">Etalase UMKM</a>
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t lp-border-line">
+          <button type="button" onclick="App.toggleDarkMode()" class="min-h-[42px] px-3 rounded-lg lp-cta-outline text-xs font-semibold flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined theme-icon text-[18px]" aria-hidden="true">dark_mode</span>
+            <span>Mode Tema</span>
+          </button>
+          <button type="button" onclick="App.triggerInstallPWA()" class="min-h-[42px] px-3 rounded-lg lp-cta-orange text-xs flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">install_mobile</span>
+            <span>Pasang App</span>
           </button>
         </div>
       </div>
     </header>
 
     <main class="flex-1">
-      <!-- [ 00 ] HERO SECTION — EDITORIAL SLIDESHOW & SCROLL PARALLAX -->
-      <section id="beranda" class="relative bg-[#06231D] text-[#FFFDEE] overflow-hidden border-b border-[#E2FBCE]/15">
+      <!-- HERO SECTION — EDITORIAL SLIDESHOW & SCROLL PARALLAX -->
+      <section id="beranda" class="lp-hero-section relative overflow-hidden">
         <div id="heroParallaxWrap" class="absolute inset-0 overflow-hidden pointer-events-none">
           <img id="heroImageEl" src="" alt="Bentang Alam Koperasi Desa Merah Putih" width="1600" height="900" fetchpriority="high" class="lp-hero-slide is-active" data-hero-slide="0" />
           <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80" alt="Lahan Pertanian Desa" width="1600" height="900" loading="lazy" class="lp-hero-slide" data-hero-slide="1" />
           <img src="https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?auto=format&fit=crop&w=1600&q=80" alt="Ekonomi Komoditas Lokal" width="1600" height="900" loading="lazy" class="lp-hero-slide" data-hero-slide="2" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#06231D] via-[#06231D]/70 to-[#06231D]/45"></div>
-          <div class="absolute inset-0 bg-gradient-to-r from-[#06231D]/90 via-[#06231D]/45 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#243044] via-[#243044]/68 to-[#243044]/45"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#243044]/85 via-[#243044]/45 to-transparent"></div>
         </div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div class="lg:col-span-9 space-y-5 sm:space-y-6 lp-hero-enter">
-              <div class="inline-flex items-center gap-2.5 lp-mono text-[10.5px] sm:text-[11px] tracking-[0.18em] text-[#E3EF26] uppercase">
-                <span class="w-6 h-px bg-[#E3EF26]"></span>
-                <span>[ 00 — Arsitektur Koperasi Desa ]</span>
-              </div>
-              <h1 id="heroHeadlineEl" class="lp-serif text-[38px] sm:text-6xl lg:text-[74px] font-normal tracking-[-0.02em] leading-[1.03] text-[#FFFDEE]">
+              <h1 id="heroHeadlineEl" class="lp-serif text-[38px] sm:text-6xl lg:text-[74px] font-normal tracking-[-0.02em] leading-[1.03] text-[#F7EFE7]">
                 Membangun Ekonomi Desa Berdaya, Mandiri, dan Transparan
               </h1>
-              <p id="heroSubheadlineEl" class="text-sm sm:text-base lg:text-lg text-[#E2FBCE]/80 leading-relaxed max-w-2xl">
+              <p id="heroSubheadlineEl" class="text-sm sm:text-base lg:text-lg text-[#E9D9CA]/90 leading-relaxed max-w-2xl">
                 Portal resmi Koperasi Desa Merah Putih dengan pencatatan akuntansi terbuka, kartu anggota digital, dan etalase usaha warga desa.
               </p>
               <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <button type="button" onclick="App.openSelfRegisterModal()" class="min-h-[48px] px-6 rounded-lg lp-cta-lime text-xs sm:text-sm flex items-center justify-center gap-2.5">
+                <button type="button" onclick="App.openSelfRegisterModal()" class="min-h-[48px] px-6 rounded-lg lp-cta-orange text-xs sm:text-sm flex items-center justify-center gap-2.5">
                   <span>Daftar Anggota Mandiri</span>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                 </button>
-                <a href="#alur-daftar" class="min-h-[48px] px-6 rounded-lg lp-cta-outline text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2">
+                <a href="#alur-daftar" class="min-h-[48px] px-6 rounded-lg lp-hero-outline text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2">
                   <span>Lihat Alur Pendaftaran</span>
                 </a>
               </div>
@@ -175,67 +178,66 @@
 
             <!-- Hero Slide Indicator Control -->
             <div class="lg:col-span-3 flex lg:flex-col items-center lg:items-end justify-between gap-3 pt-2">
-              <div class="flex items-center gap-2 lp-mono text-[11px] text-[#E2FBCE]/80">
+              <div class="flex items-center gap-2 lp-mono text-[11px] text-[#E9D9CA]/80">
                 <span id="heroSlideCounter">01 / 03</span>
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="App.setHeroSlide(0)" data-slide-dot="0" aria-label="Slide 1" class="hero-slide-dot w-8 h-1 rounded-full bg-[#E3EF26] transition-all"></button>
-                <button type="button" onclick="App.setHeroSlide(1)" data-slide-dot="1" aria-label="Slide 2" class="hero-slide-dot w-4 h-1 rounded-full bg-[#E2FBCE]/30 hover:bg-[#E2FBCE]/60 transition-all"></button>
-                <button type="button" onclick="App.setHeroSlide(2)" data-slide-dot="2" aria-label="Slide 3" class="hero-slide-dot w-4 h-1 rounded-full bg-[#E2FBCE]/30 hover:bg-[#E2FBCE]/60 transition-all"></button>
+                <button type="button" onclick="App.setHeroSlide(0)" data-slide-dot="0" aria-label="Slide 1" class="hero-slide-dot w-8 h-1 rounded-full bg-[#F4721E] transition-all"></button>
+                <button type="button" onclick="App.setHeroSlide(1)" data-slide-dot="1" aria-label="Slide 2" class="hero-slide-dot w-4 h-1 rounded-full bg-[#E9D9CA]/35 hover:bg-[#E9D9CA]/70 transition-all"></button>
+                <button type="button" onclick="App.setHeroSlide(2)" data-slide-dot="2" aria-label="Slide 3" class="hero-slide-dot w-4 h-1 rounded-full bg-[#E9D9CA]/35 hover:bg-[#E9D9CA]/70 transition-all"></button>
               </div>
             </div>
           </div>
 
           <!-- Real Data Transparency Hairline Strip -->
-          <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 border border-[#E2FBCE]/15 rounded-xl bg-[#0C342C]/65 backdrop-blur-sm overflow-hidden">
-            <div class="p-5 sm:p-6 flex flex-col gap-1 border-b md:border-b-0 md:border-r border-[#E2FBCE]/15">
-              <span class="lp-mono text-[10.5px] uppercase tracking-wider text-[#E2FBCE]/70">Saldo Kas Terbuka</span>
-              <strong id="statTotalKas" class="lp-mono text-2xl sm:text-3xl font-semibold text-[#E3EF26] tabular-nums">Rp 0</strong>
-              <span class="text-[11px] text-[#E2FBCE]/65">Buku besar tahun aktif <span id="statActiveYear">2026</span></span>
+          <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 rounded-xl lp-hero-strip overflow-hidden">
+            <div class="p-5 sm:p-6 flex flex-col gap-1 border-b md:border-b-0 md:border-r border-[#E9D9CA]/20">
+              <span class="lp-mono text-[10.5px] uppercase tracking-wider lp-strip-label">Saldo Kas Terbuka</span>
+              <strong id="statTotalKas" class="lp-mono text-2xl sm:text-3xl font-semibold text-[#F4721E] tabular-nums">Rp 0</strong>
+              <span class="text-[11px] lp-strip-sub">Buku besar tahun aktif <span id="statActiveYear">2026</span></span>
             </div>
-            <div class="p-5 sm:p-6 flex flex-col gap-1 border-b md:border-b-0 md:border-r border-[#E2FBCE]/15">
-              <span class="lp-mono text-[10.5px] uppercase tracking-wider text-[#E2FBCE]/70">Anggota Terdaftar</span>
-              <strong id="statTotalAnggota" class="lp-mono text-2xl sm:text-3xl font-semibold text-[#FFFDEE] tabular-nums">0 Orang</strong>
-              <span class="text-[11px] text-[#E2FBCE]/65">Identitas terverifikasi koperasi</span>
+            <div class="p-5 sm:p-6 flex flex-col gap-1 border-b md:border-b-0 md:border-r border-[#E9D9CA]/20">
+              <span class="lp-mono text-[10.5px] uppercase tracking-wider lp-strip-label">Anggota Terdaftar</span>
+              <strong id="statTotalAnggota" class="lp-mono text-2xl sm:text-3xl font-semibold text-[#F7EFE7] tabular-nums">0 Orang</strong>
+              <span class="text-[11px] lp-strip-sub">Identitas terverifikasi koperasi</span>
             </div>
             <div class="p-5 sm:p-6 flex flex-col gap-1">
-              <span class="lp-mono text-[10.5px] uppercase tracking-wider text-[#E2FBCE]/70">Produk UMKM Tayang</span>
-              <strong id="statTotalProduk" class="lp-mono text-2xl sm:text-3xl font-semibold text-[#E2FBCE] tabular-nums">0 Produk</strong>
-              <span class="text-[11px] text-[#E2FBCE]/65">Telah ditinjau pengurus koperasi</span>
+              <span class="lp-mono text-[10.5px] uppercase tracking-wider lp-strip-label">Produk UMKM Tayang</span>
+              <strong id="statTotalProduk" class="lp-mono text-2xl sm:text-3xl font-semibold text-[#E9D9CA] tabular-nums">0 Produk</strong>
+              <span class="text-[11px] lp-strip-sub">Telah ditinjau pengurus koperasi</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- [ 01 ] ALUR PENDAFTARAN ANGGOTA — SCROLL-LINKED SVG PATH DRAWING -->
-      <section id="alur-daftar" class="relative py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#E2FBCE]/12">
+      <!-- ALUR PENDAFTARAN ANGGOTA — SCROLL-LINKED SVG PATH DRAWING -->
+      <section id="alur-daftar" class="relative py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b lp-border-line">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <!-- Left Sticky Intro Column -->
           <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-            <div class="lp-mono text-[11px] tracking-[0.18em] text-[#E3EF26] uppercase">[ 01 — Alur Pendaftaran ]</div>
-            <h2 class="lp-serif text-4xl sm:text-5xl text-[#FFFDEE] leading-[1.06]">Bingung Cara Bergabung Jadi Anggota?</h2>
-            <p class="text-sm text-[#E2FBCE]/75 leading-relaxed">
+            <h2 class="lp-serif text-4xl sm:text-5xl lp-text-ink leading-[1.06]">Bingung Cara Bergabung Jadi Anggota?</h2>
+            <p class="text-sm lp-text-muted leading-relaxed">
               Ikuti empat tahap terstruktur di samping. Setiap langkah terhubung langsung dengan sistem pencatatan resmi koperasi.
             </p>
-            <div class="relative rounded-xl overflow-hidden border border-[#E2FBCE]/15 bg-[#0C342C] aspect-[4/3]">
-              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Warga berdiskusi mendaftar koperasi" loading="lazy" class="w-full h-full object-cover opacity-75" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#06231D]/90 via-transparent to-transparent"></div>
-              <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between lp-mono text-[10px] text-[#E3EF26]">
+            <div class="relative rounded-xl overflow-hidden border lp-border-line bg-[#4D6080] aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Warga berdiskusi mendaftar koperasi" loading="lazy" class="w-full h-full object-cover opacity-85" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#243044]/85 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between lp-mono text-[10px] text-[#F7EFE7]">
                 <span>PENDAFTARAN TERBUKA</span>
-                <span>04 LANGKAH</span>
+                <span class="text-[#F4721E] font-semibold">4 LANGKAH</span>
               </div>
             </div>
-            <button type="button" onclick="App.openSelfRegisterModal()" class="w-full min-h-[46px] rounded-lg lp-cta-lime text-xs sm:text-sm flex items-center justify-center gap-2">
+            <button type="button" onclick="App.openSelfRegisterModal()" class="w-full min-h-[46px] rounded-lg lp-cta-orange text-xs sm:text-sm flex items-center justify-center gap-2">
               <span>Mulai Daftar Sekarang</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </button>
           </div>
 
-          <!-- Right Trajectory Column with Winding 1.5px SVG Path -->
+          <!-- Right Trajectory Column with Winding 1.8px SVG Path -->
           <div id="lpTrajectoryWrap" class="lg:col-span-8 relative">
             <svg id="lpTrajectorySvg" class="hidden sm:block absolute left-[18px] top-6 bottom-6 w-14 h-[calc(100%-3rem)] pointer-events-none z-0" viewBox="0 0 56 640" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M28 0 C 52 90, 4 170, 28 240 C 52 310, 4 390, 28 460 C 52 530, 8 590, 28 640" fill="none" stroke="rgba(226,251,206,0.16)" stroke-width="1.5" />
-              <path id="lpTrajectoryLine" d="M28 0 C 52 90, 4 170, 28 240 C 52 310, 4 390, 28 460 C 52 530, 8 590, 28 640" fill="none" stroke="#E3EF26" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M28 0 C 52 90, 4 170, 28 240 C 52 310, 4 390, 28 460 C 52 530, 8 590, 28 640" fill="none" stroke="rgba(77,96,128,0.28)" stroke-width="1.8" />
+              <path id="lpTrajectoryLine" d="M28 0 C 52 90, 4 170, 28 240 C 52 310, 4 390, 28 460 C 52 530, 8 590, 28 640" fill="none" stroke="#F4721E" stroke-width="2.2" stroke-linecap="round" />
             </svg>
 
             <div class="space-y-5 sm:pl-20 relative z-10">
@@ -243,11 +245,11 @@
                 <div class="lp-step-dot mt-1.5"></div>
                 <div class="space-y-1.5 flex-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="lp-mono text-[11px] text-[#E3EF26]">TAHAP 01</span>
-                    <span class="lp-mono text-[10px] text-[#E2FBCE]/60">MANDIRI / SEKRETARIAT</span>
+                    <span class="lp-mono text-[11px] font-semibold text-[#F4721E]">TAHAP 01</span>
+                    <span class="lp-mono text-[10px] lp-text-muted">MANDIRI / SEKRETARIAT</span>
                   </div>
-                  <h3 class="lp-serif text-2xl text-[#FFFDEE]">Isi Formulir Identitas Anggota</h3>
-                  <p class="text-xs sm:text-sm text-[#E2FBCE]/75 leading-relaxed">Masukkan nama lengkap sesuai KTP, NIK 16 digit, nomor WhatsApp aktif, serta unggah foto diri untuk keperluan kartu anggota.</p>
+                  <h3 class="lp-serif text-2xl lp-text-ink">Isi Formulir Identitas Anggota</h3>
+                  <p class="text-xs sm:text-sm lp-text-muted leading-relaxed">Masukkan nama lengkap sesuai KTP, NIK 16 digit, nomor WhatsApp aktif, serta unggah foto diri untuk keperluan kartu anggota.</p>
                 </div>
               </article>
 
@@ -255,11 +257,11 @@
                 <div class="lp-step-dot mt-1.5"></div>
                 <div class="space-y-1.5 flex-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="lp-mono text-[11px] text-[#E3EF26]">TAHAP 02</span>
-                    <span class="lp-mono text-[10px] text-[#E2FBCE]/60">OTOMATIS</span>
+                    <span class="lp-mono text-[11px] font-semibold text-[#F4721E]">TAHAP 02</span>
+                    <span class="lp-mono text-[10px] lp-text-muted">OTOMATIS</span>
                   </div>
-                  <h3 class="lp-serif text-2xl text-[#FFFDEE]">Nomor Anggota &amp; PIN Diterbitkan</h3>
-                  <p class="text-xs sm:text-sm text-[#E2FBCE]/75 leading-relaxed">Sistem membuat nomor keanggotaan unik berbasis inisial nama dan PIN 6-digit untuk akses portal pribadi Anda.</p>
+                  <h3 class="lp-serif text-2xl lp-text-ink">Nomor Anggota &amp; PIN Diterbitkan</h3>
+                  <p class="text-xs sm:text-sm lp-text-muted leading-relaxed">Sistem membuat nomor keanggotaan unik berbasis inisial nama dan PIN 6-digit untuk akses portal pribadi Anda.</p>
                 </div>
               </article>
 
@@ -267,11 +269,11 @@
                 <div class="lp-step-dot mt-1.5"></div>
                 <div class="space-y-1.5 flex-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="lp-mono text-[11px] text-[#E3EF26]">TAHAP 03</span>
-                    <span class="lp-mono text-[10px] text-[#E2FBCE]/60">AKUNTANSI TERBUKA</span>
+                    <span class="lp-mono text-[11px] font-semibold text-[#F4721E]">TAHAP 03</span>
+                    <span class="lp-mono text-[10px] lp-text-muted">AKUNTANSI TERBUKA</span>
                   </div>
-                  <h3 class="lp-serif text-2xl text-[#FFFDEE]">Penyetoran Simpanan Pokok</h3>
-                  <p class="text-xs sm:text-sm text-[#E2FBCE]/75 leading-relaxed">Catat simpanan pokok bersama bendahara. Setiap transaksi langsung tercatat berimbang pada jurnal debit dan kredit.</p>
+                  <h3 class="lp-serif text-2xl lp-text-ink">Penyetoran Simpanan Pokok</h3>
+                  <p class="text-xs sm:text-sm lp-text-muted leading-relaxed">Catat simpanan pokok bersama bendahara. Setiap transaksi langsung tercatat berimbang pada jurnal debit dan kredit.</p>
                 </div>
               </article>
 
@@ -279,11 +281,11 @@
                 <div class="lp-step-dot mt-1.5"></div>
                 <div class="space-y-1.5 flex-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="lp-mono text-[11px] text-[#E3EF26]">TAHAP 04</span>
-                    <span class="lp-mono text-[10px] text-[#E2FBCE]/60">AKTIF PENUH</span>
+                    <span class="lp-mono text-[11px] font-semibold text-[#F4721E]">TAHAP 04</span>
+                    <span class="lp-mono text-[10px] lp-text-muted">AKTIF PENUH</span>
                   </div>
-                  <h3 class="lp-serif text-2xl text-[#FFFDEE]">Kartu Digital &amp; Etalase UMKM</h3>
-                  <p class="text-xs sm:text-sm text-[#E2FBCE]/75 leading-relaxed">Unduh kartu identitas resmi koperasi, pantau saldo simpanan pribadi, dan ajukan produk usaha Anda untuk tayang di etalase desa.</p>
+                  <h3 class="lp-serif text-2xl lp-text-ink">Kartu Digital &amp; Etalase UMKM</h3>
+                  <p class="text-xs sm:text-sm lp-text-muted leading-relaxed">Unduh kartu identitas resmi koperasi, pantau saldo simpanan pribadi, dan ajukan produk usaha Anda untuk tayang di etalase desa.</p>
                 </div>
               </article>
             </div>
@@ -291,36 +293,34 @@
         </div>
       </section>
 
-      <!-- [ 02 ] PILAR POTENSI DESA — INTERACTIVE EXPANDING GALLERY (ACCORDION) -->
+      <!-- PILAR POTENSI DESA — INTERACTIVE EXPANDING GALLERY (ACCORDION) -->
       <section id="potensi" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
           <div class="max-w-2xl">
-            <div class="lp-mono text-[11px] tracking-[0.18em] text-[#E3EF26] uppercase">[ 02 — Komoditas Unggulan ]</div>
-            <h2 class="lp-serif text-4xl sm:text-5xl text-[#FFFDEE] mt-2 leading-[1.06]">Tiga Pilar Potensi Ekonomi Desa</h2>
-            <p class="text-xs sm:text-sm text-[#E2FBCE]/75 mt-2">Pilih salah satu panel untuk membuka detail program kemitraan dan rantai pasok desa.</p>
+            <h2 class="lp-serif text-4xl sm:text-5xl lp-text-ink leading-[1.06]">Tiga Pilar Potensi Ekonomi Desa</h2>
+            <p class="text-xs sm:text-sm lp-text-muted mt-2">Pilih salah satu panel untuk membuka detail program kemitraan dan rantai pasok desa.</p>
           </div>
-          <span class="lp-mono text-[11px] text-[#E2FBCE]/65">Klik panel untuk memperluas</span>
+          <span class="lp-mono text-[11px] lp-text-muted">Klik panel untuk memperluas</span>
         </div>
         <div id="potensiGrid" class="lp-accordion-gallery"></div>
       </section>
 
-      <!-- [ 03 ] STRUKTUR KEPENGURUSAN & PENGAWAS -->
-      <section id="pengurus" class="team-poster-section py-16 sm:py-24 text-[#FFFDEE]">
+      <!-- STRUKTUR KEPENGURUSAN & PENGAWAS -->
+      <section id="pengurus" class="team-poster-section py-16 sm:py-24 text-[#F7EFE7]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 pb-6 border-b border-[#E2FBCE]/15">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 pb-6 border-b border-[#E9D9CA]/20">
             <div class="max-w-2xl">
-              <div class="lp-mono text-[11px] tracking-[0.18em] text-[#E3EF26] uppercase mb-2">[ 03 — Tata Kelola Akuntabel ]</div>
-              <h2 class="lp-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-[#FFFDEE] leading-[1.04]">Struktur Kepengurusan &amp; Pengawas</h2>
-              <p class="text-xs sm:text-sm text-[#E2FBCE]/75 mt-2">Mandat amanah pengelolaan koperasi desa yang terukur dan diawasi langsung oleh anggota.</p>
+              <h2 class="lp-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-[#F7EFE7] leading-[1.04]">Struktur Kepengurusan &amp; Pengawas</h2>
+              <p class="text-xs sm:text-sm text-[#E9D9CA]/80 mt-2">Mandat amanah pengelolaan koperasi desa yang terukur dan diawasi langsung oleh anggota.</p>
             </div>
             <div class="space-y-2">
               <div class="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-0.5" role="tablist" aria-label="Filter Divisi Pengurus">
-                <button type="button" onclick="App.filterTeam('all')" data-team-role="all" class="team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-lime text-xs">Inti (4 Pilar)</button>
+                <button type="button" onclick="App.filterTeam('all')" data-team-role="all" class="team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-orange text-xs">Inti (4 Pilar)</button>
                 <button type="button" onclick="App.filterTeam('pengawas')" data-team-role="pengawas" class="team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-outline text-xs">Pengawas</button>
                 <button type="button" onclick="App.filterTeam('pengurus')" data-team-role="pengurus" class="team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-outline text-xs">Pengurus</button>
                 <button type="button" onclick="App.filterTeam('manager')" data-team-role="manager" class="team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-outline text-xs">Manager</button>
               </div>
-              <span class="md:hidden inline-flex items-center gap-1 lp-mono text-[10.5px] text-[#E3EF26]">Geser kartu pengurus</span>
+              <span class="md:hidden inline-flex items-center gap-1 lp-mono text-[10.5px] text-[#F4721E]">Geser kartu pengurus</span>
             </div>
           </div>
 
@@ -328,15 +328,14 @@
         </div>
       </section>
 
-      <!-- [ 04 ] ETALASE PRODUK UMKM — ASYMMETRIC BENTO STAGGERED REVEAL -->
+      <!-- ETALASE PRODUK UMKM — ASYMMETRIC BENTO STAGGERED REVEAL -->
       <section id="umkm" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10">
           <div>
-            <div class="lp-mono text-[11px] tracking-[0.18em] text-[#E3EF26] uppercase">[ 04 — Pasar Rakyat Digital ]</div>
-            <h2 class="lp-serif text-4xl sm:text-5xl text-[#FFFDEE] mt-2 leading-[1.06]">Etalase Produk UMKM Anggota</h2>
+            <h2 class="lp-serif text-4xl sm:text-5xl lp-text-ink leading-[1.06]">Etalase Produk UMKM Anggota</h2>
           </div>
-          <div class="flex nowrap md:flex-wrap overflow-x-auto md:overflow-visible no-scrollbar gap-2 pb-0.5">
-            <button type="button" onclick="App.filterProducts('all')" data-prod-cat="all" class="prod-cat-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-lime text-xs">Semua</button>
+          <div class="flex flex-nowrap md:flex-wrap overflow-x-auto md:overflow-visible no-scrollbar gap-2 pb-0.5">
+            <button type="button" onclick="App.filterProducts('all')" data-prod-cat="all" class="prod-cat-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-orange text-xs">Semua</button>
             <button type="button" onclick="App.filterProducts('kuliner')" data-prod-cat="kuliner" class="prod-cat-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-outline text-xs">Kuliner</button>
             <button type="button" onclick="App.filterProducts('pertanian')" data-prod-cat="pertanian" class="prod-cat-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-outline text-xs">Pertanian</button>
             <button type="button" onclick="App.filterProducts('kerajinan')" data-prod-cat="kerajinan" class="prod-cat-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-outline text-xs">Kerajinan</button>
@@ -349,35 +348,35 @@
     </main>
 
     <!-- MINIMALIST EDITORIAL FOOTER -->
-    <footer class="bg-[#06231D] text-[#E2FBCE]/80 border-t border-[#E2FBCE]/15 py-14 sm:py-16">
+    <footer class="lp-footer py-14 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#E2FBCE]/12">
-          <h2 class="lp-serif text-3xl sm:text-5xl text-[#FFFDEE] max-w-xl leading-[1.08]">Kelola koperasi desa dengan pencatatan yang dapat diaudit bersama.</h2>
-          <button type="button" onclick="App.openSelfRegisterModal()" class="min-h-[46px] px-6 rounded-lg lp-cta-lime text-xs sm:text-sm shrink-0 w-fit">Daftar Anggota Mandiri</button>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#E9D9CA]/18">
+          <h2 class="lp-serif text-3xl sm:text-5xl text-[#F7EFE7] max-w-xl leading-[1.08]">Kelola koperasi desa dengan pencatatan yang dapat diaudit bersama.</h2>
+          <button type="button" onclick="App.openSelfRegisterModal()" class="min-h-[46px] px-6 rounded-lg lp-cta-orange text-xs sm:text-sm shrink-0 w-fit">Daftar Anggota Mandiri</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
           <div class="space-y-2.5">
             <div class="flex items-center gap-3">
-              <img id="footerLogoImg" src="./assets/logos/logo-2.jpg" alt="" width="36" height="36" class="w-9 h-9 rounded-lg object-contain bg-[#FFFDEE] p-0.5" />
+              <img id="footerLogoImg" src="./assets/logos/logo-2.jpg" alt="" width="36" height="36" class="w-9 h-9 rounded-lg object-contain bg-white p-0.5" />
               <div>
-                <strong id="footerCoopName" class="text-[#FFFDEE] font-bold block">KOPERASI DESA MERAH PUTIH</strong>
-                <span id="footerWebText" class="lp-mono text-[10.5px] text-[#E3EF26]">www.kopdesmp.id</span>
+                <strong id="footerCoopName" class="text-[#F7EFE7] font-bold block">KOPERASI DESA MERAH PUTIH</strong>
+                <span id="footerWebText" class="lp-mono text-[10.5px] text-[#F4721E]">www.kopdesmp.id</span>
               </div>
             </div>
-            <p id="footerAlamat" class="text-[#E2FBCE]/65 leading-relaxed">Balai Desa Sukamaju, Kabupaten Bogor, Jawa Barat</p>
+            <p id="footerAlamat" class="text-[#E9D9CA]/75 leading-relaxed">Balai Desa Sukamaju, Kabupaten Bogor, Jawa Barat</p>
           </div>
           <div class="space-y-1.5 lp-mono text-[11px]">
-            <p>Email: <span id="footerEmail" class="text-[#FFFDEE]">sekretariat@kopdesmp.id</span></p>
-            <p>Telepon: <span id="footerTelepon" class="text-[#FFFDEE]">(0251) 8254-991</span></p>
-            <p>Layanan: <span id="footerJam" class="text-[#FFFDEE]">Senin - Jumat: 08.00 - 15.00 WIB</span></p>
+            <p>Email: <span id="footerEmail" class="text-[#F7EFE7]">sekretariat@kopdesmp.id</span></p>
+            <p>Telepon: <span id="footerTelepon" class="text-[#F7EFE7]">(0251) 8254-991</span></p>
+            <p>Layanan: <span id="footerJam" class="text-[#F7EFE7]">Senin - Jumat: 08.00 - 15.00 WIB</span></p>
           </div>
           <div class="space-y-2 md:text-right">
             <div class="flex flex-wrap md:justify-end gap-4 lp-mono text-[11px]">
-              <button type="button" onclick="App.openLoginModal()" class="text-[#E3EF26] hover:underline">Portal Anggota</button>
-              <button type="button" onclick="App.openSelfRegisterModal()" class="text-[#FFFDEE] hover:underline">Daftar Baru</button>
+              <button type="button" onclick="App.openLoginModal()" class="text-[#F4721E] hover:underline">Portal Anggota</button>
+              <button type="button" onclick="App.openSelfRegisterModal()" class="text-[#F7EFE7] hover:underline">Daftar Baru</button>
             </div>
-            <p id="footerCopyright" class="text-[#E2FBCE]/50 pt-2">SIPOKO-MP (c) 2026 Koperasi Desa Merah Putih.</p>
+            <p id="footerCopyright" class="text-[#E9D9CA]/60 pt-2">SIPOKO-MP (c) 2026 Koperasi Desa Merah Putih.</p>
           </div>
         </div>
       </div>
@@ -1123,55 +1122,53 @@
     </div>
   </div>
 
-  <!-- MODAL 1: MODERN CREATIVE SPLIT-SCREEN LOGIN -->
-  <div id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" class="modal-backdrop fixed inset-0 z-[100] bg-[#06231D]/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#0C342C] text-[#FFFDEE] rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden border border-[#E2FBCE]/20 grid grid-cols-1 md:grid-cols-12 my-auto">
+  <!-- MODAL 1: MODERN CREATIVE SPLIT-SCREEN LOGIN (Cream / Blue / Orange) -->
+  <div id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" class="modal-backdrop fixed inset-0 z-[100] bg-[#182230]/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden border lp-border-line grid grid-cols-1 md:grid-cols-12 my-auto">
       <!-- Left Editorial Visual Panel -->
-      <div class="login-split-panel-left md:col-span-5 hidden md:flex flex-col justify-between p-8 border-r border-[#E2FBCE]/15">
+      <div class="login-split-panel-left md:col-span-5 hidden md:flex flex-col justify-between p-8 border-r border-[#E9D9CA]/20">
         <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Koperasi Desa" class="absolute inset-0 w-full h-full object-cover opacity-30" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#06231D] via-[#06231D]/65 to-[#06231D]/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1E2838] via-[#243044]/65 to-[#243044]/40"></div>
         <div class="relative z-10 flex items-center gap-3">
-          <img id="loginModalLogo" src="./assets/logos/logo-2.jpg" alt="" width="40" height="40" class="w-10 h-10 rounded-lg bg-[#FFFDEE] p-0.5 object-contain" />
-          <span class="font-mono text-[10.5px] tracking-[0.18em] text-[#E3EF26] uppercase">SIPOKO-MP</span>
+          <img id="loginModalLogo" src="./assets/logos/logo-2.jpg" alt="" width="40" height="40" class="w-10 h-10 rounded-lg bg-white p-0.5 object-contain" />
+          <span class="font-bold text-xs tracking-wide text-[#F7EFE7]">SIPOKO-MP</span>
         </div>
-        <div class="relative z-10 space-y-3">
-          <span class="font-mono text-[10.5px] tracking-widest text-[#E2FBCE]/75 uppercase block">[ Akses Terenkripsi ]</span>
-          <h3 class="text-3xl leading-[1.08] text-[#FFFDEE]" style="font-family:'Instrument Serif',Georgia,serif;">Transparansi kas, identitas anggota, dan laporan koperasi dalam satu pintu.</h3>
+        <div class="relative z-10 space-y-2">
+          <h3 class="text-3xl leading-[1.08] text-[#F7EFE7]" style="font-family:'Instrument Serif',Georgia,serif;">Transparansi kas, identitas anggota, dan laporan koperasi dalam satu pintu.</h3>
         </div>
       </div>
 
       <!-- Right Sharp Form Panel -->
-      <form onsubmit="App.handleLoginSubmit(event)" class="md:col-span-7 p-6 sm:p-9 space-y-5 relative bg-[#0C342C]">
-        <button type="button" onclick="App.closeAllModals()" aria-label="Tutup Jendela Masuk" class="absolute top-4 right-4 w-9 h-9 rounded-lg border border-[#E2FBCE]/20 text-[#E2FBCE] flex items-center justify-center hover:border-[#E3EF26] hover:text-[#E3EF26]">
+      <form onsubmit="App.handleLoginSubmit(event)" class="login-split-form md:col-span-7 p-6 sm:p-9 space-y-5 relative">
+        <button type="button" onclick="App.closeAllModals()" aria-label="Tutup Jendela Masuk" class="absolute top-4 right-4 w-9 h-9 rounded-lg lp-cta-outline flex items-center justify-center">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
 
         <div class="pr-8">
-          <span class="font-mono text-[10.5px] tracking-[0.16em] text-[#E3EF26] uppercase">Portal Anggota</span>
-          <h2 id="loginModalTitle" class="text-3xl sm:text-4xl text-[#FFFDEE] mt-1 leading-tight" style="font-family:'Instrument Serif',Georgia,serif;">Masuk ke Akun Anda</h2>
-          <p class="text-xs text-[#E2FBCE]/70 mt-1">Gunakan Nomor Anggota atau 16 digit NIK beserta PIN 6-digit.</p>
+          <h2 id="loginModalTitle" class="text-3xl sm:text-4xl lp-text-ink leading-tight" style="font-family:'Instrument Serif',Georgia,serif;">Masuk ke Akun Anda</h2>
+          <p class="text-xs lp-text-muted mt-1">Gunakan Nomor Anggota atau 16 digit NIK beserta PIN 6-digit.</p>
         </div>
 
         <div class="space-y-4 pt-1">
           <div>
-            <label for="loginIdentifier" class="block font-mono text-[11px] tracking-wider uppercase text-[#E2FBCE]/85 mb-1.5">Nomor Anggota / NIK</label>
-            <input type="text" id="loginIdentifier" required placeholder="Contoh: MP-ADM-DL-0001" class="w-full min-h-[46px] px-4 rounded-lg bg-[#06231D] border border-[#E2FBCE]/25 text-sm text-[#FFFDEE] placeholder:text-[#E2FBCE]/35 focus:border-[#E3EF26]" />
+            <label for="loginIdentifier" class="block text-xs font-semibold lp-text-ink mb-1.5">Nomor Anggota / NIK</label>
+            <input type="text" id="loginIdentifier" required placeholder="Contoh: MP-ADM-DL-0001" class="w-full min-h-[46px] px-4 rounded-lg border text-sm" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label for="loginPin" class="font-mono text-[11px] tracking-wider uppercase text-[#E2FBCE]/85">PIN / Kata Sandi</label>
-              <button type="button" onclick="App.openForgotPinModal()" class="font-mono text-[11px] text-[#E3EF26] hover:underline">Lupa Sandi?</button>
+              <label for="loginPin" class="text-xs font-semibold lp-text-ink">PIN / Kata Sandi</label>
+              <button type="button" onclick="App.openForgotPinModal()" class="text-xs font-semibold text-[#F4721E] hover:underline">Lupa Sandi?</button>
             </div>
             <div class="relative">
-              <input type="password" id="loginPin" required maxlength="20" placeholder="Masukkan 6 angka PIN" class="w-full min-h-[46px] pl-4 pr-12 rounded-lg bg-[#06231D] border border-[#E2FBCE]/25 text-sm font-mono tracking-widest text-[#FFFDEE] placeholder:text-[#E2FBCE]/35 focus:border-[#E3EF26]" />
-              <button type="button" data-toggle-pass="loginPin" aria-label="Tampilkan atau sembunyikan kata sandi" aria-pressed="false" style="z-index:20" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg flex items-center justify-center text-[#E2FBCE]/70 hover:text-[#E3EF26] cursor-pointer">
+              <input type="password" id="loginPin" required maxlength="20" placeholder="Masukkan 6 angka PIN" class="w-full min-h-[46px] pl-4 pr-12 rounded-lg border text-sm font-mono tracking-widest" />
+              <button type="button" data-toggle-pass="loginPin" aria-label="Tampilkan atau sembunyikan kata sandi" aria-pressed="false" style="z-index:20" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg flex items-center justify-center lp-text-muted hover:text-[#F4721E] cursor-pointer">
                 <span class="material-symbols-outlined text-[20px] pointer-events-none">visibility</span>
               </button>
             </div>
           </div>
         </div>
 
-        <button type="submit" id="btnLoginSubmit" class="w-full min-h-[48px] rounded-lg lp-cta-lime text-sm flex items-center justify-center gap-2">
+        <button type="submit" id="btnLoginSubmit" class="w-full min-h-[48px] rounded-lg lp-cta-orange text-sm flex items-center justify-center gap-2">
           <span>Masuk ke Portal</span>
         </button>
 
@@ -1179,12 +1176,12 @@
           Belum Punya Akun? Daftar Anggota Mandiri
         </button>
 
-        <div id="demoQuickLoginBox" class="pt-3 border-t border-[#E2FBCE]/15">
-          <span class="block text-center font-mono text-[10px] uppercase text-[#E2FBCE]/50 mb-2">Pratinjau Cepat Peran (Mode Lokal)</span>
+        <div id="demoQuickLoginBox" class="pt-3 border-t lp-border-line">
+          <span class="block text-center text-[10.5px] font-medium lp-text-muted mb-2">Pratinjau Cepat Peran (Mode Lokal)</span>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <button type="button" onclick="App.fillDemo('MP-ADM-DL-0001','123456')" class="min-h-[38px] px-2 rounded-lg bg-[#06231D] border border-[#E2FBCE]/20 text-[#E3EF26] text-[11px] font-semibold">Bendahara</button>
-            <button type="button" onclick="App.fillDemo('MP-PGW-HW-0002','123456')" class="min-h-[38px] px-2 rounded-lg bg-[#06231D] border border-[#E2FBCE]/20 text-[#E2FBCE] text-[11px] font-semibold">Pengawas</button>
-            <button type="button" onclick="App.fillDemo('MP-ANG-AP-0004','123456')" class="min-h-[38px] px-2 rounded-lg bg-[#06231D] border border-[#E2FBCE]/20 text-[#FFFDEE] text-[11px] font-semibold">Anggota</button>
+            <button type="button" onclick="App.fillDemo('MP-ADM-DL-0001','123456')" class="min-h-[38px] px-2 rounded-lg lp-cta-outline text-[11px] font-semibold">Bendahara</button>
+            <button type="button" onclick="App.fillDemo('MP-PGW-HW-0002','123456')" class="min-h-[38px] px-2 rounded-lg lp-cta-outline text-[11px] font-semibold">Pengawas</button>
+            <button type="button" onclick="App.fillDemo('MP-ANG-AP-0004','123456')" class="min-h-[38px] px-2 rounded-lg lp-cta-outline text-[11px] font-semibold">Anggota</button>
           </div>
         </div>
       </form>
@@ -1953,9 +1950,9 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/config.js?v=3.0.0"></script>
-  <script src="./js/demo-adapter.js?v=3.0.0"></script>
-  <script src="./js/turbo-client.js?v=3.0.0"></script>
-  <script src="./js/app.js?v=3.0.0"></script>
+  <script src="./js/config.js?v=3.0.1"></script>
+  <script src="./js/demo-adapter.js?v=3.0.1"></script>
+  <script src="./js/turbo-client.js?v=3.0.1"></script>
+  <script src="./js/app.js?v=3.0.1"></script>
 </body>
 </html>

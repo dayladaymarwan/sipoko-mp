@@ -393,20 +393,20 @@
       return ''
         + '<article onclick="App.expandPotensiPanel(' + idx + ')" class="lp-acc-panel ' + (expanded ? 'is-expanded' : '') + '" data-acc-idx="' + idx + '">'
         + '  <img src="' + esc(p.gambar) + '" alt="' + esc(p.judul) + '" width="900" height="600" loading="lazy"/>'
-        + '  <div class="absolute inset-0 bg-gradient-to-t from-[#06231D] via-[#06231D]/55 to-[#06231D]/25 pointer-events-none"></div>'
+        + '  <div class="absolute inset-0 bg-gradient-to-t from-[#243044] via-[#243044]/52 to-[#243044]/20 pointer-events-none"></div>'
         // Collapsed Vertical Index Label
         + '  <div class="lp-acc-collapsed-label absolute inset-0 flex md:flex-col items-center justify-between md:justify-end gap-3 p-4 sm:p-5 z-10">'
-        + '    <span class="lp-mono text-xs text-[#E3EF26]">' + num + '</span>'
-        + '    <span class="lp-acc-index-vertical text-sm font-semibold text-[#FFFDEE] truncate">' + esc(p.judul) + '</span>'
+        + '    <span class="lp-mono text-xs text-[#F4721E] font-semibold">' + num + '</span>'
+        + '    <span class="lp-acc-index-vertical text-sm font-semibold text-[#F7EFE7] truncate">' + esc(p.judul) + '</span>'
         + '  </div>'
         // Expanded Detail Body
         + '  <div class="lp-acc-expanded-body absolute inset-x-0 bottom-0 p-5 sm:p-7 z-20 flex flex-col gap-3">'
         + '    <div class="flex items-center justify-between gap-2">'
-        + '      <span class="lp-mono text-[11px] tracking-[0.16em] uppercase text-[#E3EF26]">[ ' + num + ' — ' + esc(p.kategori) + ' ]</span>'
+        + '      <span class="text-xs font-semibold uppercase tracking-wider text-[#F4721E]">' + esc(p.kategori) + '</span>'
         + '    </div>'
-        + '    <h3 class="lp-serif text-2xl sm:text-4xl text-[#FFFDEE] leading-[1.08]">' + esc(p.judul) + '</h3>'
-        + '    <p class="text-xs sm:text-sm text-[#E2FBCE]/85 leading-relaxed max-w-lg line-clamp-3">' + esc(p.deskripsi_singkat) + '</p>'
-        + '    <button type="button" onclick="event.stopPropagation(); App.openPotensiDetail(' + idx + ')" class="min-h-[40px] px-4 rounded-lg lp-cta-lime text-xs w-fit flex items-center gap-2 mt-1">'
+        + '    <h3 class="lp-serif text-2xl sm:text-4xl text-[#F7EFE7] leading-[1.08]">' + esc(p.judul) + '</h3>'
+        + '    <p class="text-xs sm:text-sm text-[#E9D9CA]/90 leading-relaxed max-w-lg line-clamp-3">' + esc(p.deskripsi_singkat) + '</p>'
+        + '    <button type="button" onclick="event.stopPropagation(); App.openPotensiDetail(' + idx + ')" class="min-h-[40px] px-4 rounded-lg lp-cta-orange text-xs w-fit flex items-center gap-2 mt-1">'
         + '      <span>Baca Rincian Program</span>'
         + '      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>'
         + '    </button>'
@@ -1489,7 +1489,7 @@
       slides.forEach(function (s, i) { s.classList.toggle('is-active', i === STATE.heroSlideIdx); });
       dots.forEach(function (d, i) {
         var on = i === STATE.heroSlideIdx;
-        d.className = 'hero-slide-dot h-1 rounded-full transition-all ' + (on ? 'w-8 bg-[#E3EF26]' : 'w-4 bg-[#E2FBCE]/30 hover:bg-[#E2FBCE]/60');
+        d.className = 'hero-slide-dot h-1 rounded-full transition-all ' + (on ? 'w-8 bg-[#F4721E]' : 'w-4 bg-[#E9D9CA]/35 hover:bg-[#E9D9CA]/70');
       });
       if (el('heroSlideCounter')) el('heroSlideCounter').innerText = ('0' + (STATE.heroSlideIdx + 1)).slice(-2) + ' / ' + ('0' + slides.length).slice(-2);
     },

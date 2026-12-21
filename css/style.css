@@ -1193,21 +1193,49 @@ html.dark .kdmp-card-front * {
 }
 
 /* =========================================================
- * SCROLLYTELLING LANDING PAGE — FOREST EMERALD & ACID LIME (v3.0.0)
- * Palette: #06231D / #0C342C / #076653 / #E3EF26 / #E2FBCE / #FFFDEE
+ * SCROLLYTELLING LANDING PAGE — CREAM, BLUE & ORANGE (v3.0.1)
+ * Palette: Cream #E9D9CA / Slate Blue #4D6080 / Orange #F4721E
+ * Supports BOTH Light Mode (Warm Cream) & Dark Mode (Deep Slate Blue)
  * Display: Instrument Serif | Body: Plus Jakarta Sans | Mono: JetBrains Mono
  * ========================================================= */
 :root {
-  --lp-bg: #06231D;
-  --lp-surface: #0C342C;
-  --lp-surface-2: #076653;
-  --lp-line: rgba(226, 251, 206, 0.14);
-  --lp-line-strong: rgba(227, 239, 38, 0.35);
-  --lp-ink: #FFFDEE;
-  --lp-ink-soft: #E2FBCE;
-  --lp-ink-muted: rgba(226, 251, 206, 0.68);
-  --lp-accent: #E3EF26;
-  --lp-accent-ink: #06231D;
+  --lp-bg: #F3EAE0;
+  --lp-surface: #E9D9CA;
+  --lp-surface-2: #FFFFFF;
+  --lp-blue: #4D6080;
+  --lp-blue-deep: #243044;
+  --lp-line: rgba(36, 48, 68, 0.16);
+  --lp-line-strong: rgba(244, 114, 30, 0.45);
+  --lp-ink: #1F2A3A;
+  --lp-ink-soft: #374761;
+  --lp-ink-muted: #52627A;
+  --lp-accent: #F4721E;
+  --lp-accent-hover: #DC6112;
+  --lp-accent-ink: #FFFFFF;
+  --lp-header-bg: rgba(243, 234, 224, 0.9);
+  --lp-hero-bg: #243044;
+  --lp-hero-ink: #F7EFE7;
+  --lp-hero-muted: rgba(233, 217, 202, 0.85);
+}
+
+html.dark {
+  --lp-bg: #182230;
+  --lp-surface: #222F42;
+  --lp-surface-2: #2A3A52;
+  --lp-blue: #4D6080;
+  --lp-blue-deep: #121A26;
+  --lp-line: rgba(233, 217, 202, 0.16);
+  --lp-line-strong: rgba(244, 114, 30, 0.55);
+  --lp-ink: #E9D9CA;
+  --lp-ink-soft: #F3EAE0;
+  --lp-ink-muted: rgba(233, 217, 202, 0.72);
+  --lp-accent: #F4721E;
+  --lp-accent-hover: #FF8738;
+  --lp-accent-ink: #182230;
+  --lp-header-bg: rgba(24, 34, 48, 0.9);
+  --lp-hero-bg: #151F2D;
+  --lp-hero-ink: #F7EFE7;
+  --lp-hero-muted: rgba(233, 217, 202, 0.82);
 }
 
 #view-landing {
@@ -1216,6 +1244,7 @@ html.dark .kdmp-card-front * {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   position: relative;
   overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 #view-landing .lp-serif {
   font-family: 'Instrument Serif', Georgia, serif;
@@ -1224,13 +1253,31 @@ html.dark .kdmp-card-front * {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 
+/* Text Utility Tokens (Safe in Both Light & Dark Modes) */
+.lp-text-ink { color: var(--lp-ink); }
+.lp-text-muted { color: var(--lp-ink-muted); }
+.lp-text-accent { color: var(--lp-accent); }
+.lp-border-line { border-color: var(--lp-line); }
+.lp-hero-section {
+  background-color: var(--lp-hero-bg);
+  color: var(--lp-hero-ink);
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-hero-strip {
+  background: rgba(36, 48, 68, 0.72);
+  border: 1px solid rgba(233, 217, 202, 0.22);
+  backdrop-filter: blur(8px);
+}
+.lp-hero-strip .lp-strip-label { color: rgba(233, 217, 202, 0.78); }
+.lp-hero-strip .lp-strip-sub { color: rgba(233, 217, 202, 0.68); }
+
 /* Subtle Architectural Film Grain Overlay (Fixed, Non-Blocking) */
 .lp-grain {
   position: fixed;
   inset: 0;
   z-index: 70;
   pointer-events: none;
-  opacity: 0.032;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -1239,7 +1286,7 @@ html.dark .kdmp-card-front * {
   position: fixed;
   top: 0;
   left: 0;
-  height: 2.5px;
+  height: 3px;
   width: 100%;
   transform-origin: left center;
   transform: scaleX(0);
@@ -1249,19 +1296,23 @@ html.dark .kdmp-card-front * {
   will-change: transform;
 }
 
-/* Header Hairline Bar */
+/* Header Hairline Bar (Crisp in Both Light & Dark) */
 #view-landing .landing-header {
-  background: rgba(6, 35, 29, 0.88) !important;
+  background: var(--lp-header-bg) !important;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--lp-line) !important;
   color: var(--lp-ink);
 }
 #view-landing .landing-header nav a {
-  color: var(--lp-ink-muted);
+  color: var(--lp-ink-soft);
   transition: color 0.2s ease;
 }
 #view-landing .landing-header nav a:hover {
   color: var(--lp-accent);
+}
+#view-landing #landingMobileMenu {
+  background: var(--lp-surface-2);
+  border-top: 1px solid var(--lp-line);
 }
 
 /* Hero Slideshow Layer with Slow Ken Burns Zoom */
@@ -1282,21 +1333,25 @@ html.dark .kdmp-card-front * {
 }
 
 .lp-hairline-card {
-  background: var(--lp-surface);
+  background: var(--lp-surface-2);
   border: 1px solid var(--lp-line);
   border-radius: 14px;
+  color: var(--lp-ink);
 }
 
+.lp-cta-orange,
 .lp-cta-lime {
   background: var(--lp-accent);
-  color: var(--lp-accent-ink) !important;
+  color: #FFFFFF !important;
   border: 1px solid var(--lp-accent);
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 700;
   transition: transform 0.18s ease, background-color 0.2s ease;
 }
+.lp-cta-orange:hover,
 .lp-cta-lime:hover {
-  background: #E2FBCE;
+  background: var(--lp-accent-hover);
+  border-color: var(--lp-accent-hover);
   transform: translateY(-1px);
 }
 .lp-cta-outline {
@@ -1308,29 +1363,40 @@ html.dark .kdmp-card-front * {
 .lp-cta-outline:hover {
   border-color: var(--lp-accent);
   color: var(--lp-accent) !important;
-  background: rgba(227, 239, 38, 0.06);
+  background: rgba(244, 114, 30, 0.08);
+}
+.lp-hero-outline {
+  background: rgba(233, 217, 202, 0.08);
+  color: #F7EFE7 !important;
+  border: 1px solid rgba(233, 217, 202, 0.35);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.lp-hero-outline:hover {
+  border-color: #F4721E;
+  color: #F4721E !important;
+  background: rgba(244, 114, 30, 0.12);
 }
 
 /* Section 2: Scroll-Linked SVG Trajectory Path & Waypoints */
 .lp-step-item {
   border: 1px solid var(--lp-line);
-  background: rgba(12, 52, 44, 0.55);
+  background: var(--lp-surface-2);
   border-radius: 14px;
   transition: border-color 0.4s ease, background-color 0.4s ease, opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  opacity: 0.48;
+  opacity: 0.6;
   transform: translateY(8px);
 }
 .lp-step-item.is-lit {
   opacity: 1;
   transform: translateY(0);
   border-color: var(--lp-accent);
-  background: rgba(7, 102, 83, 0.42);
+  background: var(--lp-surface);
 }
 .lp-step-dot {
   width: 16px;
   height: 16px;
   border-radius: 999px;
-  border: 1.5px solid var(--lp-accent);
+  border: 2px solid var(--lp-accent);
   background: var(--lp-bg);
   transition: background-color 0.35s ease, transform 0.35s ease;
   flex-shrink: 0;
@@ -1357,7 +1423,7 @@ html.dark .kdmp-card-front * {
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--lp-line);
-  background: var(--lp-surface);
+  background: #243044;
   cursor: pointer;
   flex: 1 1 0%;
   min-height: 82px;
@@ -1388,11 +1454,11 @@ html.dark .kdmp-card-front * {
   object-fit: cover;
   transform: scale(1.08);
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-  opacity: 0.45;
+  opacity: 0.5;
 }
 .lp-acc-panel.is-expanded img {
   transform: scale(1);
-  opacity: 0.68;
+  opacity: 0.74;
 }
 .lp-acc-index-vertical {
   writing-mode: horizontal-tb;
@@ -1420,16 +1486,20 @@ html.dark .kdmp-card-front * {
   pointer-events: auto;
 }
 
-/* Override Team Section to Forest Emerald Palette */
+/* Struktur Pengurus Section in Slate Blue */
 #view-landing .team-poster-section {
-  background: linear-gradient(180deg, #06231D 0%, #0C342C 55%, #06231D 100%);
+  background: linear-gradient(180deg, #243044 0%, #374863 52%, #243044 100%);
   border-top: 1px solid var(--lp-line);
   border-bottom: 1px solid var(--lp-line);
 }
+#view-landing .team-tab-btn.lp-cta-outline {
+  color: #E9D9CA !important;
+  border-color: rgba(233, 217, 202, 0.35) !important;
+}
 
-/* Asymmetric Bento Cards for UMKM */
+/* Asymmetric Bento Cards for UMKM (High Contrast in Light & Dark) */
 #view-landing #productsGrid article {
-  background: var(--lp-surface) !important;
+  background: var(--lp-surface-2) !important;
   border: 1px solid var(--lp-line) !important;
   color: var(--lp-ink) !important;
   border-radius: 14px;
@@ -1437,17 +1507,45 @@ html.dark .kdmp-card-front * {
 #view-landing #productsGrid article:hover {
   border-color: var(--lp-accent) !important;
 }
+#view-landing #productsGrid h3 {
+  color: var(--lp-ink) !important;
+}
+#view-landing #productsGrid p {
+  color: var(--lp-ink-muted) !important;
+}
+#view-landing #productsGrid .text-primary {
+  color: var(--lp-accent) !important;
+}
 @media (min-width: 1024px) {
   #view-landing #productsGrid article:nth-child(1) {
     grid-column: span 2 / span 2;
   }
 }
 
-/* Creative Split-Screen Login Modal */
+/* Landing Footer in Deep Slate Blue */
+.lp-footer {
+  background: #243044;
+  color: #E9D9CA;
+  border-top: 1px solid rgba(233, 217, 202, 0.16);
+}
+
+/* Creative Split-Screen Login Modal (Slate Blue, Cream, Orange) */
 .login-split-panel-left {
-  background: linear-gradient(160deg, #06231D 0%, #0C342C 52%, #076653 100%);
+  background: linear-gradient(160deg, #1E2838 0%, #364762 58%, #4D6080 100%);
   position: relative;
   overflow: hidden;
+}
+.login-split-form {
+  background: var(--lp-surface-2);
+  color: var(--lp-ink);
+}
+.login-split-form input {
+  background: var(--lp-bg) !important;
+  border-color: var(--lp-line) !important;
+  color: var(--lp-ink) !important;
+}
+.login-split-form input:focus {
+  border-color: var(--lp-accent) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
