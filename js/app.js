@@ -3197,7 +3197,11 @@
     syncFromSheet: function () {
       var btn = el('btnSyncSheet');
       if (btn) btn.disabled = true;
-      T('system.syncSheet', {}, { sesudah: [['members.list', {}], ['dash.summary', {}], ['journals.list', {}]] }).then(function (d) {
+      try {
+        if (window.Turbo && Turbo.Data && Turbo.Data.hapusSemua) Turbo.Data.hapusSemua();
+        Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('swr_') === 0) sessionStorage.removeItem(k); });
+      } catch (e) {}
+      T('system.syncSheet', {}, { sesudah: [['members.list', {}], ['dash.summary', {}], ['journals.list', {}], ['public.landing', {}]] }).then(function (d) {
         loadViewData('anggota');
         toast((d && d.pesan) || 'Data berhasil disinkronkan dari Google Sheets.', 'success');
       }).catch(function (err) {
