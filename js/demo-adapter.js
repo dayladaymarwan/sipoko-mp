@@ -552,6 +552,7 @@
           tm.nama_lengkap = String(p.nama_lengkap).trim();
           tm.nama_ajuan = '';
         }
+        if (p.role === 'anggota' || p.role === 'pengawas' || p.role === 'bendahara') tm.role = p.role;
         if (p.jabatan_struktural !== undefined) tm.jabatan_struktural = String(p.jabatan_struktural).trim();
         if (p.no_wa && String(p.no_wa).trim()) tm.no_wa = validateDemoWa(p.no_wa).hp08;
         if (p.alamat !== undefined) tm.alamat = String(p.alamat).trim();
@@ -587,6 +588,27 @@
         DB_STATE.crm = DB_STATE.crm.filter(function (c) { return c.RefID !== removed.id_anggota; });
         persist();
         return { ok: true, data: { pesan: 'Anggota "' + removed.nama_lengkap + '" (' + removed.id_anggota + ') berhasil dihapus.' } };
+      }
+
+      if (action === 'members.bulkDelete') {
+        requireRoles(['bendahara']);
+        var bIds = Array.isArray(p.ids) ? p.ids.map(String) : [];
+        var delAll = !!p.delete_all;
+        var before = DB_STATE.members.length;
+        DB_STATE.members = DB_STATE.members.filter(function (m) {
+          if (m.id_anggota === user.id || m.role === 'bendahara') return true;
+          return delAll ? false : (bIds.indexOf(m.id_anggota) === -1);
+        });
+        var cnt = before - DB_STATE.members.length;
+        persist();
+        return { ok: true, data: { deleted: cnt, pesan: cnt + ' anggota berhasil dihapus (akun Super Admin tetap aman).' } };
+      }
+
+      if (action === 'system.syncSheet') {
+        requireRoles(['bendahara']);
+        DB_STATE.members = DB_STATE.members.filter(function (m) { return String(m.id_anggota || '').trim() && String(m.nama_lengkap || '').trim(); });
+        persist();
+        return { ok: true, data: { ok: true, anggota_aktif: DB_STATE.members.length, pesan: 'Sinkronisasi data selesai (' + DB_STATE.members.length + ' anggota aktif).' } };
       }
 
       if (action === 'auth.forgotPin') {

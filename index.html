@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/style.css?v=3.0.1" />
+  <link rel="stylesheet" href="./css/style.css?v=3.1.0" />
 
   <!-- Scrollytelling Engine: GSAP Core + ScrollTrigger + Lenis Smooth Scroll (CDN, iframe-safe) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -146,45 +146,51 @@
     </header>
 
     <main class="flex-1">
-      <!-- HERO SECTION — EDITORIAL SLIDESHOW & SCROLL PARALLAX -->
+      <!-- HERO SECTION — BRIGHT EDITORIAL SLIDESHOW, PER-SLIDE COPY & CENTER ARROWS -->
       <section id="beranda" class="lp-hero-section relative overflow-hidden">
         <div id="heroParallaxWrap" class="absolute inset-0 overflow-hidden pointer-events-none">
           <img id="heroImageEl" src="" alt="Bentang Alam Koperasi Desa Merah Putih" width="1600" height="900" fetchpriority="high" class="lp-hero-slide is-active" data-hero-slide="0" />
           <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80" alt="Lahan Pertanian Desa" width="1600" height="900" loading="lazy" class="lp-hero-slide" data-hero-slide="1" />
           <img src="https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?auto=format&fit=crop&w=1600&q=80" alt="Ekonomi Komoditas Lokal" width="1600" height="900" loading="lazy" class="lp-hero-slide" data-hero-slide="2" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#243044] via-[#243044]/68 to-[#243044]/45"></div>
-          <div class="absolute inset-0 bg-gradient-to-r from-[#243044]/85 via-[#243044]/45 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1D283A]/80 via-[#243044]/25 to-[#1D283A]/20"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#1D283A]/72 via-[#243044]/30 to-transparent"></div>
         </div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div class="lg:col-span-9 space-y-5 sm:space-y-6 lp-hero-enter">
-              <h1 id="heroHeadlineEl" class="lp-serif text-[38px] sm:text-6xl lg:text-[74px] font-normal tracking-[-0.02em] leading-[1.03] text-[#F7EFE7]">
-                Membangun Ekonomi Desa Berdaya, Mandiri, dan Transparan
-              </h1>
-              <p id="heroSubheadlineEl" class="text-sm sm:text-base lg:text-lg text-[#E9D9CA]/90 leading-relaxed max-w-2xl">
-                Portal resmi Koperasi Desa Merah Putih dengan pencatatan akuntansi terbuka, kartu anggota digital, dan etalase usaha warga desa.
-              </p>
-              <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <button type="button" onclick="App.openSelfRegisterModal()" class="min-h-[48px] px-6 rounded-lg lp-cta-orange text-xs sm:text-sm flex items-center justify-center gap-2.5">
-                  <span>Daftar Anggota Mandiri</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                </button>
-                <a href="#alur-daftar" class="min-h-[48px] px-6 rounded-lg lp-hero-outline text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2">
-                  <span>Lihat Alur Pendaftaran</span>
-                </a>
-              </div>
-            </div>
+        <!-- Centered Left & Right Slide Arrows -->
+        <button type="button" onclick="App.stepHeroSlide(-1)" aria-label="Slide Sebelumnya" class="hidden sm:flex absolute left-3 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#243044]/55 hover:bg-[#F4721E] text-[#F7EFE7] border border-[#E9D9CA]/35 backdrop-blur-sm items-center justify-center transition-all">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" onclick="App.stepHeroSlide(1)" aria-label="Slide Berikutnya" class="hidden sm:flex absolute right-3 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#243044]/55 hover:bg-[#F4721E] text-[#F7EFE7] border border-[#E9D9CA]/35 backdrop-blur-sm items-center justify-center transition-all">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
 
-            <!-- Hero Slide Indicator Control -->
-            <div class="lg:col-span-3 flex lg:flex-col items-center lg:items-end justify-between gap-3 pt-2">
-              <div class="flex items-center gap-2 lp-mono text-[11px] text-[#E9D9CA]/80">
-                <span id="heroSlideCounter">01 / 03</span>
-              </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-14 lg:px-16 pt-12 pb-10 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
+          <div class="max-w-3xl space-y-5 sm:space-y-6 lp-hero-enter">
+            <h1 id="heroHeadlineEl" class="lp-serif text-[38px] sm:text-6xl lg:text-[74px] font-normal tracking-[-0.02em] leading-[1.03] text-[#FFFFFF] transition-opacity duration-300" style="text-shadow:0 2px 18px rgba(14,22,36,0.45)">
+              Membangun Ekonomi Desa Berdaya, Mandiri, dan Transparan
+            </h1>
+            <p id="heroSubheadlineEl" class="text-sm sm:text-base lg:text-lg text-[#F7EFE7]/95 leading-relaxed max-w-2xl transition-opacity duration-300" style="text-shadow:0 1px 10px rgba(14,22,36,0.4)">
+              Portal resmi Koperasi Desa Merah Putih dengan pencatatan akuntansi terbuka, kartu anggota digital, dan etalase usaha warga desa.
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button type="button" onclick="App.openSelfRegisterModal()" class="min-h-[48px] px-6 rounded-lg lp-cta-orange text-xs sm:text-sm flex items-center justify-center gap-2.5">
+                <span>Daftar Anggota Mandiri</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+              <a href="#alur-daftar" class="min-h-[48px] px-6 rounded-lg lp-hero-outline text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2">
+                <span>Lihat Alur Pendaftaran</span>
+              </a>
+            </div>
+            <!-- Mobile compact arrow controls -->
+            <div class="flex sm:hidden items-center justify-between pt-1">
+              <span id="heroSlideCounter" class="lp-mono text-[11px] text-[#F7EFE7]/85">01 / 03</span>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="App.setHeroSlide(0)" data-slide-dot="0" aria-label="Slide 1" class="hero-slide-dot w-8 h-1 rounded-full bg-[#F4721E] transition-all"></button>
-                <button type="button" onclick="App.setHeroSlide(1)" data-slide-dot="1" aria-label="Slide 2" class="hero-slide-dot w-4 h-1 rounded-full bg-[#E9D9CA]/35 hover:bg-[#E9D9CA]/70 transition-all"></button>
-                <button type="button" onclick="App.setHeroSlide(2)" data-slide-dot="2" aria-label="Slide 3" class="hero-slide-dot w-4 h-1 rounded-full bg-[#E9D9CA]/35 hover:bg-[#E9D9CA]/70 transition-all"></button>
+                <button type="button" onclick="App.stepHeroSlide(-1)" aria-label="Slide Sebelumnya" class="w-9 h-9 rounded-full bg-[#243044]/65 text-white border border-white/30 flex items-center justify-center">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button type="button" onclick="App.stepHeroSlide(1)" aria-label="Slide Berikutnya" class="w-9 h-9 rounded-full bg-[#243044]/65 text-white border border-white/30 flex items-center justify-center">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -219,8 +225,8 @@
             <p class="text-sm lp-text-muted leading-relaxed">
               Ikuti empat tahap terstruktur di samping. Setiap langkah terhubung langsung dengan sistem pencatatan resmi koperasi.
             </p>
-            <div class="relative rounded-xl overflow-hidden border lp-border-line bg-[#4D6080] aspect-[4/3]">
-              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Warga berdiskusi mendaftar koperasi" loading="lazy" class="w-full h-full object-cover opacity-85" />
+            <div class="relative rounded-xl overflow-hidden border lp-border-line bg-[#4D6080] aspect-[4/3] lp-scroll-zoom">
+              <img id="alurDaftarImageEl" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Warga berdiskusi mendaftar koperasi" loading="lazy" class="w-full h-full object-cover opacity-90" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#243044]/85 via-transparent to-transparent"></div>
               <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between lp-mono text-[10px] text-[#F7EFE7]">
                 <span>PENDAFTARAN TERBUKA</span>
@@ -315,7 +321,7 @@
             </div>
             <div class="space-y-2">
               <div class="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-0.5" role="tablist" aria-label="Filter Divisi Pengurus">
-                <button type="button" onclick="App.filterTeam('all')" data-team-role="all" class="team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-orange text-xs">Inti (4 Pilar)</button>
+                <button type="button" onclick="App.filterTeam('all')" data-team-role="all" class="team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-orange text-xs">Semua</button>
                 <button type="button" onclick="App.filterTeam('pengawas')" data-team-role="pengawas" class="team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-outline text-xs">Pengawas</button>
                 <button type="button" onclick="App.filterTeam('pengurus')" data-team-role="pengurus" class="team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-outline text-xs">Pengurus</button>
                 <button type="button" onclick="App.filterTeam('manager')" data-team-role="manager" class="team-tab-btn shrink-0 min-h-[40px] px-4 rounded-lg lp-cta-outline text-xs">Manager</button>
@@ -708,12 +714,38 @@
             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Seluruh transaksi wajib seimbang antara sisi debit dan kredit.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="App.openNeracaModal()" class="ws-btn-secondary min-h-[40px] px-4 text-xs">
-              Laporan neraca saldo
-            </button>
-            <button type="button" id="btnAddJournal" onclick="App.openJournalModal()" class="ws-btn-primary min-h-[40px] px-4 text-xs">
-              + Catat jurnal baru
-            </button>
+            <button type="button" onclick="App.openNeracaModal()" class="ws-btn-secondary min-h-[40px] px-4 text-xs">Laporan neraca saldo</button>
+            <button type="button" id="btnAddJournal" onclick="App.openJournalModal()" class="ws-btn-primary min-h-[40px] px-4 text-xs">+ Catat jurnal baru</button>
+          </div>
+        </div>
+
+        <!-- Filter Laporan Buku Kas & Laba Rugi (Per Bulan / Per Tahun) -->
+        <div class="ws-panel rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/10 pb-3">
+            <div>
+              <h2 class="font-jakarta text-sm sm:text-base font-semibold text-navy-midnight">Filter laporan kas dan laba rugi (SHU)</h2>
+              <p class="text-[11px] text-slate-500">Pilih bulan atau tahun untuk menampilkan rekap kas masuk, keluar, dan ekspor ke Excel/PDF.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="repFilterYear" onchange="App.renderJournalReportSummary()" class="min-h-[38px] px-3 rounded-lg ws-well text-xs font-semibold">
+                <option value="all">Semua tahun</option>
+              </select>
+              <select id="repFilterMonth" onchange="App.renderJournalReportSummary()" class="min-h-[38px] px-3 rounded-lg ws-well text-xs font-semibold">
+                <option value="all">Semua bulan</option>
+                <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
+                <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
+                <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
+                <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+              </select>
+              <button type="button" onclick="App.exportCashflowExcel()" class="ws-btn-secondary min-h-[38px] px-3 text-xs">Ekspor Excel</button>
+              <button type="button" onclick="App.exportCashflowPDF()" class="ws-btn-secondary min-h-[38px] px-3 text-xs">Ekspor PDF</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-lg ws-well"><span class="text-slate-500 block">Kas masuk</span><strong id="repKasMasuk" class="text-base font-semibold text-emerald-700 tabular-nums">Rp 0</strong></div>
+            <div class="p-3 rounded-lg ws-well"><span class="text-slate-500 block">Kas keluar</span><strong id="repKasKeluar" class="text-base font-semibold text-kredit-flow tabular-nums">Rp 0</strong></div>
+            <div class="p-3 rounded-lg ws-well"><span class="text-slate-500 block">Saldo bersih periode</span><strong id="repSaldoBersih" class="text-base font-semibold text-navy-midnight tabular-nums">Rp 0</strong></div>
+            <div class="p-3 rounded-lg ws-well"><span class="text-slate-500 block">Laba rugi / SHU periode</span><strong id="repShuPeriode" class="text-base font-semibold text-primary tabular-nums">Rp 0</strong></div>
           </div>
         </div>
 
@@ -750,9 +782,13 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 class="font-jakarta text-xl sm:text-2xl font-bold tracking-tight text-navy-midnight">Data anggota koperasi</h1>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Daftar keanggotaan resmi beserta hak akses privasi berbasis peran.</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Daftar keanggotaan resmi dengan kolom terpisah dan sinkronisasi langsung ke Google Sheets.</p>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnSyncSheet" onclick="App.syncFromSheet()" class="ws-btn-secondary min-h-[40px] px-3.5 text-xs" title="Tarik ulang data terbaru langsung dari Google Sheets">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync</span>
+              <span>Sinkronkan Sheet</span>
+            </button>
             <button type="button" id="btnImportMembers" onclick="App.openImportMembersModal()" class="ws-btn-apricot min-h-[40px] px-3.5 text-xs">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
               <span>Impor CSV / Excel</span>
@@ -764,9 +800,13 @@
         </div>
 
         <div class="ws-panel rounded-xl overflow-hidden">
-          <div class="p-4 border-b border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <span id="memberCountBadge" class="ws-meta-pill w-fit">0 Anggota</span>
-            <div class="w-full sm:w-72">
+          <div class="p-4 border-b border-black/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="memberCountBadge" class="ws-meta-pill w-fit">0 Anggota</span>
+              <button type="button" id="btnBulkDeleteMembers" onclick="App.bulkDeleteSelectedMembers()" class="hidden min-h-[34px] px-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Hapus terpilih (<span id="selectedMemberCount">0</span>)</button>
+              <button type="button" id="btnDeleteAllMembers" onclick="App.deleteAllMembersAdmin()" class="hidden min-h-[34px] px-3 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold">Hapus semua</button>
+            </div>
+            <div class="w-full lg:w-72">
               <label for="searchMemberInput" class="sr-only">Cari Anggota</label>
               <input type="search" id="searchMemberInput" oninput="App.renderMembersTable()" placeholder="Cari nama atau ID anggota..." class="w-full min-h-[40px] px-3.5 rounded-lg ws-well text-xs" />
             </div>
@@ -1029,11 +1069,20 @@
                 <label for="cmsHeroSub" class="block font-jakarta text-xs font-medium mb-1">Subjudul hero</label>
                 <textarea id="cmsHeroSub" rows="2" class="w-full p-3 rounded-lg ws-well text-xs"></textarea>
               </div>
-              <div class="flex items-center gap-3">
-                <img id="cmsHeroPreview" src="" alt="Pratinjau Hero" width="80" height="48" class="w-20 h-12 rounded-lg object-cover border border-black/10" />
-                <div>
-                  <input type="file" id="fileCmsHero" accept="image/*" onchange="App.handleCmsImageFile(this, 'hero_image_url', 'cmsHeroPreview', 1400)" class="hidden" />
-                  <button type="button" onclick="document.getElementById('fileCmsHero').click()" class="ws-btn-secondary min-h-[38px] px-3.5 text-xs">Unggah foto latar hero</button>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div class="flex items-center gap-3">
+                  <img id="cmsHeroPreview" src="" alt="Pratinjau Hero" width="80" height="48" class="w-20 h-12 rounded-lg object-cover border border-black/10" />
+                  <div>
+                    <input type="file" id="fileCmsHero" accept="image/*" onchange="App.handleCmsImageFile(this, 'hero_image_url', 'cmsHeroPreview', 1400)" class="hidden" />
+                    <button type="button" onclick="document.getElementById('fileCmsHero').click()" class="ws-btn-secondary min-h-[38px] px-3.5 text-xs">Unggah foto hero</button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <img id="cmsAlurPreview" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Pratinjau Cara Daftar" width="80" height="48" class="w-20 h-12 rounded-lg object-cover border border-black/10" />
+                  <div>
+                    <input type="file" id="fileCmsAlur" accept="image/*" onchange="App.handleCmsImageFile(this, 'alur_daftar_image_url', 'cmsAlurPreview', 1000)" class="hidden" />
+                    <button type="button" onclick="document.getElementById('fileCmsAlur').click()" class="ws-btn-secondary min-h-[38px] px-3.5 text-xs">Gambar cara daftar</button>
+                  </div>
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -1098,6 +1147,90 @@
             </div>
             <p class="text-xs text-slate-500">Atur urutan posisi kiri-ke-kanan, warna gradasi pilar, dan jabatan inti yang tampil di halaman depan.</p>
             <div id="cmsPengurusList" class="space-y-2.5 max-h-[600px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </section>
+      <!-- =============================================================== -->
+      <!-- VIEW J: HITUNG & BAGI SHU OTOMATIS PER ANGGOTA (PERSIAPAN RAT)  -->
+      <!-- =============================================================== -->
+      <section id="view-shu" class="workspace-view hidden flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="font-jakarta text-xl sm:text-2xl font-bold tracking-tight text-navy-midnight">Pembagian SHU otomatis (persiapan RAT)</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Sesuaikan persentase AD/ART koperasi untuk menghitung jatah SHU tiap anggota secara proporsional.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="App.exportShuExcel()" class="ws-btn-secondary min-h-[40px] px-3.5 text-xs">Ekspor Excel</button>
+            <button type="button" onclick="App.exportShuPDF()" class="ws-btn-secondary min-h-[40px] px-3.5 text-xs">Ekspor PDF</button>
+          </div>
+        </div>
+
+        <div class="ws-panel rounded-xl p-5 space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            <div class="col-span-2 sm:col-span-1">
+              <label for="shuTotalInput" class="block font-semibold mb-1">Total SHU (Rp)</label>
+              <input type="number" id="shuTotalInput" value="0" oninput="App.renderShuView()" class="w-full min-h-[40px] px-3 rounded-lg ws-well font-mono" />
+            </div>
+            <div><label for="shuPctSimpanan" class="block font-semibold mb-1">Jasa simpanan (%)</label><input type="number" id="shuPctSimpanan" value="25" min="0" max="100" oninput="App.renderShuView()" class="w-full min-h-[40px] px-3 rounded-lg ws-well font-mono" /></div>
+            <div><label for="shuPctUsaha" class="block font-semibold mb-1">Jasa usaha (%)</label><input type="number" id="shuPctUsaha" value="20" min="0" max="100" oninput="App.renderShuView()" class="w-full min-h-[40px] px-3 rounded-lg ws-well font-mono" /></div>
+            <div><label for="shuPctCadangan" class="block font-semibold mb-1">Cadangan modal (%)</label><input type="number" id="shuPctCadangan" value="25" min="0" max="100" oninput="App.renderShuView()" class="w-full min-h-[40px] px-3 rounded-lg ws-well font-mono" /></div>
+            <div><label for="shuPctPengurus" class="block font-semibold mb-1">Dana pengurus (%)</label><input type="number" id="shuPctPengurus" value="15" min="0" max="100" oninput="App.renderShuView()" class="w-full min-h-[40px] px-3 rounded-lg ws-well font-mono" /></div>
+            <div><label for="shuPctSosial" class="block font-semibold mb-1">Sosial/Pendidikan (%)</label><input type="number" id="shuPctSosial" value="15" min="0" max="100" oninput="App.renderShuView()" class="w-full min-h-[40px] px-3 rounded-lg ws-well font-mono" /></div>
+          </div>
+          <div id="shuAllocationSummary" class="p-3 rounded-lg ws-well text-xs flex flex-wrap gap-4"></div>
+        </div>
+
+        <div class="ws-panel rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="ws-well text-slate-500 font-semibold border-b border-black/10">
+                <tr>
+                  <th class="py-3 px-4">No</th>
+                  <th class="py-3 px-4">No. anggota</th>
+                  <th class="py-3 px-4">Nama anggota</th>
+                  <th class="py-3 px-4 text-right">Total simpanan</th>
+                  <th class="py-3 px-4 text-right">Porsi (%)</th>
+                  <th class="py-3 px-4 text-right">Estimasi SHU diterima</th>
+                </tr>
+              </thead>
+              <tbody id="shuTableBody" class="divide-y divide-black/5"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- VIEW K: REKAP SIMPANAN WAJIB 12 BULAN (JAN - DES)               -->
+      <!-- =============================================================== -->
+      <section id="view-rekap-wajib" class="workspace-view hidden flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="font-jakarta text-xl sm:text-2xl font-bold tracking-tight text-navy-midnight">Rekap simpanan wajib 12 bulan</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Pantau anggota yang rutin setor dan yang belum membayar bulan ini dalam satu layar.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="rekapWajibYear" onchange="App.renderRekapWajibView()" class="min-h-[40px] px-3 rounded-lg ws-well text-xs font-semibold"></select>
+            <button type="button" onclick="App.exportRekapWajibExcel()" class="ws-btn-secondary min-h-[40px] px-3.5 text-xs">Ekspor Excel</button>
+          </div>
+        </div>
+
+        <div id="rekapWajibStats" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs"></div>
+
+        <div class="ws-panel rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-[11.5px]">
+              <thead class="ws-well text-slate-500 font-semibold border-b border-black/10">
+                <tr>
+                  <th class="py-2.5 px-3 sticky left-0">Nama anggota</th>
+                  <th class="py-2.5 px-2 text-center">Jan</th><th class="py-2.5 px-2 text-center">Feb</th><th class="py-2.5 px-2 text-center">Mar</th>
+                  <th class="py-2.5 px-2 text-center">Apr</th><th class="py-2.5 px-2 text-center">Mei</th><th class="py-2.5 px-2 text-center">Jun</th>
+                  <th class="py-2.5 px-2 text-center">Jul</th><th class="py-2.5 px-2 text-center">Agu</th><th class="py-2.5 px-2 text-center">Sep</th>
+                  <th class="py-2.5 px-2 text-center">Okt</th><th class="py-2.5 px-2 text-center">Nov</th><th class="py-2.5 px-2 text-center">Des</th>
+                  <th class="py-2.5 px-3 text-center">Pengingat</th>
+                </tr>
+              </thead>
+              <tbody id="rekapWajibBody" class="divide-y divide-black/5"></tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -1886,6 +2019,10 @@
             <input type="checkbox" id="importAutoPokok" class="w-4 h-4 accent-[#2f7077]" />
             <span>Tandai langsung setor simpanan pokok</span>
           </label>
+          <label class="inline-flex items-center gap-2 text-xs text-amber-800 cursor-pointer font-medium">
+            <input type="checkbox" id="impAllowDuplicateName" onchange="App.reparseImportMembers()" class="w-4 h-4 accent-[#F4721E]" />
+            <span>Tetap upload jika nama sama</span>
+          </label>
           <div class="flex items-center gap-2">
             <button type="button" onclick="App.closeAllModals()" class="ws-btn-secondary min-h-[40px] px-4 text-xs">Batal</button>
             <button type="button" id="btnConfirmImportMembers" onclick="App.confirmImportMembers()" disabled class="ws-btn-primary min-h-[40px] px-5 text-xs">Impor semua data valid</button>
@@ -1950,9 +2087,9 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/config.js?v=3.0.1"></script>
-  <script src="./js/demo-adapter.js?v=3.0.1"></script>
-  <script src="./js/turbo-client.js?v=3.0.1"></script>
-  <script src="./js/app.js?v=3.0.1"></script>
+  <script src="./js/config.js?v=3.1.0"></script>
+  <script src="./js/demo-adapter.js?v=3.1.0"></script>
+  <script src="./js/turbo-client.js?v=3.1.0"></script>
+  <script src="./js/app.js?v=3.1.0"></script>
 </body>
 </html>
