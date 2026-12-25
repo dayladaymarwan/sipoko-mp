@@ -586,6 +586,9 @@
         var removed = DB_STATE.members.splice(idxDel, 1)[0];
         DB_STATE.revoked[removed.id_anggota] = Date.now();
         DB_STATE.crm = DB_STATE.crm.filter(function (c) { return c.RefID !== removed.id_anggota; });
+        DB_STATE.savings = DB_STATE.savings.filter(function (s) { return s.id_anggota !== removed.id_anggota; });
+        var nmRem = String(removed.nama_lengkap || '').trim().toLowerCase();
+        if (nmRem) DB_STATE.journals = DB_STATE.journals.filter(function (j) { return String(j.deskripsi || '').toLowerCase().indexOf('a.n ' + nmRem) === -1; });
         persist();
         return { ok: true, data: { pesan: 'Anggota "' + removed.nama_lengkap + '" (' + removed.id_anggota + ') berhasil dihapus.' } };
       }
@@ -594,14 +597,30 @@
         requireRoles(['bendahara']);
         var bIds = Array.isArray(p.ids) ? p.ids.map(String) : [];
         var delAll = !!p.delete_all;
-        var before = DB_STATE.members.length;
+        var removedList = [];
         DB_STATE.members = DB_STATE.members.filter(function (m) {
           if (m.id_anggota === user.id || m.role === 'bendahara') return true;
-          return delAll ? false : (bIds.indexOf(m.id_anggota) === -1);
+          var rm = delAll ? true : (bIds.indexOf(m.id_anggota) !== -1);
+          if (rm) removedList.push(m);
+          return !rm;
         });
-        var cnt = before - DB_STATE.members.length;
+        var rmIds = {};
+        var rmNames = [];
+        removedList.forEach(function (m) {
+          rmIds[m.id_anggota] = true;
+          if (m.nama_lengkap) rmNames.push(String(m.nama_lengkap).trim().toLowerCase());
+        });
+        DB_STATE.savings = DB_STATE.savings.filter(function (s) { return !rmIds[s.id_anggota]; });
+        DB_STATE.crm = DB_STATE.crm.filter(function (c) { return !rmIds[c.RefID]; });
+        if (rmNames.length) {
+          DB_STATE.journals = DB_STATE.journals.filter(function (j) {
+            var dsc = String(j.deskripsi || '').toLowerCase();
+            return !rmNames.some(function (nm) { return dsc.indexOf('a.n ' + nm) > -1; });
+          });
+        }
+        var cnt = removedList.length;
         persist();
-        return { ok: true, data: { deleted: cnt, pesan: cnt + ' anggota berhasil dihapus (akun Super Admin tetap aman).' } };
+        return { ok: true, data: { deleted: cnt, pesan: cnt + ' anggota beserta simpanan terkait berhasil dihapus.' } };
       }
 
       if (action === 'system.syncSheet') {

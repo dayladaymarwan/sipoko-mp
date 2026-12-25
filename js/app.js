@@ -831,7 +831,9 @@
 
     // Mutasi Jurnal Terkini
     if (el('dashRecentJournals')) {
-      var jList = d.jurnal_terbaru || [];
+      var jList = (d.jurnal_terbaru || []).filter(function (j) {
+        return String(j.id_jurnal || '').trim() !== '' && String(j.deskripsi || '').trim() !== '';
+      });
       el('dashRecentJournals').innerHTML = jList.length === 0
         ? '<p class="text-xs text-slate-500 py-6 text-center">Belum ada transaksi jurnal pada periode ini.</p>'
         : jList.slice(0, 6).map(function (j) {
@@ -911,16 +913,16 @@
     if (isBendahara) {
       var pendNamaCount = (STATE.members || []).filter(function (x) { return !!String(x.nama_ajuan || '').trim(); }).length;
       STATE.badges.nama_pending = pendNamaCount;
-      head.innerHTML = '<tr>'
-        + '<th class="py-3 px-3 w-10 text-center"><input type="checkbox" id="chkSelectAllMembers" onchange="App.toggleMemberSelectAll(this.checked)" aria-label="Pilih semua anggota" class="w-4 h-4 accent-[#2f7077]"/></th>'
-        + '<th class="py-3 px-3">No. Anggota</th>'
-        + '<th class="py-3 px-3">Nama</th>'
-        + '<th class="py-3 px-3">Jabatan</th>'
-        + '<th class="py-3 px-3 text-right">Simp. Pokok</th>'
-        + '<th class="py-3 px-3 text-right">Simp. Wajib</th>'
-        + '<th class="py-3 px-3">NIK</th>'
-        + '<th class="py-3 px-3">No. WA</th>'
-        + '<th class="py-3 px-3 text-center">Tindakan</th>'
+      head.innerHTML = '<tr class="divide-x divide-black/10">'
+        + '<th class="py-3 px-3 w-11 text-center"><input type="checkbox" id="chkSelectAllMembers" onchange="App.toggleMemberSelectAll(this.checked)" aria-label="Pilih semua anggota" class="w-4 h-4 accent-[#2f7077]"/></th>'
+        + '<th class="py-3 px-4">No. Anggota</th>'
+        + '<th class="py-3 px-4">Nama</th>'
+        + '<th class="py-3 px-4">Jabatan</th>'
+        + '<th class="py-3 px-4">Simp. Pokok</th>'
+        + '<th class="py-3 px-4">Simp. Wajib</th>'
+        + '<th class="py-3 px-4">NIK</th>'
+        + '<th class="py-3 px-4">No. WA</th>'
+        + '<th class="py-3 px-4 text-center">Tindakan</th>'
         + '</tr>';
       body.innerHTML = filtered.map(function (m) {
         var id = esc(m.id_anggota);
@@ -935,20 +937,20 @@
           : '';
         var kuotaInfo = m.role === 'bendahara' ? 'Foto: Bebas' : ('Foto: ' + (Number(m.foto_ganti_count) || 0) + '/2x');
         var jabLabel = m.jabatan_struktural || (m.role === 'pengawas' ? 'Pengawas' : (m.role === 'bendahara' ? 'Bendahara' : 'Anggota'));
-        return '<tr class="hover:bg-slate-50">'
+        return '<tr class="hover:bg-slate-50 divide-x divide-black/10">'
           + '<td class="py-3 px-3 text-center">' + (!isSelfAdmin ? '<input type="checkbox" class="chk-member-row w-4 h-4 accent-[#2f7077]" value="' + id + '" onchange="App.updateSelectedMembersUI()"/>' : '') + '</td>'
-          + '<td class="py-3 px-3 font-mono text-xs font-bold text-primary whitespace-nowrap">' + id + '<span class="block text-[10px] font-sans font-normal text-slate-400">' + kuotaInfo + '</span></td>'
-          + '<td class="py-3 px-3 whitespace-nowrap"><strong class="font-jakarta text-navy-midnight">' + esc(m.nama_lengkap) + '</strong>' + ajuanHtml + '</td>'
-          + '<td class="py-3 px-3 text-[11.5px] text-slate-600 whitespace-nowrap">' + esc(jabLabel) + '</td>'
-          + '<td class="py-3 px-3 text-right font-semibold text-emerald-700 tabular-nums whitespace-nowrap">' + rp(m.simpanan_pokok) + '</td>'
-          + '<td class="py-3 px-3 text-right font-semibold text-navy-midnight tabular-nums whitespace-nowrap">' + rp(m.simpanan_wajib) + '</td>'
-          + '<td class="py-3 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap">' + esc(m.nik || '-') + '</td>'
-          + '<td class="py-3 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap">' + esc(m.no_wa || '-') + '</td>'
-          + '<td class="py-3 px-3 text-center whitespace-nowrap"><div class="flex items-center justify-center gap-1 flex-nowrap">'
-          + '  <button type="button" onclick="App.openCardForMember(\'' + id + '\')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-navy-midnight text-[10.5px] font-bold">Kartu</button>'
-          + '  <button type="button" onclick="App.openEditMemberModal(\'' + id + '\')" class="px-2 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-800 text-[10.5px] font-bold">Edit</button>'
-          + '  <button type="button" onclick="App.resetMemberPinAdmin(\'' + id + '\')" class="px-2 py-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-900 text-[10.5px] font-bold">PIN</button>'
-          + (!isSelfAdmin ? '  <button type="button" onclick="App.deleteMemberAdmin(\'' + id + '\')" class="px-2 py-1 rounded-md bg-red-50 hover:bg-red-100 text-red-700 text-[10.5px] font-bold">Hapus</button>' : '')
+          + '<td class="py-3 px-4 font-mono text-xs font-bold text-primary whitespace-nowrap">' + id + '<span class="block text-[10px] font-sans font-normal text-slate-400 mt-0.5">' + kuotaInfo + '</span></td>'
+          + '<td class="py-3 px-4 whitespace-nowrap"><strong class="font-jakarta text-navy-midnight">' + esc(m.nama_lengkap) + '</strong>' + ajuanHtml + '</td>'
+          + '<td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">' + esc(jabLabel) + '</td>'
+          + '<td class="py-3 px-4 font-semibold text-emerald-700 tabular-nums whitespace-nowrap">' + rp(m.simpanan_pokok) + '</td>'
+          + '<td class="py-3 px-4 font-semibold text-navy-midnight tabular-nums whitespace-nowrap">' + rp(m.simpanan_wajib) + '</td>'
+          + '<td class="py-3 px-4 font-mono text-[11.5px] text-slate-600 whitespace-nowrap">' + esc(m.nik || '-') + '</td>'
+          + '<td class="py-3 px-4 font-mono text-[11.5px] text-slate-600 whitespace-nowrap">' + esc(m.no_wa || '-') + '</td>'
+          + '<td class="py-3 px-4 text-center whitespace-nowrap"><div class="inline-flex items-center justify-center gap-1.5">'
+          + '  <button type="button" onclick="App.openCardForMember(\'' + id + '\')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-navy-midnight text-[11px] font-semibold border border-black/10">Kartu</button>'
+          + '  <button type="button" onclick="App.openEditMemberModal(\'' + id + '\')" class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-800 text-[11px] font-semibold border border-blue-200">Edit</button>'
+          + '  <button type="button" onclick="App.resetMemberPinAdmin(\'' + id + '\')" class="px-2.5 py-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-900 text-[11px] font-semibold border border-amber-200">PIN</button>'
+          + (!isSelfAdmin ? '  <button type="button" onclick="App.deleteMemberAdmin(\'' + id + '\')" class="px-2.5 py-1 rounded-md bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-semibold border border-red-200">Hapus</button>' : '')
           + '</div></td></tr>';
       }).join('');
       if (App.updateSelectedMembersUI) App.updateSelectedMembersUI();
